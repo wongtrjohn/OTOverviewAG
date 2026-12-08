@@ -152,8 +152,9 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
 
     ), /*#__PURE__*/
     React.createElement("p", { className: "home-screen__updated" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-screen__updated-dot", "aria-hidden": "true" }), "Now including the ", /*#__PURE__*/
-    React.createElement("strong", null, "Second Half of the OT Overview"), " — Sessions 13–22 (Judges & Kings → Prophets → the Return). Latest study: How the OT Ends."
+    React.createElement("span", { className: "home-screen__updated-dot", "aria-hidden": "true" }), /*#__PURE__*/
+    React.createElement("span", null, /*#__PURE__*/
+    React.createElement("strong", null, "New:"), " Sessions 13–22 · Judges → Prophets → Return")
     )
     ), /*#__PURE__*/
     React.createElement("button", { className: "home-welcome-btn", onClick: () => onOpenWelcome && onOpenWelcome() }, /*#__PURE__*/

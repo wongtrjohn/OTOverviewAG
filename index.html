@@ -865,9 +865,12 @@
 
 /* Subtle "last updated study" note under the hero subtitle */
 .home-screen__updated {
-  display: inline-flex; align-items: center; gap: 7px;
-  margin: 14px auto 0;
-  font-family: var(--sans); font-size: 11.5px; letter-spacing: .02em;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 14px auto 0; padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in oklab, #fffaf0 70%, transparent);
+  border: 1px solid color-mix(in oklab, #5c4332 18%, transparent);
+  font-family: var(--sans); font-size: 12.5px; letter-spacing: .02em;
   color: color-mix(in oklab, #5c4332 62%, transparent);
 }
 .home-screen__updated strong { font-weight: 700; color: color-mix(in oklab, #5c4332 85%, transparent); }
