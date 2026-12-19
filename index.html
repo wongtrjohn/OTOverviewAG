@@ -8697,6 +8697,10 @@ body.is-recap-mode .sidenav{
     /* leave room at the bottom so the Jump to pill never sits on the last line */
     .rc-mode__body, .home-screen, .shell{ padding-bottom: 96px !important; }
   }
+  @media (max-width: 640px){
+    /* Continue card: stay inside the screen (the one-line subtitle used to push it wider) */
+    .home-continue{ width: calc(100% - 32px) !important; align-self: center; }
+  }
   </style>
   <style id="v36-bigpic-phone">
   /* v36 — phone Big Picture list (BigPicturePhoneList in 05-app.js). Delete to revert styles. */
@@ -8722,6 +8726,16 @@ body.is-recap-mode .sidenav{
   .bpl__line{ display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 3px solid var(--dc); }
   .bpl__line-name{ font: 500 10.5px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dc); }
   .bpl__line-text{ font: 400 17px/1.45 var(--serif); color: var(--ink); }
+  </style>
+  <style id="v37-icons">
+  /* v37 — line icons (OTIcon in 00-helpers.js) replace text glyphs. Delete to revert styles. */
+  .ot-icon{ display: inline-block; flex-shrink: 0; vertical-align: -3px; }
+  .rc-btn .ot-icon, .rc-modetoggle__btn .ot-icon{ margin-right: 2px; }
+  .help-tour__icon{ width: auto; height: auto; background: none; color: var(--ink-3); border-radius: 0; }
+  .rc-modetoggle__glyph, .rc-mode__glyph, .rc-btn--journal__icon, .home-welcome-btn__icon{ display: inline-flex; align-items: center; }
+  .rc-modetoggle__btn.is-active .rc-modetoggle__glyph{ color: var(--c-salvation); }
+  .home-card__glyph{ display: inline-flex; align-items: center; justify-content: center; }
+  .bigpic-placeholder__icon .ot-icon{ width: 40px; height: 40px; }
   </style>
 </head>
 <body style="font-size: 14px">

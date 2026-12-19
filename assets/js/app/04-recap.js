@@ -587,7 +587,7 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode }) {
 
 
     React.createElement("header", { className: "rc-session__bar" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onBack }, "\u2190 back to session list"), /*#__PURE__*/
+    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onBack }, window.OTIcon('back'), "All sessions"), /*#__PURE__*/
     React.createElement("span", { className: "rc-session__crumb" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-session__num" }, "SESSION ", String(session.id).padStart(2, '0')), /*#__PURE__*/
     React.createElement("span", { className: "rc-session__dot" }, "\xB7"), /*#__PURE__*/
@@ -938,7 +938,7 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode }) {
 
 
     React.createElement("footer", { className: "rc-session__foot" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--ghost rc-btn--lg", onClick: onBack }, "\u2190 back to session list")
+    React.createElement("button", { className: "rc-btn rc-btn--ghost rc-btn--lg", onClick: onBack }, window.OTIcon('back'), "All sessions")
     )
     ));
 
@@ -1071,8 +1071,8 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
     ), /*#__PURE__*/
 
     onOpenJournal ? /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--journal", onClick: onOpenJournal }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-btn--journal__icon", "aria-hidden": "true" }, "\u270D"), "My Journal \u2014 Click here to manage what I have written"
+    React.createElement("button", { className: "rc-btn rc-btn--journal", onClick: onOpenJournal, "aria-label": "My journal \u2014 see and manage what you have written" }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-btn--journal__icon", "aria-hidden": "true" }, window.OTIcon('pen')), "My journal"
 
     ) :
     null, /*#__PURE__*/
@@ -1204,7 +1204,7 @@ function CR_JournalRollup({ sessions, onBack }) {
   return (/*#__PURE__*/
     React.createElement("section", { className: "rc-journal" }, /*#__PURE__*/
     React.createElement("header", { className: "rc-journal__bar" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onBack }, "\u2190 back to session list"), /*#__PURE__*/
+    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onBack }, window.OTIcon('back'), "All sessions"), /*#__PURE__*/
     React.createElement("div", { className: "rc-journal__actions" }, /*#__PURE__*/
     React.createElement("button", { className: "rc-btn rc-btn--primary rc-btn--sm", onClick: () => window.OT_exportAnswers && window.OT_exportAnswers(), title: "Save a backup file of all your answers" }, "\u2b07 Export backup"), /*#__PURE__*/
     React.createElement("button", { className: "rc-btn rc-btn--primary rc-btn--sm", onClick: () => window.OT_importAnswers && window.OT_importAnswers(), title: "Restore answers from a backup file" }, "\u2b06 Import backup"), /*#__PURE__*/
@@ -1367,24 +1367,24 @@ function RecapMode({ sessions, themes, onExit, initialSession, onSessionChange, 
     null, /*#__PURE__*/
     React.createElement("header", { className: "rc-mode__topbar" }, /*#__PURE__*/
     React.createElement("div", { className: "rc-mode__topnav" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onExit }, "\u2190 exit recap mode"),
+    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onExit }, window.OTIcon('back'), "Exit recap"),
     session && !journalOpen ? /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--backlist", onClick: () => setSelected(null) }, "\u2261 back to session list") :
+    React.createElement("button", { className: "rc-btn rc-btn--backlist", onClick: () => setSelected(null) }, window.OTIcon('list'), "All sessions") :
     null
     ), /*#__PURE__*/
     React.createElement("span", { className: "rc-mode__title" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-mode__glyph" }, "\u21BB"), "Recap Mode"
+    React.createElement("span", { className: "rc-mode__glyph" }, window.OTIcon('recap')), "Recap Mode"
 
     ), /*#__PURE__*/
     React.createElement("div", { className: "rc-modetoggle-wrap" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-modetoggle__label" }, "Toggle Between 2 Modes here:"), /*#__PURE__*/
+    React.createElement("span", { className: "rc-modetoggle__label" }, "Choose a mode:"), /*#__PURE__*/
     React.createElement("div", { className: "rc-modetoggle", role: "group", "aria-label": "Choose recap mode" }, /*#__PURE__*/
     React.createElement("button", {
       type: "button",
       className: "rc-modetoggle__btn" + (mode === 'study' ? ' is-active' : ''),
       "aria-pressed": mode === 'study',
       onClick: () => chooseMode('study') }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, "\u270E"), "Study & Reflect"
+    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, window.OTIcon('book')), "Study & Reflect"
 
     ), /*#__PURE__*/
     React.createElement("button", {
@@ -1392,7 +1392,7 @@ function RecapMode({ sessions, themes, onExit, initialSession, onSessionChange, 
       className: "rc-modetoggle__btn" + (mode === 'meditate' ? ' is-active' : ''),
       "aria-pressed": mode === 'meditate',
       onClick: () => chooseMode('meditate') }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, "\u2740"), "Meditate & Reflect"
+    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, window.OTIcon('leaf')), "Meditate & Reflect"
 
     )
     )
@@ -1889,7 +1889,7 @@ function CR_ReviewReflect({ session, sessions, themes, mode, onBack }) {
   return (/*#__PURE__*/
     React.createElement("article", { className: "rc-session rc-review2" }, /*#__PURE__*/
     React.createElement("header", { className: "rc-session__bar" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onBack }, "← back to session list"), /*#__PURE__*/
+    React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onBack }, window.OTIcon('back'), "All sessions"), /*#__PURE__*/
     React.createElement("span", { className: "rc-session__crumb" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-session__num" }, "SESSION 12"), /*#__PURE__*/
     React.createElement("span", { className: "rc-session__dot" }, "\xB7"), /*#__PURE__*/

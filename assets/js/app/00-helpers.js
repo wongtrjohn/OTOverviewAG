@@ -466,3 +466,30 @@ function OT_importAnswers() {
 }
 window.OT_exportAnswers = OT_exportAnswers;
 window.OT_importAnswers = OT_importAnswers;
+
+/* ── OTIcon — thin line icons (Standing Table "Intake" style) ──────────────
+   Replaces the old text glyphs (≡ ↻ ✎ ❀ ✍ ⊞ ▦ ❖ ?) so icons look the same on
+   every phone and computer. Decorative: always aria-hidden; the button text
+   or aria-label says what it does. Usage: OTIcon('back') or OTIcon('book', 18). */
+const OT_ICON_PATHS = {
+  back: 'M12.5 4.5L7 10l5.5 5.5',
+  list: 'M4 5.5h12M4 10h12M4 14.5h12',
+  pen: 'M4 16l1-4 8-8 3 3-8 8zM11.5 5.5l3 3',
+  recap: 'M15.5 8.5A6 6 0 0 0 4.6 7M4.5 11.5A6 6 0 0 0 15.4 13M4.5 3.8V7h3.2M15.5 16.2V13h-3.2',
+  book: 'M10 5.5C8.5 4.3 6 4 3.5 4.5v10c2.5-.5 5-.2 6.5 1 1.5-1.2 4-1.5 6.5-1v-10C14 4 11.5 4.3 10 5.5zM10 5.5v10',
+  leaf: 'M5 15c0-6 4-10 11-10 0 7-4 11-10 11M5 15l6-6',
+  grid: 'M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z',
+  threads: 'M3 6c4 0 5 8 14 8M3 14c4 0 5-8 14-8M3 10h14',
+  matrix: 'M3.5 3.5h13v13h-13zM3.5 8h13M3.5 12.5h13M8 3.5v13M12.5 3.5v13',
+  help: 'M10 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M8 8.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12M10 14.2v.1',
+  arrow: 'M4.5 10h11M11 5.5l4.5 4.5-4.5 4.5',
+  play: 'M7 4.8v10.4L15 10z'
+};
+function OTIcon(name, size) {
+  const d = OT_ICON_PATHS[name];
+  if (!d) return null;
+  const s = size || 16;
+  return React.createElement("svg", { className: "ot-icon ot-icon--" + name, width: s, height: s, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" },
+    React.createElement("path", { d: d, stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" }));
+}
+window.OTIcon = OTIcon;

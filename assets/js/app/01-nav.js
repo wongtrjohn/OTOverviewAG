@@ -385,8 +385,8 @@ function HelpTourButton({ tour, label }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "help-tour" }, /*#__PURE__*/
     React.createElement("button", { type: "button", className: "help-tour__btn", onClick: () => {if (window.startOTTour) window.startOTTour(tour);} }, /*#__PURE__*/
-    React.createElement("span", { className: "help-tour__icon", "aria-hidden": "true" }, "?"),
-    label || "Need help? Click here for a tour of this page"
+    React.createElement("span", { className: "help-tour__icon", "aria-hidden": "true" }, window.OTIcon('help', 18)),
+    label || "Tour of this page"
     )
     ));
 

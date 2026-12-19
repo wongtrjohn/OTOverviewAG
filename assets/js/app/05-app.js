@@ -158,7 +158,7 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
     )
     ), /*#__PURE__*/
     React.createElement("button", { className: "home-welcome-btn", onClick: () => onOpenWelcome && onOpenWelcome() }, /*#__PURE__*/
-    React.createElement("span", { className: "home-welcome-btn__icon", "aria-hidden": "true" }, "\u2726"), "Welcome! Click here to begin"
+    React.createElement("span", { className: "home-welcome-btn__icon", "aria-hidden": "true" }, window.OTIcon('arrow')), "Welcome \u2014 start here"
 
     ),
     React.createElement("div", { className: "home-verse" }, /*#__PURE__*/
@@ -177,7 +177,7 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
 
     lastSession && onContinue ? /*#__PURE__*/
     React.createElement("button", { className: "home-continue", onClick: () => onContinue(lastSession.id) }, /*#__PURE__*/
-    React.createElement("span", { className: "home-continue__icon", "aria-hidden": "true" }, "\u25B6"), /*#__PURE__*/
+    React.createElement("span", { className: "home-continue__icon", "aria-hidden": "true" }, window.OTIcon('play', 16)), /*#__PURE__*/
     React.createElement("span", { className: "home-continue__body" }, /*#__PURE__*/
     React.createElement("span", { className: "home-continue__label" }, "Continue where you left off"), /*#__PURE__*/
     React.createElement("span", { className: "home-continue__sub" },
@@ -210,7 +210,7 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
 
 
     React.createElement("button", { className: "home-card home-card--featured", onClick: () => onNavigate('recap') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, "\u21BB"), /*#__PURE__*/
+    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('recap', 22)), /*#__PURE__*/
     React.createElement("span", { className: "home-card__title" }, "Recap Mode"), /*#__PURE__*/
     React.createElement("p", { className: "home-card__desc" }, "Reflect, meditate and study session-by-session in detail."), /*#__PURE__*/
     React.createElement(ViewIllus, { name: "recap" }), /*#__PURE__*/
@@ -226,21 +226,21 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
 
     React.createElement("div", { className: "home-screen__pair home-screen__pair--trio" }, /*#__PURE__*/
     React.createElement("button", { className: "home-card", onClick: () => onNavigate('bigpicture') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, "\u229E"), /*#__PURE__*/
+    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('grid', 22)), /*#__PURE__*/
     React.createElement("span", { className: "home-card__title" }, "Big Picture View"), /*#__PURE__*/
     React.createElement("p", { className: "home-card__desc" }, "At a glance: See the big threads and NT fulfilment across different sessions."), /*#__PURE__*/
     React.createElement(ViewIllus, { name: "bigpicture" }), /*#__PURE__*/
     React.createElement("span", { className: "home-card__cta" }, "explore the map \u2192")
     ), /*#__PURE__*/
     React.createElement("button", { className: "home-card", onClick: () => onNavigate('threadview', 'thread-view-section') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, "\u2756"), /*#__PURE__*/
+    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('threads', 22)), /*#__PURE__*/
     React.createElement("span", { className: "home-card__title" }, "Thread View"), /*#__PURE__*/
     React.createElement("p", { className: "home-card__desc" }, "Select a thread to explore across different sessions."), /*#__PURE__*/
     React.createElement(ViewIllus, { name: "thread" }), /*#__PURE__*/
     React.createElement("span", { className: "home-card__cta" }, "explore threads \u2192")
     ), /*#__PURE__*/
     React.createElement("button", { className: "home-card", onClick: () => onNavigate('matrix') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, "\u25A6"), /*#__PURE__*/
+    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('matrix', 22)), /*#__PURE__*/
     React.createElement("span", { className: "home-card__title" }, "Matrix View"), /*#__PURE__*/
     React.createElement("p", { className: "home-card__desc" }, "Every theme against every session in one grid \u2014 read the whole story point-by-point."), /*#__PURE__*/
     React.createElement(ViewIllus, { name: "matrix" }), /*#__PURE__*/
@@ -250,8 +250,8 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
     ), /*#__PURE__*/
 
     React.createElement("div", { className: "home-backup" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--journal", onClick: () => onOpenJournal && onOpenJournal() }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-btn--journal__icon", "aria-hidden": "true" }, "\u270D"), "My Journal \u2014 Click here to manage what I have written"
+    React.createElement("button", { className: "rc-btn rc-btn--journal", onClick: () => onOpenJournal && onOpenJournal(), "aria-label": "My journal \u2014 see and manage what you have written" }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-btn--journal__icon", "aria-hidden": "true" }, window.OTIcon('pen')), "My journal"
     )
     ), /*#__PURE__*/
 
@@ -683,7 +683,7 @@ function BigPictureView({ sessions, themes, embedded }) {
     !embedded ? /*#__PURE__*/React.createElement(PageHero, { img: "assets/img/ot-overview.webp", eyebrow: "OT OVERVIEW · BIG PICTURE", title: "The Big Picture", sub: "Every session and theme, woven together across the Old Testament." }) : null, /*#__PURE__*/
     !embedded ? /*#__PURE__*/
     React.createElement("div", { className: "bigpic-selector" }, /*#__PURE__*/
-    React.createElement("label", { className: "bigpic-selector__label", htmlFor: "bigpic-upto" }, "Display the big picture overview until session:"
+    React.createElement("label", { className: "bigpic-selector__label", htmlFor: "bigpic-upto" }, "Show sessions up to:"
 
     ), /*#__PURE__*/
     React.createElement("select", { id: "bigpic-upto", className: "bigpic-selector__select",
@@ -694,7 +694,7 @@ function BigPictureView({ sessions, themes, embedded }) {
     )
     ), /*#__PURE__*/
     React.createElement("button", { type: "button", className: "bigpic-selector__all",
-      onClick: () => setUpToId(studySessions.length ? studySessions[studySessions.length - 1].id : null) }, "Display all sessions"
+      onClick: () => setUpToId(studySessions.length ? studySessions[studySessions.length - 1].id : null) }, "Show all sessions"
 
     ), /*#__PURE__*/
     React.createElement("p", { className: "bigpic-selector__hint" }, "(Strongly recommended to go through a study/recap first before seeing where it fits into the overview)")
@@ -704,7 +704,7 @@ function BigPictureView({ sessions, themes, embedded }) {
 
     React.createElement("div", { className: "bigpic-legend" }, /*#__PURE__*/
     React.createElement("div", { className: "bigpic-legend__row" }, /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__grid-icon", "aria-hidden": "true" }, "\u229E"), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-legend__grid-icon", "aria-hidden": "true" }, window.OTIcon('grid', 20)), /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__text" }, "Each ", /*#__PURE__*/
     React.createElement("strong", null, "column"), " is ONE session \u2014 each ", /*#__PURE__*/React.createElement("strong", null, "row"), " addresses a specific thread."
     )
@@ -733,7 +733,7 @@ function BigPictureView({ sessions, themes, embedded }) {
 
     !upToId ? /*#__PURE__*/
     React.createElement("div", { className: "bigpic-placeholder" }, /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-placeholder__icon" }, "\u229E"), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-placeholder__icon" }, window.OTIcon('grid', 28)), /*#__PURE__*/
     React.createElement("p", null, "Please ", /*#__PURE__*/React.createElement("strong", null, "SELECT a session above"), " to see the big picture in previous sessions.")
     ) : /*#__PURE__*/
 
@@ -1341,7 +1341,7 @@ function MatrixViewPage({ sessions, themes }) {
     window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "matrix" }) : null, /*#__PURE__*/
     React.createElement(PageHero, { img: "assets/img/gen1.webp", eyebrow: "OT OVERVIEW · MATRIX", title: "The Matrix", sub: "Every theme against every session, point by point in one grid." }), /*#__PURE__*/
     React.createElement("div", { className: "bigpic-selector" }, /*#__PURE__*/
-    React.createElement("label", { className: "bigpic-selector__label", htmlFor: "matrix-upto" }, "Show the matrix grid until session:"
+    React.createElement("label", { className: "bigpic-selector__label", htmlFor: "matrix-upto" }, "Show sessions up to:"
 
     ), /*#__PURE__*/
     React.createElement("select", { id: "matrix-upto", className: "bigpic-selector__select",
@@ -1352,7 +1352,7 @@ function MatrixViewPage({ sessions, themes }) {
     )
     ), /*#__PURE__*/
     React.createElement("button", { type: "button", className: "bigpic-selector__all",
-      onClick: () => setUpToId(studySessions.length ? studySessions[studySessions.length - 1].id : null) }, "Display all sessions"
+      onClick: () => setUpToId(studySessions.length ? studySessions[studySessions.length - 1].id : null) }, "Show all sessions"
 
     ), /*#__PURE__*/
     React.createElement("p", { className: "bigpic-selector__hint" }, "(Strongly recommended to go through a study/recap first before seeing the full grid)")
@@ -1360,7 +1360,7 @@ function MatrixViewPage({ sessions, themes }) {
 
     React.createElement("div", { className: "bigpic-legend" }, /*#__PURE__*/
     React.createElement("div", { className: "bigpic-legend__row" }, /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__grid-icon", "aria-hidden": "true" }, "\u25A6"), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-legend__grid-icon", "aria-hidden": "true" }, window.OTIcon('matrix', 20)), /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__text" }, "Each ", /*#__PURE__*/
     React.createElement("strong", null, "column"), " is ONE session \u2014 each ", /*#__PURE__*/React.createElement("strong", null, "row"), " is one thread. Every cell shows that session's point for that thread."
     )
@@ -1375,7 +1375,7 @@ function MatrixViewPage({ sessions, themes }) {
 
     !upToId ? /*#__PURE__*/
     React.createElement("div", { className: "bigpic-placeholder" }, /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-placeholder__icon" }, "\u25A6"), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-placeholder__icon" }, window.OTIcon('matrix', 28)), /*#__PURE__*/
     React.createElement("p", null, "Please ", /*#__PURE__*/React.createElement("strong", null, "SELECT a session above"), " to see the thematic grid for the sessions covered so far.")
     ) : /*#__PURE__*/
 
