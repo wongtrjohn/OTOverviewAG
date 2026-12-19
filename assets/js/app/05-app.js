@@ -540,7 +540,97 @@ function IntroductionPage({ sessions, themes, onNavigate }) {
 }
 
 /* ─── BigPictureView ─────────────────────────────────────────────────── */
+/* ─── Phone Big Picture (≤600px) ──────────────────────────────────────────
+   The subway map needs a wide screen; on phones each session becomes one row:
+   picture, number, title, a dot per thread (big filled = main thread, small
+   ring = also present) and a cross when it has an NT fulfilment. Tap a row to
+   read that session's thread lines. Same data and rules as the map. */
+function useIsPhone() {
+  const q = '(max-width: 600px)';
+  const [m, setM] = useStateA(() => typeof window.matchMedia === 'function' && window.matchMedia(q).matches);
+  useEffectA(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia(q);
+    const on = () => setM(mq.matches);
+    mq.addEventListener ? mq.addEventListener('change', on) : mq.addListener(on);
+    return () => {mq.removeEventListener ? mq.removeEventListener('change', on) : mq.removeListener(on);};
+  }, []);
+  return m;
+}
+function bplBold(text) {
+  /* **bold** markers in the workbook text → <strong>; everything else as plain text */
+  return String(text || '').split('**').map((part, i) => i % 2 ? /*#__PURE__*/React.createElement("strong", { key: i }, part) : part);
+}
+function BigPicturePhoneList({ sessions, themes }) {
+  const [openId, setOpenId] = useStateA(null);
+  const hasContent = window.hasContent, isPrimary = window.isPrimary, longPassage = window.longPassage;
+  const T = ['kingdom', 'salvation', 'promises'].map((id) => themes.find((t) => t.id === id)).filter(Boolean);
+  const nt = themes.find((t) => t.id === 'nt');
+  const extra = themes.filter((t) => !['kingdom', 'salvation', 'promises', 'nt'].includes(t.id));
+  const pad = (n) => (n < 10 ? '0' : '') + n;
+  return (/*#__PURE__*/
+    React.createElement("div", { className: "bpl" }, /*#__PURE__*/
+    React.createElement("div", { className: "bpl__head", "aria-hidden": "true" }, /*#__PURE__*/
+    React.createElement("span", { className: "bpl__head-label" }, "Session"),
+    T.map((t) => /*#__PURE__*/React.createElement("span", { key: t.id, className: "bpl__head-col", style: { color: 'var(--c-' + t.id + ')' } }, t.short)), /*#__PURE__*/
+    React.createElement("span", { className: "bpl__head-col" }, "NT")
+    ),
+    sessions.map((s) => {
+      const open = openId === s.id;
+      const mains = T.filter((t) => hasContent(s, t) && isPrimary(s, t)).map((t) => t.short);
+      const present = T.filter((t) => hasContent(s, t) && !isPrimary(s, t)).map((t) => t.short);
+      const hasNt = !!(nt && hasContent(s, nt));
+      const summary = 'Session ' + s.id + ', ' + s.topic +
+      (mains.length ? '. Main thread: ' + mains.join(' and ') : '') +
+      (present.length ? '. Also: ' + present.join(', ') : '') +
+      (hasNt ? '. Fulfilled in Jesus' : '');
+      const lines = T.concat(extra).filter((t) => hasContent(s, t)).map((t) => ({ id: t.id, name: t.label + (isPrimary(s, t) ? ' · main' : ''), text: s[t.key] }));
+      return (/*#__PURE__*/
+        React.createElement("div", { key: s.id, className: "bpl__item" + (open ? " is-open" : "") }, /*#__PURE__*/
+        React.createElement("button", { type: "button", className: "bpl__row", "aria-expanded": open, "aria-label": summary,
+          onClick: () => setOpenId(open ? null : s.id) },
+        s.image ? /*#__PURE__*/React.createElement("span", { className: "bpl__thumb", style: { backgroundImage: 'url("' + s.image + '")' }, "aria-hidden": "true" }) : /*#__PURE__*/
+        React.createElement("span", { className: "bpl__thumb bpl__thumb--empty", "aria-hidden": "true" }), /*#__PURE__*/
+        React.createElement("span", { className: "bpl__name" }, /*#__PURE__*/
+        React.createElement("span", { className: "bpl__num" }, "Session " + pad(s.id)), /*#__PURE__*/
+        React.createElement("span", { className: "bpl__title" }, s.topic)
+        ),
+        T.map((t) => {
+          const has = hasContent(s, t), main = has && isPrimary(s, t);
+          return (/*#__PURE__*/React.createElement("span", { key: t.id, className: "bpl__cell", "aria-hidden": "true" }, /*#__PURE__*/
+            React.createElement("span", { className: "bpl__dot" + (main ? " is-main" : has ? " is-on" : ""), style: { '--dc': 'var(--c-' + t.id + ')' } })));
+        }), /*#__PURE__*/
+        React.createElement("span", { className: "bpl__cell", "aria-hidden": "true" }, hasNt ? /*#__PURE__*/React.createElement("span", { className: "bpl__cross" }, "\u271D") : null)
+        ),
+        open ? /*#__PURE__*/
+        React.createElement("div", { className: "bpl__detail" }, /*#__PURE__*/
+        React.createElement("p", { className: "bpl__ref" }, longPassage ? longPassage(s) : s.book + ' ' + s.chapter),
+        lines.map((l) => /*#__PURE__*/
+        React.createElement("div", { key: l.id, className: "bpl__line", style: { '--dc': 'var(--c-' + l.id + ', var(--ink-3))' } }, /*#__PURE__*/
+        React.createElement("span", { className: "bpl__line-name" }, l.name), /*#__PURE__*/
+        React.createElement("span", { className: "bpl__line-text" }, bplBold(l.text))
+        )
+        ),
+        hasNt ? /*#__PURE__*/
+        React.createElement("div", { className: "bpl__line", style: { '--dc': 'var(--c-nt)' } }, /*#__PURE__*/
+        React.createElement("span", { className: "bpl__line-name" }, nt.label + (s.ntPassage ? ' · ' + s.ntPassage : '')), /*#__PURE__*/
+        React.createElement("span", { className: "bpl__line-text" }, bplBold(s[nt.key]))
+        ) : null,
+        s.mainPoint ? /*#__PURE__*/
+        React.createElement("div", { className: "bpl__line", style: { '--dc': 'var(--ink)' } }, /*#__PURE__*/
+        React.createElement("span", { className: "bpl__line-name" }, "Main point"), /*#__PURE__*/
+        React.createElement("span", { className: "bpl__line-text" }, bplBold(s.mainPoint))
+        ) : null
+        ) :
+        null
+        ));
+    })
+    ));
+}
+window.BigPicturePhoneList = BigPicturePhoneList;
+
 function BigPictureView({ sessions, themes, embedded }) {
+  const isPhone = useIsPhone();
   const studySessions = useMemoA(() => sessions.filter((s) => s.id !== 1 && !isReviewSession(s)), [sessions]);
   const [upToId, setUpToId] = useStateA(() => {const ss = sessions.filter((s) => s.id !== 1 && !isReviewSession(s));return ss.length ? ss[ss.length - 1].id : null;});
   const [search, setSearch] = useStateA('');
@@ -654,7 +744,13 @@ function BigPictureView({ sessions, themes, embedded }) {
       matchCount: searchMatchIds ? searchMatchIds.size : filteredBySession.length,
       total: filteredBySession.length })
     ) :
-    null, /*#__PURE__*/
+    null,
+    isPhone ? /*#__PURE__*/
+    React.createElement(React.Fragment, null, /*#__PURE__*/
+    React.createElement(BigPicturePhoneList, { sessions: displaySessions, themes: shownThemes }), /*#__PURE__*/
+    React.createElement(TensionRevealToggle, { open: showTension, onToggle: () => setShowTension((v) => !v) })
+    ) : /*#__PURE__*/
+    React.createElement(React.Fragment, null, /*#__PURE__*/
     React.createElement("div", { className: "matrix-sizer" }, /*#__PURE__*/
     React.createElement("span", { className: "matrix-sizer__label" }, "Box width"), /*#__PURE__*/
     React.createElement("span", { className: "matrix-sizer__end" }, "Compact"), /*#__PURE__*/
@@ -695,6 +791,7 @@ function BigPictureView({ sessions, themes, embedded }) {
       onPinTheme: (id) => setPinnedTheme(pinnedTheme === id ? null : id),
       labelFooter: /*#__PURE__*/React.createElement(TensionRevealToggle, { open: showTension, onToggle: () => setShowTension((v) => !v) }) }) :
     null
+    )
     )
 
     ));
