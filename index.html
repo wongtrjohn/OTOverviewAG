@@ -8737,6 +8737,30 @@ body.is-recap-mode .sidenav{
   .home-card__glyph{ display: inline-flex; align-items: center; justify-content: center; }
   .bigpic-placeholder__icon .ot-icon{ width: 40px; height: 40px; }
   </style>
+  <style id="v38-session">
+  /* v38 — session page closer to the Page B mockup. Delete to revert styles.
+     (OTThreadChips in 04-recap.js renders the chips.) */
+  /* the top bar already has "All sessions"; the banner already names the session */
+  .rc-session__bar{ display: none !important; }
+  /* step cards: bring back the coloured top bar; round number badge; outline Open/Close */
+  .rc-tile{ border-top: 4px solid var(--tile-color) !important; background: var(--bg-card); }
+  .rc-tile__watermark{ display: none; }
+  .rc-tile__step{ width: 38px; height: 38px; border-radius: 50%; font: 500 14px/1 var(--sans); letter-spacing: 0; }
+  .rc-tile__label{ font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.15; }
+  .rc-tile__act, .rc-tile.is-open .rc-tile__act{ background: transparent; color: var(--ink); border-color: rgba(28,24,21,0.18); }
+  .rc-tile__act{ text-transform: capitalize !important; }
+  /* thread chips under the banner */
+  .ot-chips{ list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; padding: 0; }
+  .ot-chip{ display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--dc); color: var(--dc); background: var(--bg-card); font: 500 13.5px/1 var(--sans); }
+  .ot-chip.is-main{ background: var(--dc); color: #fffdf8; }
+  .ot-chip__dot{ width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .ot-chip__main{ opacity: .85; }
+  @media (max-width: 600px){
+    .rc-mode__body{ padding: 20px 16px 96px !important; }
+    .rc-session__banner{ min-height: 220px; }
+  }
+  </style>
 </head>
 <body style="font-size: 14px">
 

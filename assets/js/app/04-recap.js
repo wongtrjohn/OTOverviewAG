@@ -502,8 +502,23 @@ function CR_ACTSPrayer({ session, sd, patch }) {
 
 }
 
-/* ────────────────── Main recap-per-session view ────────────────── */
 
+/* ── OTThreadChips — which threads this session carries, under the banner ──
+   Main thread(s) (workbook "highlight" column) first and filled; others that
+   have text in this session follow as outlines. Same rules as the Big Picture. */
+function OTThreadChips({ session }) {
+  const themes = (window.OT_THEMES || []).filter((t) => ['kingdom', 'salvation', 'promises'].includes(t.id));
+  const has = window.hasContent, prim = window.isPrimary;
+  if (!session || !has || !prim) return null;
+  const on = themes.filter((t) => has(session, t)).map((t) => ({ t, main: prim(session, t) })).sort((x, y) => (y.main ? 1 : 0) - (x.main ? 1 : 0));
+  if (!on.length) return null;
+  return React.createElement("ul", { className: "ot-chips", "aria-label": "Threads in this session" },
+    on.map(({ t, main }) => React.createElement("li", { key: t.id, className: "ot-chip" + (main ? " is-main" : ""), style: { '--dc': 'var(--c-' + t.id + ')' } },
+      React.createElement("span", { className: "ot-chip__dot", "aria-hidden": "true" }), t.short, main ? React.createElement("span", { className: "ot-chip__main" }, " \u00B7 main") : null)));
+}
+window.OTThreadChips = OTThreadChips;
+
+/* ────────────────── Main recap-per-session view ────────────────── */
 function CR_SessionRecap({ session, sessions, themes, onBack, mode }) {
   const meditate = mode === "meditate";
   const renderMultiline = window.renderMultiline;
@@ -618,6 +633,7 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode }) {
     )
     ) :
     null, /*#__PURE__*/
+    window.OTThreadChips ? /*#__PURE__*/React.createElement(window.OTThreadChips, { session: session }) : null, /*#__PURE__*/
 
 
     !meditate ? /*#__PURE__*/
