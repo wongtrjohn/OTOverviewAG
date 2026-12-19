@@ -8777,6 +8777,31 @@ body.is-recap-mode .sidenav{
   .rc-context__label{ color: var(--ink-3); }
   .rc-context::before{ display: none; }
   </style>
+  <style id="v40-home">
+  /* v40 — Home closer to the Page B mockup. Delete to revert. */
+  /* card links: italic serif, terracotta */
+  .home-card__cta{ font: italic 500 18px/1.3 var(--serif); letter-spacing: 0; color: var(--c-salvation); margin-top: 10px; }
+  /* "Start here" tag: terracotta label instead of a brown box */
+  .home-card__start-tag{ background: none; color: var(--c-salvation); padding: 0; border-radius: 0; font: 500 11px/1.2 var(--sans); letter-spacing: .15em; }
+  .home-card--intro-hero{ background: var(--bg-card) !important; border: 1.5px solid rgba(194,69,30,0.45) !important; box-shadow: 0 14px 34px -22px rgba(194,69,30,0.5) !important; }
+  /* Recap Mode card: warm-black ink */
+  .home-card--featured{ background: var(--ink); border-color: var(--ink); }
+  .home-card--featured:hover{ background: #000; border-color: var(--ink); }
+  .home-card--featured .home-card__glyph, .home-card--featured .home-card__cta{ color: #e9c98f; }
+  .home-card--featured .home-card__title{ color: var(--bg); }
+  .home-card--featured .home-card__desc{ color: rgba(250,247,240,0.8); }
+  /* section rule and the 1-2-3 path in the Intake accents */
+  .home-screen__section-head{ border-top: 1px solid var(--hair, rgba(28,24,21,0.14)); }
+  .home-path__step{ color: var(--ink); font-weight: 500; }
+  .home-path__step b{ width: 24px; height: 24px; background: var(--c-salvation); font-weight: 500; }
+  .home-path__arrow{ color: var(--muted); font-weight: 400; }
+  /* Continue card and the 1-2-3 box: plain cards like the rest */
+  .home-continue, .home-path{ background: var(--bg-card); }
+  .home-continue__icon{ background: var(--ink); }
+  .home-continue__label{ color: var(--ink); }
+  .home-continue__sub{ color: var(--ink-3); }
+  .home-continue__cta{ color: var(--c-salvation); }
+  </style>
 </head>
 <body style="font-size: 14px">
 
