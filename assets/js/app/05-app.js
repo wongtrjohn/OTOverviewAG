@@ -621,9 +621,9 @@ function BigPictureView({ sessions, themes, embedded }) {
     ), /*#__PURE__*/
     React.createElement("div", { className: "bigpic-legend__row" }, /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__dots-demo", "aria-label": "Example of big bold dots" }, /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__dot bigpic-legend__dot--primary", style: { "--dc": "oklch(0.52 0.13 75)" } }), /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__dot bigpic-legend__dot--primary", style: { "--dc": "oklch(0.50 0.18 25)" } }), /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__dot bigpic-legend__dot--primary", style: { "--dc": "oklch(0.45 0.14 250)" } })
+    React.createElement("span", { className: "bigpic-legend__dot bigpic-legend__dot--primary", style: { "--dc": "var(--c-kingdom)" } }), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-legend__dot bigpic-legend__dot--primary", style: { "--dc": "var(--c-salvation)" } }), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-legend__dot bigpic-legend__dot--primary", style: { "--dc": "var(--c-promises)" } })
     ), /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__text" }, "The ", /*#__PURE__*/
     React.createElement("strong", null, "big, bold dots"), " (like those shown) represent the ", /*#__PURE__*/React.createElement("strong", null, "main thread(s)"), " of that particular session."
@@ -631,9 +631,9 @@ function BigPictureView({ sessions, themes, embedded }) {
     ), /*#__PURE__*/
     React.createElement("div", { className: "bigpic-legend__row" }, /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__dots-demo", "aria-label": "Example of smaller hollow dots" }, /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__dot", style: { "--dc": "oklch(0.52 0.13 75)" } }), /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__dot", style: { "--dc": "oklch(0.50 0.18 25)" } }), /*#__PURE__*/
-    React.createElement("span", { className: "bigpic-legend__dot", style: { "--dc": "oklch(0.45 0.14 250)" } })
+    React.createElement("span", { className: "bigpic-legend__dot", style: { "--dc": "var(--c-kingdom)" } }), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-legend__dot", style: { "--dc": "var(--c-salvation)" } }), /*#__PURE__*/
+    React.createElement("span", { className: "bigpic-legend__dot", style: { "--dc": "var(--c-promises)" } })
     ), /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__text" }, "Smaller ", /*#__PURE__*/
     React.createElement("strong", null, "hollow dots"), " indicate the thread is present but not the main focus of that session."

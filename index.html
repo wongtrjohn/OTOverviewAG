@@ -1986,32 +1986,32 @@
    ========================================================= */
 :root{
   /* parchment / ink palette */
-  --bg:        #f3ecd9;
-  --bg-warm:   #ede3c9;
-  --bg-card:   #fbf7ec;
-  --bg-card-2: #f7f1de;
-  --ink:       #1d1812;
-  --ink-2:     #3d342a;
-  --ink-3:     #6e6452;
-  --muted:     #736750;
-  --rule:      #d5c8a8;
-  --rule-2:    #c2b491;
+  --bg:        #faf7f0;   /* Intake paper (was #f3ecd9) */
+  --bg-warm:   #efe7d8;
+  --bg-card:   #fffdf8;
+  --bg-card-2: #f6f1e7;
+  --ink:       #1c1815;
+  --ink-2:     #3d372f;
+  --ink-3:     #5b544b;
+  --muted:     #756d61;
+  --rule:      #ddd5c6;
+  --rule-2:    #c9bfad;
 
   /* theme accents (oklch, same chroma family) */
-  --c-kingdom:    oklch(0.52 0.13 75);    /* gold */
-  --c-salvation:  oklch(0.50 0.18 25);    /* deep red */
-  --c-promises:   oklch(0.45 0.14 250);   /* deep blue */
+  --c-kingdom:    #8a6420;    /* Intake ochre, text-safe (fill tone #b7873b) */
+  --c-salvation:  #c2451e;    /* Intake terracotta */
+  --c-promises:   #3e6b4f;    /* Intake green */
   --c-intention:  oklch(0.50 0.14 310);   /* violet */
   --c-reality:    oklch(0.46 0.05 55);    /* clay */
-  --c-nt:         oklch(0.50 0.10 160);   /* emerald */
+  --c-nt:         #3f5873;    /* slate — kept apart from the Promises green */
   --c-mainPoint:  oklch(0.42 0.02 70);    /* warm ink (matrix Main Point row) */
 
-  --c-kingdom-soft:    oklch(0.92 0.06 75 / 0.55);
-  --c-salvation-soft:  oklch(0.92 0.06 25 / 0.55);
-  --c-promises-soft:   oklch(0.92 0.05 250 / 0.55);
+  --c-kingdom-soft:    rgba(183,135,59,0.16);
+  --c-salvation-soft:  rgba(194,69,30,0.12);
+  --c-promises-soft:   rgba(62,107,79,0.13);
   --c-intention-soft:  oklch(0.92 0.05 310 / 0.55);
   --c-reality-soft:    oklch(0.92 0.03 55 / 0.55);
-  --c-nt-soft:         oklch(0.92 0.05 160 / 0.55);
+  --c-nt-soft:         rgba(63,88,115,0.12);
   --c-mainPoint-soft:  oklch(0.92 0.02 70 / 0.55);
 
   --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
@@ -2030,8 +2030,8 @@ body{
   line-height:1.5;
   color:var(--ink);
   background:
-    radial-gradient(1200px 600px at 12% -10%, oklch(0.95 0.04 75 / 0.6), transparent 60%),
-    radial-gradient(900px 500px at 90% 8%, oklch(0.94 0.05 25 / 0.35), transparent 60%),
+    radial-gradient(1200px 600px at 12% -10%, rgba(183,135,59,0.10), transparent 60%),
+    radial-gradient(900px 500px at 90% 8%, rgba(194,69,30,0.05), transparent 60%),
     var(--bg);
   background-attachment: fixed;
   min-height:100vh;
