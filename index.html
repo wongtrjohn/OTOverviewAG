@@ -8661,6 +8661,43 @@ body.is-recap-mode .sidenav{
     outline: 2px solid var(--c-salvation); outline-offset: 2px;
   }
   </style>
+  <style id="v35-phone">
+  /* v35 — phone fixes (delete this block to revert):
+     Jump to becomes a bottom-right pill that never covers text;
+     the Recap header shrinks from ~172px to ~120px. */
+  @media (max-width: 1040px){
+    .sidenav-fab{
+      left: auto !important; top: auto !important; right: 16px !important; bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+      transform: none !important; width: auto !important; height: auto !important; min-height: 48px;
+      flex-direction: row; gap: 8px; padding: 0 18px 0 15px; border-radius: 999px;
+      box-shadow: 0 10px 24px -10px rgba(28,24,21,0.6);
+    }
+    .sidenav-fab__txt{ writing-mode: horizontal-tb; font-size: 14px; font-weight: 500; letter-spacing: 0; }
+    .sidenav-fab__icon{ font-size: 16px; }
+  }
+  /* Collapsible section headers: lines no longer touch; hint readable on the dark card */
+  .rc-collapse__label{ line-height: 1.3; }
+  .rc-collapse__head{ flex-wrap: wrap; row-gap: 6px; }
+  .rc-collapse--prev-mp .rc-collapse__hint{ color: rgba(240,236,228,0.78); }
+  @media (max-width: 600px){
+    .rc-mode__topbar{
+      display: grid !important; grid-template-columns: auto 1fr; align-items: center;
+      column-gap: 10px; row-gap: 10px; padding: 10px 16px 12px !important;
+    }
+    .rc-mode__topnav{ grid-column: 1 / -1; grid-row: 1; display: flex; gap: 8px; flex-wrap: nowrap; }
+    .rc-mode__topnav .rc-btn{ padding: 0 13px; font-size: 13.5px; white-space: nowrap; }
+    .rc-collapse__hint{ margin-left: 0; flex-basis: 100%; line-height: 1.4; }
+    .rc-mode__title{ display: none !important; } /* phones: saves a row; the Study / Meditate switch below shows where you are */
+    .rc-modetoggle-wrap{ grid-column: 1 / -1; grid-row: 2; margin: 0 !important; width: 100%; }
+    .rc-modetoggle__label{
+      position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .rc-modetoggle{ width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; }
+    .rc-modetoggle__btn{ justify-content: center; }
+    /* leave room at the bottom so the Jump to pill never sits on the last line */
+    .rc-mode__body, .home-screen, .shell{ padding-bottom: 96px !important; }
+  }
+  </style>
 </head>
 <body style="font-size: 14px">
 
