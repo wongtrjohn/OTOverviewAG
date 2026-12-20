@@ -8971,6 +8971,82 @@ body.is-recap-mode .sidenav{
   /* mode switch on top: shorter labels fit one line */
   .rc-modetoggle__btn{ white-space: nowrap; }
   </style>
+  <style id="v44-session">
+  /* v44 — Session page (Meditate + Study) like the Page B mockup. Delete to revert. */
+  /* parts in the Intake palette, closer together */
+  .rc-tilegrid{ gap: 16px !important; }
+  .rc-tilegrid > .rc-tile{ margin: 0 !important; }
+  .rc-tile--divisions{ --tile-color: #b7873b; --tile-badge: #8a6420; }
+  .rc-tile--mainpoint{ --tile-color: var(--ink); }
+  .rc-tile--threads  { --tile-color: var(--c-salvation); }
+  .rc-tile--tension  { --tile-color: var(--c-promises); }
+  .rc-tile--apply    { --tile-color: var(--c-nt); }
+  .rc-tile--pray     { --tile-color: #8a6420; }
+  .rc-tile{ border-radius: 20px !important; box-shadow: 0 8px 22px -18px rgba(28,24,21,0.5) !important; }
+  .rc-tile__step{ background: var(--tile-badge, var(--tile-color)) !important; color: #fffdf8 !important; }
+  .rc-tile.is-done .rc-tile__step{ background: var(--c-promises) !important; }
+  .rc-tile__act{ display: inline-flex !important; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px !important; border-radius: 18px !important;
+    border: 1px solid var(--hair-2, rgba(28,24,21,0.16)) !important; background: transparent !important; color: var(--ink) !important; font: 400 13px/1 var(--sans) !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .rc-tile.is-open .rc-tile__act{ background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+  .rc-tile__watermark{ display: none; }
+  /* progress under the thread chips */
+  .rc-parts-progress{ display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; }
+  .rc-parts-progress__lede{ margin: 0; font: italic 400 17px/1.4 var(--serif); color: #3d372f; }
+  .rc-parts-progress__bar{ display: grid; gap: 4px; }
+  .rc-parts-progress__bar span{ height: 4px; border-radius: 2px; background: rgba(28,24,21,0.12); }
+  .rc-parts-progress__bar span.is-done{ background: var(--c-promises); }
+  .rc-parts-progress__text{ font: 400 13px/1.3 var(--sans); color: var(--ink-3); }
+  .rc-tilegrid__lede{ font: 400 13.5px/1.4 var(--sans) !important; color: var(--ink-3) !important; margin: 6px 0 2px !important; }
+  /* Meditate prayer: guided ACTS buttons */
+  .rc-medpray__guided{ display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .rc-medpray__guided-label{ font: 400 13px/1.3 var(--sans); color: var(--ink-3); }
+  .rc-medpray__chips{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .rc-medpray__chip{ min-height: 44px; border-radius: 12px; border: 1px solid transparent; background: #f3ebdd; color: var(--ink); font: 400 14px/1 var(--sans); cursor: pointer; }
+  .rc-medpray__chip:hover{ border-color: var(--hair-2, rgba(28,24,21,0.22)); }
+  .rc-medpray__chip:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* Study: one "Before we begin / Look out for" card */
+  .rc-begin{ display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; border-radius: 20px; background: #f7efdf; border: 1px solid rgba(183,135,59,0.35); }
+  .rc-begin .rc-begin__part{ margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  .rc-begin .rc-begin__part + .rc-begin__part{ padding-top: 14px !important; border-top: 1px solid rgba(183,135,59,0.3) !important; }
+  .rc-begin .rc-begin__label{ display: block; margin: 0 0 6px; font: 500 11px/1.2 var(--sans) !important; letter-spacing: .15em !important; text-transform: uppercase; color: #8a6420 !important; }
+  .rc-begin .rc-begin__pray{ margin: 0; font: italic 400 18px/1.4 var(--serif) !important; color: var(--ink) !important; }
+  .rc-begin .rc-context__body, .rc-begin .rc-context__body p{ font: 400 15px/1.55 var(--sans); color: #3d372f; margin: 0; }
+  /* previous session's main point: a quiet link-style row */
+  .rc-collapse--prev-mp{ background: transparent !important; border: 1px dashed var(--hair-2, rgba(28,24,21,0.22)) !important; box-shadow: none !important; }
+  .rc-collapse--prev-mp > .rc-collapse__head{ background: transparent !important; color: var(--ink-3) !important; font: 400 14px/1.35 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .rc-collapse--prev-mp .rc-collapse__label{ color: var(--ink) !important; font: 500 14px/1.35 var(--sans) !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .rc-collapse--prev-mp .rc-collapse__hint{ color: var(--ink-3) !important; }
+  /* "Done with the recap?" dark card */
+  .rc-collapse--at-a-glance > .rc-collapse__head{ text-align: left !important; justify-content: flex-start !important; background: var(--ink) !important; border-radius: 20px !important; padding: 20px 22px !important; }
+  .rc-glance-label{ text-align: left !important; align-items: flex-start !important; }
+  .rc-glance-label__l1{ color: #e9c98f !important; font: 500 10.5px/1.2 var(--sans) !important; letter-spacing: .15em !important; text-transform: uppercase; }
+  .rc-glance-label__l2{ color: #faf7f0 !important; font: 400 21px/1.2 var(--serif) !important; }
+  .rc-glance-label__l3{ color: rgba(250,247,240,0.65) !important; font: italic 400 14px/1.3 var(--serif) !important; }
+  .rc-collapse--at-a-glance:not(.is-open){ left: auto !important; transform: none !important; width: 100% !important; max-width: 100% !important; border-radius: 20px !important; background: none !important; border: 0 !important; box-shadow: none !important; overflow: hidden; }
+  .rc-collapse--at-a-glance:not(.is-open) > .rc-collapse__head{ width: 100%; }
+  .rc-collapse--at-a-glance.is-open > .rc-collapse__head{ border-radius: 0 !important; }
+  .rc-collapse--prev-mp{ margin: 0 !important; border-radius: 16px; }
+  .rc-collapse--prev-mp > .rc-collapse__head{ display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; padding: 12px 16px !important; border: 0 !important; border-radius: 16px !important; text-align: left; }
+  .rc-collapse--prev-mp .rc-collapse__chev{ font-size: 11px; color: var(--ink-3); }
+  .rc-collapse--prev-mp > .rc-collapse__head{ flex-wrap: nowrap !important; align-items: flex-start !important; }
+  .rc-collapse--prev-mp .rc-collapse__label{ flex: 1 1 0; min-width: 0; }
+  .rc-collapse--prev-mp .rc-collapse__hint{ display: none; }
+  .rc-collapse--prev-mp .rc-collapse__hint{ flex-basis: 100%; font-size: 12.5px !important; }
+  .rc-collapse--prev-mp .rc-collapse__body{ padding: 0 16px 14px !important; }
+  .rc-collapse--prev-mp .rc-prevmp__session-label{ color: var(--ink-3) !important; }
+  .rc-collapse--prev-mp .rc-prevmp__text{ color: var(--ink) !important; }
+  .rc-collapse.rc-collapse--prev-mp > .rc-collapse__head, .rc-collapse.rc-collapse--prev-mp.is-open > .rc-collapse__head, .rc-collapse.rc-collapse--prev-mp > .rc-collapse__head:hover{ background: transparent !important; color: var(--ink-3) !important; }
+  .rc-collapse.rc-collapse--prev-mp.is-open .rc-collapse__label{ color: var(--ink) !important; }
+  /* footer: previous / next, all sessions, reset */
+  .rc-session__foot{ flex-direction: column; align-items: stretch; gap: 14px; }
+  .rc-session__pager{ display: flex; justify-content: space-between; gap: 12px; }
+  .rc-session__pager-btn{ display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; background: none; border: 0; color: var(--ink-3); font: 400 14px/1.3 var(--sans); cursor: pointer; text-align: left; }
+  .rc-session__pager-btn--next{ text-align: right; margin-left: auto; }
+  .rc-session__pager-btn:hover{ color: var(--ink); }
+  .rc-session__foot > .rc-btn{ align-self: center; }
+  .rc-session__reset{ align-self: center; min-height: 40px; background: none; border: 0; color: var(--muted); font: 400 13px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .rc-session__reset:hover{ color: var(--c-salvation); }
+  </style>
 </head>
 <body style="font-size: 14px">
 
