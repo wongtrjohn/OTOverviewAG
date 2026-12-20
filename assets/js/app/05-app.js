@@ -4,11 +4,11 @@ const { useState: useStateA, useMemo: useMemoA, useEffect: useEffectA } = React;
    bottom of the Introduction). Neutral strokes use currentColor so they read on
    both the dark intro boxes and the light home cards; thread accents are fixed. */
 const VIEW_ILLUS = {
-  intro: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="56" r="22" fill="#4a7c3f" fill-opacity="0.10"/><path d="M28 40 C 88 40, 124 56, 160 56" stroke="#b5894a" stroke-width="4" stroke-linecap="round"/><path d="M28 56 L 160 56" stroke="#a4423a" stroke-width="4" stroke-linecap="round"/><path d="M28 72 C 88 72, 124 56, 160 56" stroke="#3e6792" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="40" r="4.5" fill="#b5894a"/><circle cx="28" cy="56" r="4.5" fill="#a4423a"/><circle cx="28" cy="72" r="4.5" fill="#3e6792"/><g stroke="#4a7c3f" stroke-width="5" stroke-linecap="round"><line x1="180" y1="40" x2="180" y2="78"/><line x1="167" y1="52" x2="193" y2="52"/></g></svg>`,
-  recap: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="12" width="140" height="88" rx="9" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.30"/><rect x="40" y="12" width="140" height="20" rx="9" fill="#b5894a"/><rect x="40" y="25" width="140" height="7" fill="#b5894a"/><rect x="50" y="18" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.92"/><rect x="52" y="45" width="84" height="7" rx="3.5" fill="currentColor" fill-opacity="0.55"/><rect x="52" y="60" width="112" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><rect x="52" y="71" width="104" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><rect x="52" y="82" width="60" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><circle cx="160" cy="80" r="12" stroke="currentColor" stroke-opacity="0.16" stroke-width="4"/><circle cx="160" cy="80" r="12" stroke="#4a7c3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="54 30" transform="rotate(-90 160 80)"/></svg>`,
-  bigpicture: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-opacity="0.12"><line x1="46" y1="20" x2="46" y2="96"/><line x1="92" y1="20" x2="92" y2="96"/><line x1="138" y1="20" x2="138" y2="96"/><line x1="184" y1="20" x2="184" y2="96"/></g><polyline points="46,36 92,36 138,36 184,36" stroke="#b5894a" stroke-width="4" stroke-linecap="round"/><polyline points="46,58 92,58 138,58 184,58" stroke="#a4423a" stroke-width="4" stroke-linecap="round"/><polyline points="46,80 92,80 138,80 184,80" stroke="#3e6792" stroke-width="4" stroke-linecap="round"/><g>${[36,58,80].map(function(y){return [46,92,138,184].map(function(x){var c=y===36?'#b5894a':y===58?'#a4423a':'#3e6792';return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'"/>';}).join('');}).join('')}</g></svg>`,
-  thread: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><line x1="26" y1="22" x2="26" y2="96" stroke="#a4423a" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="34" r="5" fill="#a4423a"/><circle cx="26" cy="59" r="5" fill="#a4423a"/><circle cx="26" cy="84" r="5" fill="#a4423a"/><text x="42" y="42" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#a4423a">The thread of Salvation</text><text x="42" y="66" font-family="Georgia,serif" font-size="10" letter-spacing="1" fill="currentColor" fill-opacity="0.55">SUB-THREAD</text><text x="42" y="82" font-family="Georgia,serif" font-size="12.5" font-weight="600" fill="currentColor" fill-opacity="0.85">Saved through one Man</text></svg>`,
-  matrix: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="18" width="152" height="19.5" fill="#b5894a" fill-opacity="0.92"/><g fill="#ffffff" fill-opacity="0.85"><rect x="42" y="25" width="18" height="5" rx="2.5"/><rect x="80" y="25" width="18" height="5" rx="2.5"/><rect x="118" y="25" width="18" height="5" rx="2.5"/><rect x="156" y="25" width="18" height="5" rx="2.5"/></g><g fill="none" stroke="currentColor" stroke-opacity="0.28"><rect x="34" y="18" width="152" height="78"/><line x1="72" y1="18" x2="72" y2="96"/><line x1="110" y1="18" x2="110" y2="96"/><line x1="148" y1="18" x2="148" y2="96"/><line x1="34" y1="37.5" x2="186" y2="37.5"/><line x1="34" y1="57" x2="186" y2="57"/><line x1="34" y1="76.5" x2="186" y2="76.5"/></g><g fill="currentColor" fill-opacity="0.42"><rect x="42" y="44" width="22" height="5" rx="2.5"/><rect x="80" y="44" width="22" height="5" rx="2.5"/><rect x="118" y="63" width="22" height="5" rx="2.5"/><rect x="42" y="83" width="22" height="5" rx="2.5"/><rect x="118" y="83" width="18" height="5" rx="2.5"/></g><text x="156" y="51" font-size="13" fill="#a4423a">★</text><text x="156" y="70" font-size="13" fill="#4a7c3f">★</text></svg>`
+  intro: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="56" r="22" fill="#4a7c3f" fill-opacity="0.10"/><path d="M28 40 C 88 40, 124 56, 160 56" stroke="#b7873b" stroke-width="4" stroke-linecap="round"/><path d="M28 56 L 160 56" stroke="#c2451e" stroke-width="4" stroke-linecap="round"/><path d="M28 72 C 88 72, 124 56, 160 56" stroke="#3e6b4f" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="40" r="4.5" fill="#b7873b"/><circle cx="28" cy="56" r="4.5" fill="#c2451e"/><circle cx="28" cy="72" r="4.5" fill="#3e6b4f"/><g stroke="#4a7c3f" stroke-width="5" stroke-linecap="round"><line x1="180" y1="40" x2="180" y2="78"/><line x1="167" y1="52" x2="193" y2="52"/></g></svg>`,
+  recap: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="12" width="140" height="88" rx="9" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.30"/><rect x="40" y="12" width="140" height="20" rx="9" fill="#b7873b"/><rect x="40" y="25" width="140" height="7" fill="#b7873b"/><rect x="50" y="18" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.92"/><rect x="52" y="45" width="84" height="7" rx="3.5" fill="currentColor" fill-opacity="0.55"/><rect x="52" y="60" width="112" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><rect x="52" y="71" width="104" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><rect x="52" y="82" width="60" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><circle cx="160" cy="80" r="12" stroke="currentColor" stroke-opacity="0.16" stroke-width="4"/><circle cx="160" cy="80" r="12" stroke="#4a7c3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="54 30" transform="rotate(-90 160 80)"/></svg>`,
+  bigpicture: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-opacity="0.12"><line x1="46" y1="20" x2="46" y2="96"/><line x1="92" y1="20" x2="92" y2="96"/><line x1="138" y1="20" x2="138" y2="96"/><line x1="184" y1="20" x2="184" y2="96"/></g><polyline points="46,36 92,36 138,36 184,36" stroke="#b7873b" stroke-width="4" stroke-linecap="round"/><polyline points="46,58 92,58 138,58 184,58" stroke="#c2451e" stroke-width="4" stroke-linecap="round"/><polyline points="46,80 92,80 138,80 184,80" stroke="#3e6b4f" stroke-width="4" stroke-linecap="round"/><g>${[36,58,80].map(function(y){return [46,92,138,184].map(function(x){var c=y===36?'#b7873b':y===58?'#c2451e':'#3e6b4f';return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'"/>';}).join('');}).join('')}</g></svg>`,
+  thread: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><line x1="26" y1="22" x2="26" y2="96" stroke="#c2451e" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="34" r="5" fill="#c2451e"/><circle cx="26" cy="59" r="5" fill="#c2451e"/><circle cx="26" cy="84" r="5" fill="#c2451e"/><text x="42" y="42" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c2451e">The thread of Salvation</text><text x="42" y="66" font-family="Georgia,serif" font-size="10" letter-spacing="1" fill="currentColor" fill-opacity="0.55">SUB-THREAD</text><text x="42" y="82" font-family="Georgia,serif" font-size="12.5" font-weight="600" fill="currentColor" fill-opacity="0.85">Saved through one Man</text></svg>`,
+  matrix: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="18" width="152" height="19.5" fill="#b7873b" fill-opacity="0.92"/><g fill="#ffffff" fill-opacity="0.85"><rect x="42" y="25" width="18" height="5" rx="2.5"/><rect x="80" y="25" width="18" height="5" rx="2.5"/><rect x="118" y="25" width="18" height="5" rx="2.5"/><rect x="156" y="25" width="18" height="5" rx="2.5"/></g><g fill="none" stroke="currentColor" stroke-opacity="0.28"><rect x="34" y="18" width="152" height="78"/><line x1="72" y1="18" x2="72" y2="96"/><line x1="110" y1="18" x2="110" y2="96"/><line x1="148" y1="18" x2="148" y2="96"/><line x1="34" y1="37.5" x2="186" y2="37.5"/><line x1="34" y1="57" x2="186" y2="57"/><line x1="34" y1="76.5" x2="186" y2="76.5"/></g><g fill="currentColor" fill-opacity="0.42"><rect x="42" y="44" width="22" height="5" rx="2.5"/><rect x="80" y="44" width="22" height="5" rx="2.5"/><rect x="118" y="63" width="22" height="5" rx="2.5"/><rect x="42" y="83" width="22" height="5" rx="2.5"/><rect x="118" y="83" width="18" height="5" rx="2.5"/></g><text x="156" y="51" font-size="13" fill="#c2451e">★</text><text x="156" y="70" font-size="13" fill="#4a7c3f">★</text></svg>`
 };
 function ViewIllus({ name }) {
   return /*#__PURE__*/React.createElement("div", { className: "view-illus", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: VIEW_ILLUS[name] || "" } });
@@ -129,12 +129,54 @@ function HomeWelcome({ onChoose, onDismiss }) {
 
 }
 
+/* ─── Home: Big Picture / Thread / Matrix cards (Page B mockup) ───────── */
+function HomeViewCard({ icon, title, sub, cta, label, onClick, children }) {
+  return (/*#__PURE__*/
+    React.createElement("button", { className: "home-views__card", onClick: onClick, "aria-label": label }, /*#__PURE__*/
+    React.createElement("span", { className: "home-views__head" }, /*#__PURE__*/
+    React.createElement("span", { className: "home-views__icon", "aria-hidden": "true" }, window.OTIcon(icon, 15)), /*#__PURE__*/
+    React.createElement("span", { className: "home-views__titles" }, /*#__PURE__*/
+    React.createElement("span", { className: "home-views__title" }, title), /*#__PURE__*/
+    React.createElement("span", { className: "home-views__sub" }, sub))
+    ), /*#__PURE__*/
+    React.createElement("span", { className: "home-views__preview", "aria-hidden": "true" }, children), /*#__PURE__*/
+    React.createElement("span", { className: "home-views__cta", "aria-hidden": "true" }, cta, " \u2192")
+    ));
+}
+
+/* Real dots from the session data: filled = main thread, ring = thread present. */
+function HomeDotPreview({ sessions, themes }) {
+  const hasContent = window.hasContent, isPrimary = window.isPrimary;
+  const T = ['kingdom', 'salvation', 'promises'].map((id) => (themes || []).find((t) => t.id === id)).filter(Boolean);
+  const list = (sessions || []).filter((s) => s.id >= 2 && !isReviewSession(s));
+  if (!T.length || !list.length || !hasContent || !isPrimary) return null;
+  return (/*#__PURE__*/
+    React.createElement("span", { className: "home-dots", style: { gridTemplateColumns: 'repeat(' + list.length + ', 1fr)' } },
+    T.map((t) => list.map((s) => {
+      const on = hasContent(s, t), prim = on && isPrimary(s, t);
+      return React.createElement("span", { key: t.id + s.id, className: "home-dots__d" + (prim ? " is-main" : on ? " is-on" : ""), style: { '--dc': 'var(--c-' + t.id + ')' } });
+    }))
+    ));
+}
+
+function HomeMatrixPreview() {
+  const tint = ['', '', 'k', '', 's', '', 's', '', '', 'p', '', '', '', 'p', '', '', 'k', ''];
+  return (/*#__PURE__*/
+    React.createElement("span", { className: "home-mx" },
+    tint.map((c, i) => React.createElement("span", { key: i, className: "home-mx__c" + (c ? " home-mx__c--" + c : "") }))
+    ));
+}
+
 /* ─── HomeScreen v2 ──────────────────────────────────────────────────── */
 function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, onOpenWelcome, coachmark }) {
   let __last = null;
   try {const r = localStorage.getItem('OT_LAST_v1');if (r) __last = JSON.parse(r);} catch (e) {}
   const lastSession = __last && __last.sessionId ? (sessions || []).find((s) => s.id === __last.sessionId) : null;
   const PassageRef = window.PassageRef;
+  let journalCount = 0;
+  try {
+    (window.collectJournal ? window.collectJournal(sessions) : []).forEach((r) => r.groups.forEach((g) => {journalCount += g[1].length;}));
+  } catch (e) {journalCount = 0;}
   return (/*#__PURE__*/
     React.createElement("div", { className: "home-screen" }, /*#__PURE__*/
     React.createElement("header", { className: "home-screen__header" }, /*#__PURE__*/
@@ -168,9 +210,9 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
     ), /*#__PURE__*/
     React.createElement("div", { className: "home-screen__weave", "aria-hidden": "true" }, /*#__PURE__*/
     React.createElement("svg", { viewBox: "0 0 700 28", xmlns: "http://www.w3.org/2000/svg", preserveAspectRatio: "none" }, /*#__PURE__*/
-    React.createElement("path", { d: "M0 7  Q175 3  350 7  Q525 11 700 7", stroke: "#b5894a", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.65" }), /*#__PURE__*/
-    React.createElement("path", { d: "M0 14 Q175 10 350 14 Q525 18 700 14", stroke: "#a4423a", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.55" }), /*#__PURE__*/
-    React.createElement("path", { d: "M0 21 Q175 17 350 21 Q525 25 700 21", stroke: "#3e6792", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.55" })
+    React.createElement("path", { d: "M0 7  Q175 3  350 7  Q525 11 700 7", stroke: "#b7873b", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.65" }), /*#__PURE__*/
+    React.createElement("path", { d: "M0 14 Q175 10 350 14 Q525 18 700 14", stroke: "#c2451e", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.55" }), /*#__PURE__*/
+    React.createElement("path", { d: "M0 21 Q175 17 350 21 Q525 25 700 21", stroke: "#3e6b4f", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.55" })
     )
     )
     ),
@@ -219,39 +261,33 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
 
 
     React.createElement("div", { className: "home-screen__section-head", id: "home-explore" }, /*#__PURE__*/
-    React.createElement("h2", { className: "home-screen__section-title" }, "Big Picture View"), /*#__PURE__*/
-    React.createElement("p", { className: "home-screen__section-sub" }, "Head here after going through each session or to track a particular thread/NT fulfilment")
+    React.createElement("h2", { className: "home-screen__section-title" }, "The Big Picture"), /*#__PURE__*/
+    React.createElement("p", { className: "home-screen__section-sub home-screen__section-sub--italic" }, "After each session \u2014 see where it fits.")
     ), /*#__PURE__*/
 
-
-    React.createElement("div", { className: "home-screen__pair home-screen__pair--trio" }, /*#__PURE__*/
-    React.createElement("button", { className: "home-card", onClick: () => onNavigate('bigpicture') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('grid', 22)), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__title" }, "Big Picture View"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "At a glance: See the big threads and NT fulfilment across different sessions."), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "bigpicture" }), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "explore the map \u2192")
-    ), /*#__PURE__*/
-    React.createElement("button", { className: "home-card", onClick: () => onNavigate('threadview', 'thread-view-section') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('threads', 22)), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__title" }, "Thread View"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "Select a thread to explore across different sessions."), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "thread" }), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "explore threads \u2192")
-    ), /*#__PURE__*/
-    React.createElement("button", { className: "home-card", onClick: () => onNavigate('matrix') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('matrix', 22)), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__title" }, "Matrix View"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "Every theme against every session in one grid \u2014 read the whole story point-by-point."), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "matrix" }), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "scan the grid \u2192")
-    )
+    React.createElement("div", { className: "home-screen__pair home-screen__pair--trio home-views" },
+    React.createElement(HomeViewCard, { icon: 'grid', title: "Big Picture view", sub: "Every session and thread, at a glance", cta: "Explore the map",
+      label: "Big Picture view \u2014 see the big threads and NT fulfilment across every session",
+      onClick: () => onNavigate('bigpicture') },
+      React.createElement(HomeDotPreview, { sessions: sessions, themes: themes })), /*#__PURE__*/
+    React.createElement(HomeViewCard, { icon: 'threads', title: "Thread view", sub: "Follow one thread across the sessions", cta: "Explore threads",
+      label: "Thread view \u2014 pick a thread and follow it across the sessions",
+      onClick: () => onNavigate('threadview', 'thread-view-section') },
+      React.createElement("span", { className: "home-views__thread" }, /*#__PURE__*/
+      React.createElement("span", { className: "home-views__thread-name" }, "The thread of Salvation"), /*#__PURE__*/
+      React.createElement("span", { className: "home-views__thread-sub" }, "Saved through one Man"))), /*#__PURE__*/
+    React.createElement(HomeViewCard, { icon: 'matrix', title: "Matrix view", sub: "Every theme against every session", cta: "Scan the grid",
+      label: "Matrix view \u2014 every theme against every session in one grid",
+      onClick: () => onNavigate('matrix') },
+      React.createElement(HomeMatrixPreview, null))
     )
     ), /*#__PURE__*/
 
-    React.createElement("div", { className: "home-backup" }, /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--journal", onClick: () => onOpenJournal && onOpenJournal(), "aria-label": "My journal \u2014 see and manage what you have written" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-btn--journal__icon", "aria-hidden": "true" }, window.OTIcon('pen')), "My journal"
+    React.createElement("div", { className: "home-journal" }, /*#__PURE__*/
+    React.createElement("button", { className: "home-journal__pill", onClick: () => onOpenJournal && onOpenJournal(), "aria-label": "My journal \u2014 see and manage what you have written" + (journalCount ? " (" + journalCount + " entries)" : "") }, /*#__PURE__*/
+    React.createElement("span", { className: "home-journal__icon", "aria-hidden": "true" }, window.OTIcon('pen')), /*#__PURE__*/
+    React.createElement("span", { className: "home-journal__label" }, "My journal"),
+    journalCount ? /*#__PURE__*/React.createElement("span", { className: "home-journal__count", "aria-hidden": "true" }, "\u00B7 " + journalCount + (journalCount === 1 ? " entry" : " entries")) : null
     )
     ), /*#__PURE__*/
 

@@ -8802,6 +8802,59 @@ body.is-recap-mode .sidenav{
   .home-continue__sub{ color: var(--ink-3); }
   .home-continue__cta{ color: var(--c-salvation); }
   </style>
+  <style id="v41-home-views">
+  /* v41 — Home "The Big Picture" cards + journal pill like the Page B mockup. Delete to revert. */
+  .home-screen__section-sub--italic{ font: italic 400 16px/1.4 var(--serif); color: var(--muted); }
+  .home-views{ gap: 16px; }
+  .home-views__card{
+    display: flex; flex-direction: column; align-items: stretch; gap: 14px; text-align: left;
+    padding: 20px 20px 18px; background: var(--bg-card); color: var(--ink); cursor: pointer;
+    border: 1px solid var(--hair); border-radius: 20px; box-shadow: var(--card-shadow);
+    font: inherit; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .home-views__card:hover{ transform: translateY(-2px); border-color: rgba(28,24,21,0.24); }
+  .home-views__card:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
+  .home-views__head{ display: flex; align-items: center; gap: 12px; }
+  .home-views__icon{ flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--hair); color: var(--ink); background: var(--bg); }
+  .home-views__titles{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .home-views__title{ font: 500 21px/1.15 var(--serif); color: var(--ink); }
+  .home-views__sub{ font: 400 13px/1.35 var(--sans); color: var(--ink-3); }
+  .home-views__preview{ display: block; min-height: 50px; }
+  .home-views__cta{ font: italic 500 17px/1.3 var(--serif); color: var(--c-salvation); transition: transform .16s ease; }
+  .home-views__card:hover .home-views__cta{ transform: translateX(3px); }
+  /* dot grid (real session data) */
+  .home-dots{ display: grid; gap: 7px 4px; justify-items: center; padding: 2px 0; }
+  .home-dots__d{ width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid var(--hair); }
+  .home-dots__d.is-on{ border-color: var(--dc); }
+  .home-dots__d.is-main{ background: var(--dc); border-color: var(--dc); }
+  /* thread sample */
+  .home-views__thread{ display: flex; flex-direction: column; gap: 3px; border-left: 3px solid var(--c-salvation); padding: 4px 0 4px 12px; }
+  .home-views__thread-name{ font: 500 16px/1.25 var(--serif); color: var(--c-salvation); }
+  .home-views__thread-sub{ font: italic 400 14px/1.3 var(--serif); color: var(--ink-3); }
+  /* matrix tiles */
+  .home-mx{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .home-mx__c{ height: 10px; border-radius: 3px; background: rgba(28,24,21,0.07); }
+  .home-mx__c--k{ background: rgba(183,135,59,0.45); }
+  .home-mx__c--s{ background: rgba(194,69,30,0.32); }
+  .home-mx__c--p{ background: rgba(62,107,79,0.32); }
+  /* journal pill */
+  .home-journal{ display: flex; justify-content: center; margin: 26px auto 0; padding: 0 16px; }
+  .home-journal__pill{
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; max-width: 420px;
+    min-height: 50px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--hair); background: var(--bg-card);
+    color: var(--ink); font: 500 15px/1 var(--sans); cursor: pointer; box-shadow: var(--card-shadow); transition: transform .14s ease;
+  }
+  .home-journal__pill:hover{ transform: translateY(-1px); }
+  .home-journal__pill:focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
+  .home-journal__icon{ display: inline-flex; }
+  .home-journal__count{ color: var(--muted); font-weight: 400; font-size: 13.5px; }
+  @media (max-width: 760px){
+    .home-views{ gap: 14px; }
+    .home-views__card{ padding: 18px 18px 16px; }
+    .home-dots{ gap: 6px 3px; }
+    .home-dots__d{ width: 6px; height: 6px; }
+  }
+  </style>
 </head>
 <body style="font-size: 14px">
 
