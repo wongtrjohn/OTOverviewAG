@@ -592,7 +592,7 @@ function bplBold(text) {
   /* **bold** markers in the workbook text → <strong>; everything else as plain text */
   return String(text || '').split('**').map((part, i) => i % 2 ? /*#__PURE__*/React.createElement("strong", { key: i }, part) : part);
 }
-function BigPicturePhoneList({ sessions, themes }) {
+function BigPicturePhoneList({ sessions, themes, onOpenSession }) {
   const [openId, setOpenId] = useStateA(null);
   const hasContent = window.hasContent, isPrimary = window.isPrimary, longPassage = window.longPassage;
   const T = ['kingdom', 'salvation', 'promises'].map((id) => themes.find((t) => t.id === id)).filter(Boolean);
@@ -606,7 +606,10 @@ function BigPicturePhoneList({ sessions, themes }) {
     T.map((t) => /*#__PURE__*/React.createElement("span", { key: t.id, className: "bpl__head-col", style: { color: 'var(--c-' + t.id + ')' } }, t.short)), /*#__PURE__*/
     React.createElement("span", { className: "bpl__head-col" }, "NT")
     ),
-    sessions.map((s) => {
+    [['p1', 'Part 1 \u00B7 Genesis \u2192 Deuteronomy', sessions.filter((s) => s.id <= 12)], ['p2', 'Part 2 \u00B7 Judges \u2192 the Return', sessions.filter((s) => s.id >= 13)]].filter((g) => g[2].length).map(([gid, gtitle, list]) => /*#__PURE__*/
+    React.createElement("section", { key: gid, className: "bpl__group", "aria-label": gtitle }, /*#__PURE__*/
+    React.createElement("h3", { className: "bpl__group-title" }, gtitle),
+    list.map((s) => {
       const open = openId === s.id;
       const mains = T.filter((t) => hasContent(s, t) && isPrimary(s, t)).map((t) => t.short);
       const present = T.filter((t) => hasContent(s, t) && !isPrimary(s, t)).map((t) => t.short);
@@ -651,16 +654,18 @@ function BigPicturePhoneList({ sessions, themes }) {
         React.createElement("div", { className: "bpl__line", style: { '--dc': 'var(--ink)' } }, /*#__PURE__*/
         React.createElement("span", { className: "bpl__line-name" }, "Main point"), /*#__PURE__*/
         React.createElement("span", { className: "bpl__line-text" }, bplBold(s.mainPoint))
-        ) : null
+        ) : null,
+        onOpenSession ? /*#__PURE__*/
+        React.createElement("button", { type: "button", className: "bpl__open", onClick: () => onOpenSession(s.id) }, "Open this session ", window.OTIcon('arrow', 14)) : null
         ) :
         null
         ));
-    })
+    })))
     ));
 }
 window.BigPicturePhoneList = BigPicturePhoneList;
 
-function BigPictureView({ sessions, themes, embedded }) {
+function BigPictureView({ sessions, themes, embedded, onOpenSession }) {
   const isPhone = useIsPhone();
   const studySessions = useMemoA(() => sessions.filter((s) => s.id !== 1 && !isReviewSession(s)), [sessions]);
   const [upToId, setUpToId] = useStateA(() => {const ss = sessions.filter((s) => s.id !== 1 && !isReviewSession(s));return ss.length ? ss[ss.length - 1].id : null;});
@@ -711,10 +716,15 @@ function BigPictureView({ sessions, themes, embedded }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "bigpic-page" + (embedded ? " bigpic-page--embedded" : "") },
     !embedded && window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "bigpicture" }) : null, /*#__PURE__*/
-    !embedded ? /*#__PURE__*/React.createElement(PageHero, { img: "assets/img/ot-overview.webp", eyebrow: "OT OVERVIEW · BIG PICTURE", title: "The Big Picture", sub: "Every session and theme, woven together across the Old Testament." }) : null, /*#__PURE__*/
+    !embedded ? /*#__PURE__*/React.createElement(PageHero, { img: "assets/img/ot-overview.webp", eyebrow: "OT OVERVIEW · BIG PICTURE", title: "The Big Picture", sub: isPhone ? "Every session and thread, woven together." : "Every session and theme, woven together across the Old Testament." }) : null,
+    !embedded && isPhone ? /*#__PURE__*/
+    React.createElement("nav", { className: "bp-tabs", "aria-label": "Big Picture or Thread view" }, /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "bp-tabs__tab is-active", "aria-current": "page", onClick: () => {const el = document.getElementById('big-picture-section');if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });} }, window.OTIcon('grid', 15), "Big Picture"), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "bp-tabs__tab", onClick: () => {const el = document.getElementById('thread-view-section');if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });} }, window.OTIcon('threads', 15), "Thread view")
+    ) : null, /*#__PURE__*/
     !embedded ? /*#__PURE__*/
     React.createElement("div", { className: "bigpic-selector" }, /*#__PURE__*/
-    React.createElement("label", { className: "bigpic-selector__label", htmlFor: "bigpic-upto" }, "Show sessions up to:"
+    React.createElement("label", { className: "bigpic-selector__label", htmlFor: "bigpic-upto" }, isPhone ? "Show sessions up to" : "Show sessions up to:"
 
     ), /*#__PURE__*/
     React.createElement("select", { id: "bigpic-upto", className: "bigpic-selector__select",
@@ -728,11 +738,17 @@ function BigPictureView({ sessions, themes, embedded }) {
       onClick: () => setUpToId(studySessions.length ? studySessions[studySessions.length - 1].id : null) }, "Show all sessions"
 
     ), /*#__PURE__*/
-    React.createElement("p", { className: "bigpic-selector__hint" }, "(Strongly recommended to go through a study/recap first before seeing where it fits into the overview)")
+    React.createElement("p", { className: "bigpic-selector__hint" }, isPhone ? "Best after you\u2019ve recapped a session." : "(Strongly recommended to go through a study/recap first before seeing where it fits into the overview)")
     ) :
     null, /*#__PURE__*/
 
 
+    isPhone ? /*#__PURE__*/
+    React.createElement("ul", { className: "bigpic-legend bp-key", "aria-label": "Key" }, /*#__PURE__*/
+    React.createElement("li", null, /*#__PURE__*/React.createElement("span", { className: "bp-key__dot is-main", "aria-hidden": "true" }), "Main thread"), /*#__PURE__*/
+    React.createElement("li", null, /*#__PURE__*/React.createElement("span", { className: "bp-key__dot", "aria-hidden": "true" }), "Also present"), /*#__PURE__*/
+    React.createElement("li", null, /*#__PURE__*/React.createElement("span", { className: "bp-key__cross", "aria-hidden": "true" }, "\u271D"), "Fulfilled in Jesus")
+    ) : /*#__PURE__*/
     React.createElement("div", { className: "bigpic-legend" }, /*#__PURE__*/
     React.createElement("div", { className: "bigpic-legend__row" }, /*#__PURE__*/
     React.createElement("span", { className: "bigpic-legend__grid-icon", "aria-hidden": "true" }, window.OTIcon('grid', 20)), /*#__PURE__*/
@@ -778,7 +794,7 @@ function BigPictureView({ sessions, themes, embedded }) {
     null,
     isPhone ? /*#__PURE__*/
     React.createElement(React.Fragment, null, /*#__PURE__*/
-    React.createElement(BigPicturePhoneList, { sessions: displaySessions, themes: shownThemes }), /*#__PURE__*/
+    React.createElement(BigPicturePhoneList, { sessions: displaySessions, themes: shownThemes, onOpenSession: onOpenSession }), /*#__PURE__*/
     React.createElement(TensionRevealToggle, { open: showTension, onToggle: () => setShowTension((v) => !v) })
     ) : /*#__PURE__*/
     React.createElement(React.Fragment, null, /*#__PURE__*/
@@ -1462,7 +1478,7 @@ function BigPictureAndThreadPage({ sessions, themes, onNavigate, onOpenSession }
   return (/*#__PURE__*/
     React.createElement("div", { className: "bigpic-and-thread-page" }, /*#__PURE__*/
     React.createElement("div", { id: "big-picture-section" }, /*#__PURE__*/
-    React.createElement(BigPictureView, { sessions: sessions, themes: themes }), /*#__PURE__*/
+    React.createElement(BigPictureView, { sessions: sessions, themes: themes, onOpenSession: onOpenSession }), /*#__PURE__*/
     React.createElement("div", { className: "combined-recap-cta" }, /*#__PURE__*/
     React.createElement("p", { className: "combined-recap-cta__text" }, "Missed any of the sessions? Or want to visit them in detail?"), /*#__PURE__*/
     React.createElement("button", { className: "intro-nav-btn", onClick: () => onNavigate('recap') }, "Click here to go to Recap Mode \u2192"

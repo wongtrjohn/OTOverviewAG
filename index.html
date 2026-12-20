@@ -9047,6 +9047,25 @@ body.is-recap-mode .sidenav{
   .rc-session__reset{ align-self: center; min-height: 40px; background: none; border: 0; color: var(--muted); font: 400 13px/1 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .rc-session__reset:hover{ color: var(--c-salvation); }
   </style>
+  <style id="v45-bigpicture-phone">
+  /* v45 — Big Picture on phones like the Page B mockup. Delete to revert. */
+  .bp-tabs{ display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 4px; margin: 0 0 18px; border-radius: 26px; background: #efe7d8; }
+  .bp-tabs__tab{ min-height: 44px; border-radius: 22px; border: 0; background: transparent; color: var(--ink-3); font: 400 14.5px/1 var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; }
+  .bp-tabs__tab.is-active{ background: var(--bg-card); color: var(--ink); box-shadow: 0 2px 8px -3px rgba(28,24,21,0.3); }
+  .bp-tabs__tab:focus-visible{ outline: 2px solid var(--ink); outline-offset: 2px; }
+  ul.bp-key{ list-style: none; display: flex !important; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px !important; padding: 12px 14px !important; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--hair); box-shadow: none; font: 400 13px/1.2 var(--sans); color: var(--ink-3); }
+  ul.bp-key li{ display: inline-flex; align-items: center; gap: 7px; margin: 0; }
+  .bp-key__dot{ width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+  .bp-key__dot.is-main{ width: 13px; height: 13px; background: var(--ink); box-shadow: none; }
+  .bp-key__cross{ font-size: 13px; color: var(--ink); }
+  .bpl__group + .bpl__group{ margin-top: 22px; }
+  .bpl__group-title{ margin: 6px 0 8px; font: 500 11px/1.3 var(--sans); letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .bpl__open{ align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 4px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--hair-2, rgba(28,24,21,0.2)); background: var(--bg-card); color: var(--ink); font: 500 13.5px/1 var(--sans); cursor: pointer; }
+  .bpl__open:hover{ background: var(--ink); color: var(--bg); }
+  ul.bp-key{ flex-direction: row !important; align-items: center; }
+  .bpl__head, .bpl__row{ column-gap: 3px; }
+  .bpl__head-col{ font: 500 10px/1.2 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap; }
+  </style>
 </head>
 <body style="font-size: 14px">
 
