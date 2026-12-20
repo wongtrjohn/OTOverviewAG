@@ -980,33 +980,38 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
   const reviewReflect = (sessions || []).filter((s) => s.id === 12);
   const secondHalf = (sessions || []).filter((s) => s.id >= 13 && s.id <= 22);
 
-  function Row({ s }) {
+  /* Status of a session in the active mode: done / started / not started. */
+  function statusOf(s) {
     const prog = getSessionProgress(s.id, s, mode);
+    const touched = window.sessionHasAnyInput ? window.sessionHasAnyInput(s.id, mode) : prog.pct > 0;
+    if (!meditate && prog.pct >= 100) return { key: 'done', label: 'Done', pct: 100 };
+    if (meditate && touched) return { key: 'visited', label: 'Visited', pct: prog.pct };
+    if (!meditate && prog.pct > 0) return { key: 'started', label: prog.pct + '% done', pct: prog.pct };
+    return { key: 'none', label: 'Not started', pct: 0 };
+  }
+  function StatusDot({ st }) {
+    return (/*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__status rc-picker__status--" + st.key, title: st.label }, /*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__status-dot", "aria-hidden": "true" },
+      st.key === 'done' ? /*#__PURE__*/React.createElement("svg", { width: 13, height: 13, viewBox: "0 0 20 20", fill: "none", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: "M4.8 10.3l3.3 3.3 7-7.4", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" })) : null), /*#__PURE__*/
+      React.createElement("span", { className: "sr-only" }, st.label)));
+  }
+
+  function Row({ s }) {
+    const st = statusOf(s);
     return (/*#__PURE__*/
       React.createElement("li", null, /*#__PURE__*/
-      React.createElement("button", { className: "rc-picker__row", onClick: () => onPick(s.id) }, /*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__num" }, String(s.id).padStart(2, '0')),
+      React.createElement("button", { className: "rc-picker__row rc-picker__row--" + st.key, onClick: () => onPick(s.id) },
       s.image ? /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__thumb", style: { backgroundImage: `url("${s.image}")` }, "aria-hidden": "true" }) : /*#__PURE__*/
-
-      React.createElement("span", { className: "rc-picker__thumb rc-picker__thumb--empty", "aria-hidden": "true" }, s.book?.[0] || '·'), /*#__PURE__*/
-
+      React.createElement("span", { className: "rc-picker__thumb rc-picker__thumb--empty", "aria-hidden": "true" }, s.book?.[0] || '\u00b7'), /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__body" }, /*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__topic" }, s.topic), /*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__titleline" }, /*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__num" }, String(s.id).padStart(2, '0')), /*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__topic" }, s.topic)), /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__passage" }, s.book, s.chapter ? ` · ${s.chapter}` : '')
-      ),
-      meditate ? (
-      (window.sessionHasAnyInput && window.sessionHasAnyInput(s.id, mode)) ? /*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__visited", onClick: (e) => e.stopPropagation() }, /*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__visited-dot", "aria-hidden": "true" }), "Visited") :
-      null) :
-      ProgressRing ? /*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__prog", onClick: (e) => e.stopPropagation() }, /*#__PURE__*/
-      React.createElement(ProgressRing, { pct: prog.pct, size: 38, strokeW: 4 })
-      ) : /*#__PURE__*/
-
-      React.createElement("span", { className: "rc-picker__cta" }, "open this session \u2192")
-
+      ), /*#__PURE__*/
+      React.createElement(StatusDot, { st: st })
       )
       ));
 
@@ -1025,10 +1030,9 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
     return (/*#__PURE__*/
       React.createElement("li", null, /*#__PURE__*/
       React.createElement("button", { className: "rc-card", onClick: () => onPick(s.id), title: s.topic + ' \u2014 ' + passage },
-      s.image ? /*#__PURE__*/
-      React.createElement("span", { className: "rc-card__img", style: { backgroundImage: `url("${s.image}")` }, "aria-hidden": "true" }) : /*#__PURE__*/
-      React.createElement("span", { className: "rc-card__img rc-card__img--empty", "aria-hidden": "true" }, s.book?.[0] || '\u00b7'), /*#__PURE__*/
-      React.createElement("span", { className: "rc-card__passage" }, passage), /*#__PURE__*/
+      React.createElement("span", { className: "rc-card__img" + (s.image ? "" : " rc-card__img--empty"), style: s.image ? { backgroundImage: `url("${s.image}")` } : null }, s.image ? null : /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, s.book?.[0] || '\u00b7'), /*#__PURE__*/
+      React.createElement("span", { className: "rc-card__passage" }, passage),
+      !meditate && prog.pct >= 100 ? /*#__PURE__*/React.createElement("span", { className: "rc-card__done", "aria-label": "Done" }, /*#__PURE__*/React.createElement("svg", { width: 13, height: 13, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: "M4.8 10.3l3.3 3.3 7-7.4", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }))) : null), /*#__PURE__*/
       React.createElement("span", { className: "rc-card__foot" }, /*#__PURE__*/
       React.createElement("span", { className: "rc-card__num" }, String(s.id).padStart(2, '0')), /*#__PURE__*/
       React.createElement("span", { className: "rc-card__topic" }, s.topic),
@@ -1052,7 +1056,7 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
     "aria-expanded": !isHidden(id),
     onClick: () => setHiddenGroups(Object.assign({}, hiddenGroups, { [id]: !isHidden(id) })) },
   isHidden(id) ? `Show ${count} session${count === 1 ? '' : 's'}` : "Hide", /*#__PURE__*/
-  React.createElement("span", { className: "rc-picker__grouptoggle-chev", "aria-hidden": "true" }, isHidden(id) ? "▾" : "▴"));
+  React.createElement("span", { className: "rc-picker__grouptoggle-chev", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("svg", { width: 12, height: 12, viewBox: "0 0 20 20", fill: "none", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: isHidden(id) ? "M5.5 8l4.5 4.5L14.5 8" : "M5.5 12l4.5-4.5 4.5 4.5", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" }))));
   const groupBody = (id, list) => isHidden(id) ? null : renderSessions(list);
 
   const renderSessions = (list) => cards ? /*#__PURE__*/
@@ -1061,13 +1065,12 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
 
   return (/*#__PURE__*/
     React.createElement("section", { className: "rc-picker" + (cards ? " rc-picker--cards" : "") },
-    window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "recap", label: "Tour" }) : null, /*#__PURE__*/
     React.createElement("header", { className: "rc-picker__head" }, /*#__PURE__*/
     React.createElement("div", { className: "rc-picker__masthead hero-band", style: { '--hero-img': 'url("assets/img/gen1.webp")' } }, /*#__PURE__*/
     React.createElement("span", { className: "hero-band__glow", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__eyebrow" }, "RECAP MODE"), /*#__PURE__*/
-    React.createElement("h1", { className: "rc-picker__title" }, meditate ? "Meditate & Reflect Mode" : "Study & Reflect Mode"), /*#__PURE__*/
-    React.createElement("p", { className: "rc-picker__modesub" }, meditate ? "For those who have been through a session." : "For working through a session in depth."), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__eyebrow" }, meditate ? "Gentle" : "In depth"), /*#__PURE__*/
+    React.createElement("h1", { className: "rc-picker__title" }, meditate ? "Meditate & Reflect" : "Study & Reflect"), /*#__PURE__*/
+    React.createElement("p", { className: "rc-picker__modesub" }, meditate ? "For a session you\u2019ve already been through." : "Guided questions \u2014 best for a session you missed."), /*#__PURE__*/
     !meditate ? /*#__PURE__*/
     React.createElement("p", { className: "rc-picker__modewarn" }, "Note: Strongly recommended to study God’s Word in depth with others.") :
     null, /*#__PURE__*/
@@ -1086,36 +1089,40 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
     )
     ), /*#__PURE__*/
 
+    React.createElement("div", { className: "rc-picker__actions" },
     onOpenJournal ? /*#__PURE__*/
     React.createElement("button", { className: "rc-btn rc-btn--journal", onClick: onOpenJournal, "aria-label": "My journal \u2014 see and manage what you have written" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-btn--journal__icon", "aria-hidden": "true" }, window.OTIcon('pen')), "My journal"
-
     ) :
     null, /*#__PURE__*/
-
     React.createElement("div", { className: "rc-viewtoggle", role: "group", "aria-label": "How to show the sessions" }, /*#__PURE__*/
-    React.createElement("button", { type: "button", className: "rc-viewtoggle__btn" + (!cards ? " is-active" : ""), "aria-pressed": !cards, onClick: () => setView('list') }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-viewtoggle__glyph", "aria-hidden": "true" }, "\u2630"), "List view"), /*#__PURE__*/
-    React.createElement("button", { type: "button", className: "rc-viewtoggle__btn" + (cards ? " is-active" : ""), "aria-pressed": cards, onClick: () => setView('cards') }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-viewtoggle__glyph", "aria-hidden": "true" }, "\u25A6"), "Card view")
+    React.createElement("button", { type: "button", className: "rc-viewtoggle__btn" + (!cards ? " is-active" : ""), "aria-pressed": !cards, "aria-label": "List view", title: "List view", onClick: () => setView('list') }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-viewtoggle__glyph", "aria-hidden": "true" }, window.OTIcon('list', 17)), /*#__PURE__*/React.createElement("span", { className: "rc-viewtoggle__text" }, "List view")), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "rc-viewtoggle__btn" + (cards ? " is-active" : ""), "aria-pressed": cards, "aria-label": "Card view", title: "Card view", onClick: () => setView('cards') }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-viewtoggle__glyph", "aria-hidden": "true" }, window.OTIcon('grid', 17)), /*#__PURE__*/React.createElement("span", { className: "rc-viewtoggle__text" }, "Card view"))
+    ),
+    window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "recap", label: "Tour" }) : null
     )
     ),
 
 
     sessionOne ? /*#__PURE__*/
     React.createElement("button", { className: "rc-picker__introrow", onClick: () => onPick(1) }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__num" }, "01"), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__thumb", style: { backgroundImage: 'url("assets/img/ot-overview.webp")' }, "aria-hidden": "true" }), /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__body" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__topic" }, "Introduction \u2014 Why OT?")
+    React.createElement("span", { className: "rc-picker__titleline" }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__num" }, "01"), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__topic" }, "Introduction \u2014 Why OT?")), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__passage" }, "Go to the Introduction")
     ), /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__cta" }, "go to the Introduction \u2192")
+    React.createElement("span", { className: "rc-picker__cta", "aria-hidden": "true" }, window.OTIcon('arrow', 16))
     ) :
     null, /*#__PURE__*/
 
 
     React.createElement("div", { className: "rc-picker__group" }, /*#__PURE__*/
     React.createElement("div", { className: "rc-picker__grouphead" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__groupglyph", "aria-hidden": "true" }, "\uD83D\uDCD6"), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__groupglyph", "aria-hidden": "true" }, window.OTIcon('book', 18)), /*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__grouptitle" }, "Read & Reflect"), /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__groupsub" }, "Sessions 02\u201311 \xB7 Genesis \u2192 Deuteronomy")
@@ -1128,7 +1135,7 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
     reviewReflect.length ? /*#__PURE__*/
     React.createElement("div", { className: "rc-picker__group rc-picker__group--review" }, /*#__PURE__*/
     React.createElement("div", { className: "rc-picker__grouphead" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__groupglyph", "aria-hidden": "true" }, "\u2756"), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__groupglyph", "aria-hidden": "true" }, window.OTIcon('grid', 18)), /*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__grouptitle" }, "Review & Reflect"), /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__groupsub" }, "Session 12 \xB7 the whole Pentateuch in one view")
@@ -1142,7 +1149,7 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
     secondHalf.length ? /*#__PURE__*/
     React.createElement("div", { className: "rc-picker__group rc-picker__group--part2" }, /*#__PURE__*/
     React.createElement("div", { className: "rc-picker__grouphead" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__groupglyph", "aria-hidden": "true" }, "👑"), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__groupglyph", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 20 20", fill: "none", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: "M3.5 14.5h13M4 14.5L3 6.5l4 3 3-5 3 5 4-3-1 8", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" }))), /*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__grouptitle" }, "The Second Half — Part 2"), /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__groupsub" }, "Sessions 13–22 \xB7 beyond the Pentateuch: Judges & Kings → Prophets → the Return")
@@ -1397,19 +1404,19 @@ function RecapMode({ sessions, themes, onExit, initialSession, onSessionChange, 
     React.createElement("div", { className: "rc-modetoggle", role: "group", "aria-label": "Choose recap mode" }, /*#__PURE__*/
     React.createElement("button", {
       type: "button",
-      className: "rc-modetoggle__btn" + (mode === 'study' ? ' is-active' : ''),
-      "aria-pressed": mode === 'study',
-      onClick: () => chooseMode('study') }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, window.OTIcon('book')), "Study & Reflect"
-
+      className: "rc-modetoggle__btn" + (mode === 'meditate' ? ' is-active' : ''),
+      "aria-pressed": mode === 'meditate',
+      "aria-label": "Meditate & Reflect",
+      onClick: () => chooseMode('meditate') }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, window.OTIcon('leaf')), "Meditate"
     ), /*#__PURE__*/
     React.createElement("button", {
       type: "button",
-      className: "rc-modetoggle__btn" + (mode === 'meditate' ? ' is-active' : ''),
-      "aria-pressed": mode === 'meditate',
-      onClick: () => chooseMode('meditate') }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, window.OTIcon('leaf')), "Meditate & Reflect"
-
+      className: "rc-modetoggle__btn" + (mode === 'study' ? ' is-active' : ''),
+      "aria-pressed": mode === 'study',
+      "aria-label": "Study & Reflect",
+      onClick: () => chooseMode('study') }, /*#__PURE__*/
+    React.createElement("span", { className: "rc-modetoggle__glyph", "aria-hidden": "true" }, window.OTIcon('book')), "Study"
     )
     )
     )

@@ -384,7 +384,7 @@ function GuidedTour({ open, onClose, onNavigate, tourId }) {
 function HelpTourButton({ tour, label }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "help-tour" }, /*#__PURE__*/
-    React.createElement("button", { type: "button", className: "help-tour__btn", onClick: () => {if (window.startOTTour) window.startOTTour(tour);} }, /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "help-tour__btn", "aria-label": label === "Tour" ? "Take the tour of this page" : undefined, onClick: () => {if (window.startOTTour) window.startOTTour(tour);} }, /*#__PURE__*/
     React.createElement("span", { className: "help-tour__icon", "aria-hidden": "true" }, window.OTIcon('help', 18)),
     label || "Tour of this page"
     )
