@@ -179,41 +179,30 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
   } catch (e) {journalCount = 0;}
   return (/*#__PURE__*/
     React.createElement("div", { className: "home-screen" }, /*#__PURE__*/
-    React.createElement("header", { className: "home-screen__header" }, /*#__PURE__*/
-    React.createElement("div", { className: "home-screen__masthead" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-screen__masthead-glow", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("p", { className: "home-screen__eyebrow" }, /*#__PURE__*/
-    React.createElement("span", { className: "dot" }), "OT OVERVIEW", /*#__PURE__*/
-    React.createElement("span", { className: "dot", style: { opacity: 0.25 } }), "RECAP EDITION", /*#__PURE__*/
-    React.createElement("span", { className: "dot", style: { opacity: 0.25 } }), "GENESIS → RETURN"
+    React.createElement("header", { className: "home-screen__header hb-header" }, /*#__PURE__*/
+    React.createElement("div", { className: "home-screen__masthead hb-hero" }, /*#__PURE__*/
+    React.createElement("p", { className: "hb-hero__eyebrow" }, "OT Overview \u00B7 Recap edition"), /*#__PURE__*/
+    React.createElement("h1", { className: "hb-hero__title" }, "God\u2019s Kingdom, Salvation and Promises ", /*#__PURE__*/React.createElement("em", null, "fulfilled in Jesus")), /*#__PURE__*/
+    React.createElement("p", { className: "hb-hero__sub" }, "Three threads woven from Genesis to the return from exile."), /*#__PURE__*/
+    React.createElement("ul", { className: "hb-chips", "aria-label": "The three threads" },
+    [['kingdom', 'Kingdom', 'M3.5 14.5h13M4 14.5L3 6.5l4 3 3-5 3 5 4-3-1 8'], ['salvation', 'Salvation', 'M10 3v14M5.5 7.5h9'], ['promises', 'Promises', 'M3 15a7 7 0 0 1 14 0M6.5 15a3.5 3.5 0 0 1 7 0']].map(([id, label, d]) => /*#__PURE__*/
+    React.createElement("li", { key: id, className: "hb-chip" }, /*#__PURE__*/
+    React.createElement("svg", { width: 15, height: 15, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/
+    React.createElement("path", { d: d, stroke: 'var(--c-' + id + ')', strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" })), label))
     ), /*#__PURE__*/
-    React.createElement("h1", { className: "home-screen__title" }, "OT Overview — God's Kingdom, Salvation and Promises ", /*#__PURE__*/React.createElement("em", null, "fulfilled in Jesus")
+    React.createElement("p", { className: "hb-hero__new" }, /*#__PURE__*/
+    React.createElement("span", { className: "hb-hero__new-dot", "aria-hidden": "true" }), "New \u00B7 Sessions 13\u201322, Judges \u2192 the Return")
     ), /*#__PURE__*/
-    React.createElement("p", { className: "home-screen__sub" }, "Three threads \u2014 ", /*#__PURE__*/
-    React.createElement("strong", null, "Kingdom"), ", ", /*#__PURE__*/React.createElement("strong", null, "Salvation"), ", and ", /*#__PURE__*/React.createElement("strong", null, "Promises"), " \u2014 woven across the whole Old Testament, from Genesis to the return from exile."
-
+    React.createElement("button", { className: "home-welcome-btn", onClick: () => onOpenWelcome && onOpenWelcome() }, "Welcome \u2014 start here", /*#__PURE__*/
+    React.createElement("span", { className: "home-welcome-btn__icon", "aria-hidden": "true" }, window.OTIcon('arrow'))
     ), /*#__PURE__*/
-    React.createElement("p", { className: "home-screen__updated" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-screen__updated-dot", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("span", null, /*#__PURE__*/
-    React.createElement("strong", null, "New:"), " Sessions 13–22 · Judges → Prophets → Return")
-    )
-    ), /*#__PURE__*/
-    React.createElement("button", { className: "home-welcome-btn", onClick: () => onOpenWelcome && onOpenWelcome() }, /*#__PURE__*/
-    React.createElement("span", { className: "home-welcome-btn__icon", "aria-hidden": "true" }, window.OTIcon('arrow')), "Welcome \u2014 start here"
-
-    ),
-    React.createElement("div", { className: "home-verse" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-verse__glyph", "aria-hidden": "true" }, "✝"), /*#__PURE__*/
-    React.createElement("p", { className: "home-verse__text" }, "Why study the OT? To know ", /*#__PURE__*/React.createElement("em", null, "Jesus!")), /*#__PURE__*/
-    React.createElement("span", { className: "home-verse__cite" }, PassageRef ? /*#__PURE__*/React.createElement(PassageRef, { refs: "John 5:39" }) : "John 5:39")
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "home-screen__weave", "aria-hidden": "true" }, /*#__PURE__*/
-    React.createElement("svg", { viewBox: "0 0 700 28", xmlns: "http://www.w3.org/2000/svg", preserveAspectRatio: "none" }, /*#__PURE__*/
-    React.createElement("path", { d: "M0 7  Q175 3  350 7  Q525 11 700 7", stroke: "#b7873b", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.65" }), /*#__PURE__*/
-    React.createElement("path", { d: "M0 14 Q175 10 350 14 Q525 18 700 14", stroke: "#c2451e", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.55" }), /*#__PURE__*/
-    React.createElement("path", { d: "M0 21 Q175 17 350 21 Q525 25 700 21", stroke: "#3e6b4f", strokeWidth: "1.8", fill: "none", strokeLinecap: "round", opacity: "0.55" })
-    )
+    React.createElement("figure", { className: "hb-verse" }, /*#__PURE__*/
+    React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/
+    React.createElement("path", { d: "M10 3v14M5.5 7.5h9", stroke: "var(--c-promises)", strokeWidth: 1.5, strokeLinecap: "round" })), /*#__PURE__*/
+    React.createElement("blockquote", { className: "hb-verse__text" }, "Why study the OT? ", /*#__PURE__*/React.createElement("span", null, "To know Jesus.")), /*#__PURE__*/
+    React.createElement("figcaption", { className: "hb-verse__cite" }, PassageRef ? /*#__PURE__*/React.createElement(PassageRef, { refs: "John 5:39" }) : "John 5:39"), /*#__PURE__*/
+    React.createElement("span", { className: "hb-verse__lines", "aria-hidden": "true" }, /*#__PURE__*/
+    React.createElement("span", null), /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("span", null))
     )
     ),
 
@@ -232,31 +221,37 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
 
     React.createElement("div", { className: "home-screen__layout" }, /*#__PURE__*/
 
-    React.createElement("nav", { className: "home-path", "aria-label": "A simple way through" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-path__lead" }, "A simple way through"), /*#__PURE__*/
-    React.createElement("span", { className: "home-path__step" }, /*#__PURE__*/React.createElement("b", null, "1"), " Foundations"), /*#__PURE__*/
-    React.createElement("span", { className: "home-path__arrow", "aria-hidden": "true" }, "→"), /*#__PURE__*/
-    React.createElement("span", { className: "home-path__step" }, /*#__PURE__*/React.createElement("b", null, "2"), " Session by session"), /*#__PURE__*/
-    React.createElement("span", { className: "home-path__arrow", "aria-hidden": "true" }, "→"), /*#__PURE__*/
-    React.createElement("span", { className: "home-path__step" }, /*#__PURE__*/React.createElement("b", null, "3"), " The big picture")
+    React.createElement("nav", { className: "hb-path", "aria-label": "A simple way through" },
+    [['1', 'Foundations', 'M10 3v14M5.5 7.5h9', () => onNavigate('intro')], ['2', 'Session by session', null, () => onNavigate('recap')], ['3', 'The big picture', null, () => onNavigate('bigpicture')]].map(([n, label, d, go]) => /*#__PURE__*/
+    React.createElement("button", { key: n, className: "hb-path__step", onClick: go, "aria-label": "Step " + n + ": " + label }, /*#__PURE__*/
+    React.createElement("span", { className: "hb-path__ic", "aria-hidden": "true" },
+    n === '1' ? /*#__PURE__*/React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 20 20", fill: "none", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: d, stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" })) :
+    window.OTIcon(n === '2' ? 'recap' : 'grid', 18), /*#__PURE__*/
+    React.createElement("span", { className: "hb-path__n" }, n)), /*#__PURE__*/
+    React.createElement("span", { className: "hb-path__label", "aria-hidden": "true" }, label)))
     ), /*#__PURE__*/
 
-    React.createElement("button", { className: "home-card home-card--intro-hero" + (coachmark ? " is-coachmark" : ""), onClick: () => onNavigate('intro') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__start-tag" + (coachmark ? " is-coachmark" : "") }, coachmark ? "NEW? START HERE" : "START HERE"), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, "\u271D"), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__title" }, "01 \xB7 Introduction"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "Session 01 \u2014 OT Overview \u2014 The 3 big threads; and why read the OT?"), /*#__PURE__*/
+    React.createElement("button", { className: "home-card home-card--intro-hero hb-card" + (coachmark ? " is-coachmark" : ""), onClick: () => onNavigate('intro') }, /*#__PURE__*/
+    React.createElement("span", { className: "hb-card__top" }, /*#__PURE__*/
+    React.createElement("span", { className: "home-card__start-tag" + (coachmark ? " is-coachmark" : "") }, "New? Start here"), /*#__PURE__*/
+    React.createElement("span", { className: "hb-card__num", "aria-hidden": "true" }, "01")), /*#__PURE__*/
     React.createElement(ViewIllus, { name: "intro" }), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "read the foundations \u2192")
+    React.createElement("span", { className: "home-card__title" }, "Introduction \u2014 Why read the OT?"), /*#__PURE__*/
+    React.createElement("p", { className: "home-card__desc" }, "The three big threads, and the one big idea."), /*#__PURE__*/
+    React.createElement("span", { className: "home-card__cta" }, "Read the foundations \u2192")
     ), /*#__PURE__*/
 
-
-    React.createElement("button", { className: "home-card home-card--featured", onClick: () => onNavigate('recap') }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__glyph" }, window.OTIcon('recap', 22)), /*#__PURE__*/
+    React.createElement("button", { className: "home-card home-card--featured hb-card", onClick: () => onNavigate('recap') }, /*#__PURE__*/
+    React.createElement("span", { className: "hb-card__top" }, /*#__PURE__*/
+    React.createElement("span", { className: "hb-card__ic", "aria-hidden": "true" }, window.OTIcon('recap', 18)), /*#__PURE__*/
+    React.createElement("span", { className: "hb-modes", "aria-hidden": "true" }, /*#__PURE__*/
+    React.createElement("span", { className: "hb-mode" }, window.OTIcon('leaf', 13), "Meditate"), /*#__PURE__*/
+    React.createElement("span", { className: "hb-mode" }, window.OTIcon('book', 13), "Study"))), /*#__PURE__*/
     React.createElement("span", { className: "home-card__title" }, "Recap Mode"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "Reflect, meditate and study session-by-session in detail."), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "recap" }), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "start recapping \u2192")
+    React.createElement("p", { className: "home-card__desc" }, "Reflect, meditate and study \u2014 session by session."), /*#__PURE__*/
+    React.createElement("span", { className: "hb-thumbs", "aria-hidden": "true" },
+    ['gen1', 'gen3', 'gen6', 'gen12'].map((k) => /*#__PURE__*/React.createElement("span", { key: k, className: "hb-thumb", style: { backgroundImage: 'url("assets/img/' + k + '.webp")' } }))), /*#__PURE__*/
+    React.createElement("span", { className: "home-card__cta" }, "Start recapping \u2192")
     ), /*#__PURE__*/
 
 
