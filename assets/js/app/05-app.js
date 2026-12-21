@@ -813,6 +813,19 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
   const PROGRESS = cfg.progress || [];
   const FULFIL = cfg.fulfil || [];
   const openSession = onOpenSession || function () {};
+  /* One or more at-a-glance tables. `cfg.glances` = [{ head, sub, rows }];
+     otherwise the single `threads` table with the default heading. */
+  const GLANCES = cfg.glances || (THREADS.length ? [{ head: "At a glance — the same threads, developing", sub: cfg.glanceSub, rows: THREADS }] : []);
+
+  /* Optional strand heading shown before a card (`c.strand`) to group the
+     stack into parts, e.g. "The promised King". */
+  const renderStrand = (st, accent) => /*#__PURE__*/
+    React.createElement("header", { className: "covstrand", style: { '--cov-accent': `var(--c-${st.accent || accent})`, '--cov-soft': `var(--c-${st.accent || accent}-soft)` } },
+    st.eyebrow ? /*#__PURE__*/React.createElement("span", { className: "covstrand__eyebrow" }, st.eyebrow) : null, /*#__PURE__*/
+    React.createElement("h3", { className: "covstrand__title" }, st.title),
+    st.passage ? /*#__PURE__*/React.createElement("span", { className: "covstrand__passage" }, st.passage) : null,
+    st.text ? /*#__PURE__*/React.createElement("p", { className: "covstrand__text" }, st.text) : null
+    );
 
   /* Main box + the two boxes beneath it. `text` may be a string or an array of
      children (spread into the <p> so no list keys are needed). */
@@ -822,14 +835,18 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
   c.surety ? { label: "How it is guaranteed — the surety", text: c.surety, emphasis: true } : null].
   filter(Boolean);
 
-  const renderCard = (c) => /*#__PURE__*/
+  const renderCard = (c) => c.strand ? /*#__PURE__*/
+    React.createElement(React.Fragment, { key: c.id }, renderStrand(c.strand, c.accent), renderCardBody(c)) :
+    renderCardBody(c);
+
+  const renderCardBody = (c) => /*#__PURE__*/
     React.createElement("article", {
       key: c.id,
-      className: "covcard" + (c.isNew ? " covcard--new" : ""),
+      className: "covcard" + (c.isNew ? " covcard--new" : "") + (c.isChrist ? " covcard--christ" : ""),
       style: { '--cov-accent': `var(--c-${c.accent})`, '--cov-soft': `var(--c-${c.accent}-soft)` } }, /*#__PURE__*/
 
     React.createElement("div", { className: "covcard__head" }, /*#__PURE__*/
-    React.createElement("span", { className: "covcard__order", "aria-hidden": "true" }, c.isNew ? "✦" : c.order), /*#__PURE__*/
+    React.createElement("span", { className: "covcard__order", "aria-hidden": "true" }, c.badge || (c.isNew ? "✦" : c.order)), /*#__PURE__*/
     React.createElement("div", { className: "covcard__headmeta" }, /*#__PURE__*/
     React.createElement("h3", { className: "covcard__name" }, c.name), /*#__PURE__*/
     React.createElement("div", { className: "covcard__tags" }, /*#__PURE__*/
@@ -860,6 +877,40 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     )
     ),
 
+    /* Optional names panel (e.g. the four names of Isaiah 9:6). */
+    c.names && c.names.length ? /*#__PURE__*/
+    React.createElement("div", { className: "covnames" }, /*#__PURE__*/
+    React.createElement("span", { className: "covcard__fieldlabel" }, c.namesLabel || "His names"), /*#__PURE__*/
+    React.createElement("div", { className: "covnames__grid" },
+    c.names.map((n, i) => /*#__PURE__*/
+    React.createElement("div", { key: i, className: "covnames__item" }, /*#__PURE__*/
+    React.createElement("span", { className: "covnames__name" }, n.name),
+    n.hebrew ? /*#__PURE__*/React.createElement("span", { className: "covnames__hebrew" }, n.hebrew) : null, /*#__PURE__*/
+    React.createElement("p", { className: "covnames__text" }, n.text),
+    n.contrast ? /*#__PURE__*/React.createElement("p", { className: "covnames__contrast" }, /*#__PURE__*/React.createElement("b", null, "Unlike before: "), n.contrast) : null,
+    n.ref ? /*#__PURE__*/React.createElement("span", { className: "covnames__ref" }, n.ref) : null
+    )
+    )
+    )
+    ) : null,
+
+    /* Optional shadow → substance list (the Christ card). */
+    c.shadows && c.shadows.length ? /*#__PURE__*/
+    React.createElement("div", { className: "covshadows" }, /*#__PURE__*/
+    React.createElement("span", { className: "covcard__fieldlabel" }, c.shadowsLabel || "The shadows — and the substance"),
+    c.shadowsSub ? /*#__PURE__*/React.createElement("p", { className: "covshadows__sub" }, c.shadowsSub) : null, /*#__PURE__*/
+    React.createElement("ol", { className: "covshadows__list" },
+    c.shadows.map((sh, i) => /*#__PURE__*/
+    React.createElement("li", { key: i, className: "covshadows__row", style: { '--cov-accent': `var(--c-${sh.accent || c.accent})` } }, /*#__PURE__*/
+    React.createElement("span", { className: "covshadows__who" }, sh.who), /*#__PURE__*/
+    React.createElement("span", { className: "covshadows__shadow" }, /*#__PURE__*/React.createElement("span", { className: "covshadows__tag" }, "Shadow"), sh.shadow), /*#__PURE__*/
+    React.createElement("span", { className: "covshadows__arrow", "aria-hidden": "true" }, "→"), /*#__PURE__*/
+    React.createElement("span", { className: "covshadows__substance" }, /*#__PURE__*/React.createElement("span", { className: "covshadows__tag covshadows__tag--sub" }, "In Christ"), sh.substance, " ", /*#__PURE__*/React.createElement("span", { className: "covshadows__ref" }, sh.ref))
+    )
+    )
+    )
+    ) : null,
+
     /* What carries forward vs. what is added. */
     (c.carries || c.adds ? /*#__PURE__*/
     React.createElement("div", { className: "covcard__develop" },
@@ -883,6 +934,7 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     React.createElement("div", { className: "covdeep__flow", "aria-hidden": "true" },
     COVS.map((c, i) => /*#__PURE__*/
     React.createElement(React.Fragment, { key: c.id },
+    c.strand && c.strand.flow ? /*#__PURE__*/React.createElement("span", { className: "covdeep__flowstrand" + (i > 0 ? " is-break" : ""), style: { '--cov-accent': `var(--c-${c.strand.accent || c.accent})` } }, c.strand.flow) :
     i > 0 ? /*#__PURE__*/React.createElement("span", { className: "covdeep__flowarrow" }, "→") : null, /*#__PURE__*/
     React.createElement("span", { className: "covdeep__flowpill" + (c.isNew ? " is-new" : ""), style: { '--cov-accent': `var(--c-${c.accent})` } }, c.short || c.name.replace(' Covenant', '').replace('The ', ''))
     )
@@ -896,7 +948,9 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     React.createElement("h3", { className: "covprog__head" }, cfg.progressHead), /*#__PURE__*/
     React.createElement("p", { className: "covprog__sub" }, cfg.progressSub),
     PROGRESS.map((p, pi) => /*#__PURE__*/
-    React.createElement("div", { key: p.id, className: "covprog__rung" + (p.isNew ? " covprog__rung--new" : ""), style: { '--cov-accent': `var(--c-${p.accent})`, '--cov-soft': `var(--c-${p.accent}-soft)` } }, /*#__PURE__*/
+    React.createElement(React.Fragment, { key: p.id },
+    p.strand ? /*#__PURE__*/React.createElement("div", { className: "covprog__strand", style: { '--cov-accent': `var(--c-${p.accent})` } }, p.strand) : null, /*#__PURE__*/
+    React.createElement("div", { className: "covprog__rung" + (p.isNew ? " covprog__rung--new" : ""), style: { '--cov-accent': `var(--c-${p.accent})`, '--cov-soft': `var(--c-${p.accent}-soft)` } }, /*#__PURE__*/
     React.createElement("div", { className: "covprog__marker", "aria-hidden": "true" }, /*#__PURE__*/
     React.createElement("span", { className: "covprog__dot" }, p.isNew ? "✦" : pi + 1)
     ), /*#__PURE__*/
@@ -917,13 +971,14 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     )
     )
     )
+    )
     ) : null,
 
-    THREADS.length ? /*#__PURE__*/
-    React.createElement("div", { className: "covglance" }, /*#__PURE__*/
-    React.createElement("h3", { className: "covglance__head" }, "At a glance — the same threads, developing"), /*#__PURE__*/
-    React.createElement("p", { className: "covglance__sub" }, cfg.glanceSub),
-    THREADS.map((row) => /*#__PURE__*/
+    GLANCES.map((g, gi) => /*#__PURE__*/
+    React.createElement("div", { key: gi, className: "covglance" }, /*#__PURE__*/
+    React.createElement("h3", { className: "covglance__head" }, g.head),
+    g.sub ? /*#__PURE__*/React.createElement("p", { className: "covglance__sub" }, g.sub) : null,
+    g.rows.map((row) => /*#__PURE__*/
     React.createElement("div", { key: row.id, className: "covglance__row" }, /*#__PURE__*/
     React.createElement("div", { className: "covglance__rowlabel" }, row.label), /*#__PURE__*/
     React.createElement("div", { className: "covglance__steps", style: { '--steps': row.steps.length } },
@@ -937,7 +992,8 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     )
     )
     )
-    ) : null,
+    )
+    ),
 
     FULFIL.length ? /*#__PURE__*/
     React.createElement("div", { className: "covfulfil" }, /*#__PURE__*/
@@ -969,18 +1025,22 @@ function CovenantDeepDive({ onOpenSession }) {
       fulfilSub: "The Old Testament covenants all lean forward. Jesus is where every promise, sign and surety finally lands — He is the guarantor of the New Covenant, sealed in His own blood." } });
 }
 
-/* "Saved through One Man" — sub-header under God's Salvation. The Woman's
-   Offspring → Noah → Abraham → Moses → the High Priest, peaking in Isaiah's
-   Suffering Servant; Christ's fulfilment kept separate at the end. */
+/* "Saved through One Man" — sub-header under God's Salvation. Three parts:
+   the one man in the gap (Offspring → High Priest), the promised King (the
+   demand of 1 Sam 8 → Isaiah's God-King), and the two pictures meeting in the
+   Suffering Servant and in Christ, the final One Man. */
 function OneManDeepDive({ onOpenSession }) {
+  const b = (t) => /*#__PURE__*/React.createElement("b", null, t);
   return /*#__PURE__*/React.createElement(ThreadDeepDive, { onOpenSession: onOpenSession, cfg: {
-      cards: window.OT_ONEMAN_DEEPDIVE, progress: window.OT_ONEMAN_PROGRESS,
-      threads: window.OT_ONEMAN_THREADS, fulfil: window.OT_ONEMAN_FULFILMENT,
-      lede: /*#__PURE__*/React.createElement(React.Fragment, null, "Again and again, God saves ", /*#__PURE__*/React.createElement("b", null, "the many through one man"), ". Each figure ", /*#__PURE__*/React.createElement("b", null, "carries forward"), " what came before and ", /*#__PURE__*/React.createElement("b", null, "adds"), " something new — yet each one also ", /*#__PURE__*/React.createElement("b", null, "falls short"), ", showing that another is needed. The thread peaks in Isaiah’s ", /*#__PURE__*/React.createElement("b", null, "Suffering Servant"), "; how it is fulfilled in Christ follows at the end."),
+      cards: window.OT_ONEMAN_DEEPDIVE, progress: window.OT_ONEMAN_PROGRESS, fulfil: window.OT_ONEMAN_FULFILMENT,
+      glances: [
+      { head: "At a glance — the one man in the gap", sub: "Follow any row left to right to watch a single theme grow from the first promise to the Suffering Servant.", rows: window.OT_ONEMAN_THREADS || [] },
+      { head: "At a glance — the promised King", sub: "From the people’s demand in 1 Samuel 8 to Isaiah’s God-King: follow any row to see what each king showed — and where each fell short.", rows: window.OT_ONEMAN_KING_THREADS || [] }].
+      filter((g) => g.rows.length),
+      lede: /*#__PURE__*/React.createElement(React.Fragment, null, "Again and again, God saves ", b("the many through one man"), ". Each figure ", b("carries forward"), " what came before and ", b("adds"), " something new — yet each one also ", b("falls short"), ", showing that another is needed. Two great pictures build side by side: the one man who ", b("stands in the gap"), " (mediator, priest), and the ", b("promised King"), " — a story that begins with Israel’s sinful demand for “a king like all the nations” (1 Sam 8) and climbs to Isaiah’s ", b("God-King"), " with four names (Isa 9:6). The two pictures meet in the ", b("Suffering Servant"), " — and in ", b("Jesus Christ"), ", the final One Man, of whom every other was only a shadow."),
       progressHead: "The progress of the one Man",
-      progressSub: /*#__PURE__*/React.createElement(React.Fragment, null, "Each new figure keeps what came before and fills in more of the picture of the One who will save. Here is what each one ", /*#__PURE__*/React.createElement("b", null, "adds"), ", step by step."),
-      glanceSub: "Follow any one row left to right to watch a single theme grow from the first promise to the Suffering Servant.",
-      fulfilSub: "Every one of these men was partial, and the Servant was never named. Jesus is the one Man they all pointed toward — righteous, obedient, mediator, priest and sacrifice in one." } });
+      progressSub: /*#__PURE__*/React.createElement(React.Fragment, null, "Each new figure keeps what came before and fills in more of the picture of the One who will save. Here is what each one ", b("adds"), ", step by step."),
+      fulfilSub: "Every one of these men was partial — every mediator fell short, every king failed, and the God-King and the Servant were never named. Jesus is the one Man they all pointed toward: righteous, obedient, mediator, priest and sacrifice — and the King on David’s throne who is God Himself." } });
 }
 
 /* ─── ThreadViewPage ─────────────────────────────────────────────────── */
