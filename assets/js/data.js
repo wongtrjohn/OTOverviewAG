@@ -999,13 +999,30 @@ window.OT_COVENANT_PROGRESS = [
    `names` the four-names panel, `shadows` the shadow → substance list. */
 window.OT_ONEMAN_DEEPDIVE = [
   {
-    id: 'offspring', order: 1, name: 'The Woman’s Offspring', short: 'Offspring', accent: 'reality',
+    id: 'adam', name: 'Adam', short: 'Adam', accent: 'reality',
     strand: {
       eyebrow: 'Part 1', flow: 'The one man in the gap', accent: 'salvation',
       title: 'The one man who stands in the gap',
-      passage: 'Genesis 3 – Leviticus 16 · Sessions 03–10',
-      text: 'From the first promise to the Day of Atonement, God saves through one man who stands between Himself and the many — a promised son, a righteous survivor, a believing father, a pleading mediator, a priest with blood. Each one helps, and each one falls short.'
+      passage: 'Genesis 1 – Judges 21 · Sessions 02–13',
+      text: 'It begins with one man who fails: Adam, through whom the whole race falls. From then on God saves through one man who stands between Himself and the many — a promised son, a righteous survivor, a believing father, a pleading mediator, a priest with blood, a line of deliverers. Each one helps, and each one falls short.'
     },
+    withLabel: 'Role', with: 'The first one man — made to rule and serve under God',
+    passage: 'Genesis 1:26–28; 2:15–17; 3:1–24', session: 2, sessionNote: 'His fall is Session 03.',
+    summary: 'Before there is any rescuer, there is the first man. Made in God’s image, Adam is the first king and priest of God’s world — and the one through whom everyone after him falls.',
+    lead: { label: 'What God gave him', text: 'God made man in His image to “have dominion” over every living thing (Gen 1:26–28) — the first king under the great King. He placed him in Eden “to work it and keep it” (Gen 2:15), the same two words later used of the Levites serving and guarding God’s tent (Num 3:7–8).' },
+    pair: [
+      { label: 'Who depends on him', text: 'Everyone after him, and the creation under his rule: “cursed is the ground because of you” (Gen 3:17). One man’s choice reaches all.' },
+      { label: 'His limit — why another is needed', emphasis: true, text: 'He listens to “the voice of your wife” rather than the word of God (Gen 2:17; 3:6, 17), reaching to be “like God” (Gen 3:5). Death and exile follow — he is driven out of the garden (Gen 3:19, 23–24). Instead of saving the many, the first one man ruins them.' }
+    ],
+    adds: [
+      'One man stands for the many — his choice affects all who come after him (Gen 3:17–19).',
+      'Man made to rule as God’s king over creation (Gen 1:28).',
+      'Man made to serve and guard God’s dwelling, like a priest (Gen 2:15).',
+      'The first one man fails — the need for another begins here (Gen 3:23–24).'
+    ]
+  },
+  {
+    id: 'offspring', name: 'The Woman’s Offspring', short: 'Offspring', accent: 'reality',
     withLabel: 'Role', with: 'The promised One — a son of Eve, not yet named',
     passage: 'Genesis 3:15', session: 3,
     summary: 'In the very hour of the Fall, God promises that rescue will come through one person — a descendant of the woman.',
@@ -1013,6 +1030,9 @@ window.OT_ONEMAN_DEEPDIVE = [
     pair: [
       { label: 'Who is saved', text: 'Adam and Eve’s fallen race — the children of Eve, “the mother of all living” (Gen 3:20).' },
       { label: 'Still waiting — why another is needed', emphasis: true, text: 'Only a promise. Eve hopes in her first son (Gen 4:1), but Cain becomes a murderer (Gen 4:8) — the Offspring has not yet come.' }
+    ],
+    carries: [
+      'Adam’s failure — the Offspring must undo what the first man did, and win back what he lost (Gen 3:15–19).'
     ],
     adds: [
       'Salvation will come through one person (Gen 3:15).',
@@ -1022,7 +1042,7 @@ window.OT_ONEMAN_DEEPDIVE = [
     ]
   },
   {
-    id: 'noah', order: 2, name: 'Noah', accent: 'kingdom',
+    id: 'noah', name: 'Noah', accent: 'kingdom',
     withLabel: 'Role', with: 'The righteous remnant',
     passage: 'Genesis 6–9', session: 4,
     summary: 'Through one favoured and righteous man, God preserves and restores a creation ruined by the deeply-rooted sinfulness of man.',
@@ -1041,7 +1061,7 @@ window.OT_ONEMAN_DEEPDIVE = [
     ]
   },
   {
-    id: 'abraham', order: 3, name: 'Abraham', accent: 'promises',
+    id: 'abraham', name: 'Abraham', accent: 'promises',
     withLabel: 'Role', with: 'The covenant father',
     passage: 'Genesis 12; 15; 17; 22', session: 5,
     summary: 'God promises to reverse the curse of the Fall through one man who believed Him — and through his family, to bless the world.',
@@ -1057,45 +1077,51 @@ window.OT_ONEMAN_DEEPDIVE = [
     adds: [
       'Righteousness counted through faith (Gen 15:6).',
       'Blessing for every nation, not just one family (Gen 12:3).',
-      'A royal line promised — “kings shall come from you” (Gen 17:6).',
+      'A royal line promised — “kings shall come from you” (Gen 17:6); his offspring “shall possess the gate of his enemies” (Gen 22:17).',
       'He pleads with God on behalf of others (Gen 18:23–32).',
       'A substitute provided — God gives a ram in Isaac’s place (Gen 22:8, 13).'
     ]
   },
   {
-    id: 'moses', order: 4, name: 'Moses', accent: 'salvation',
+    id: 'moses', name: 'Moses', accent: 'salvation',
     withLabel: 'Role', with: 'The favoured mediator',
-    passage: 'Exodus 32–34', session: 9, sessionNote: 'Also leads Israel in Sessions 06–08.',
+    passage: 'Exodus 12; 20; 24; 32–34', session: 9, sessionNote: 'Also leads Israel at the Passover and Sinai — Sessions 06–08.',
     summary: 'When Israel breaks the covenant with the golden calf, one favoured mediator stands between a holy God and His people.',
     lead: { label: 'How God saves through him', text: 'Moses pleads with God to turn from His anger, and “the LORD relented” (Ex 32:11–14). He even offers his own life: “blot me out of your book” (Ex 32:32).' },
     pair: [
       { label: 'Who is saved', text: 'The whole covenant-breaking nation is spared total judgment, and the covenant is renewed (Ex 32:14; 34:10).' },
-      { label: 'His limit — why another is needed', emphasis: true, text: 'He cannot atone for them: “Whoever has sinned against me, I will blot out of my book” (Ex 32:33). Partial judgment still falls (Ex 32:28, 35).' }
+      { label: 'His limit — why another is needed', emphasis: true, text: 'He cannot atone for them: “Whoever has sinned against me, I will blot out of my book” (Ex 32:33). Partial judgment still falls (Ex 32:28, 35). And Moses himself sins and is not allowed to bring the people into the land (Num 20:12; Deut 34:4).' }
     ],
     carries: [
       'Favoured by God like Noah — “you have found favour in my sight” (Ex 33:17; cf. Gen 6:8).',
-      'Pleads for sinners as Abraham did for Sodom (Gen 18:23; Ex 32:11).'
+      'Pleads for sinners as Abraham did for Sodom (Gen 18:23; Ex 32:11).',
+      'Rescue through a substitute: at the Passover the lamb dies in place of the firstborn (Ex 12:12–13; cf. Gen 22:13).'
     ],
     adds: [
-      'A mediator standing between holy God and sinful people (Ex 20:19).',
+      'God saves His people out of slavery by the hand of one man (Ex 3:10; 14:31).',
+      'A mediator standing between holy God and sinful people — “You speak to us… but do not let God speak to us” (Ex 20:19–21).',
+      'He seals the covenant with blood: “Behold the blood of the covenant” (Ex 24:6–8).',
       'He seeks to “make atonement” for the people’s sin (Ex 32:30).',
       'He offers his own life in their place (Ex 32:32).',
-      'A whole nation spared through one man (Ex 32:14).'
+      'A whole nation spared through one man (Ex 32:14).',
+      'He sees God’s glory and hears His name — “merciful and gracious… forgiving iniquity” (Ex 33:18–19; 34:6–7).',
+      'He promises “a prophet like me” whom God will raise up (Deut 18:15).'
     ]
   },
   {
-    id: 'priest', order: 5, name: 'The High Priest', short: 'High Priest', accent: 'intention',
+    id: 'priest', name: 'The High Priest', short: 'High Priest', accent: 'intention',
     withLabel: 'Role', with: 'The imperfect priest',
     passage: 'Leviticus 16', session: 10,
     summary: 'God designs a way for a deeply sinful people to live with Him — through one high priest, sacrifice, and a scapegoat.',
     lead: { label: 'How God saves through him', text: 'Once a year he enters the Most Holy Place with blood to “make atonement” (Lev 16:15–16), and lays all the people’s sins on the scapegoat, which carries them away (Lev 16:21–22).' },
     pair: [
       { label: 'Who is saved', text: '“All the assembly of Israel” — “you shall be clean before the LORD from all your sins” (Lev 16:17, 30).' },
-      { label: 'His limit — why another is needed', emphasis: true, text: 'He must first offer a bull for his own sin (Lev 16:6, 11), and it must be done again “once in the year” — every year (Lev 16:34).' }
+      { label: 'His limit — why another is needed', emphasis: true, text: 'Aaron himself made the golden calf (Ex 32:4), and his sons were consumed for offering “unauthorized fire” (Lev 10:1–2; 16:1). He must first offer a bull for his own sin (Lev 16:6, 11), and it must be done again “once in the year” — every year (Lev 16:34).' }
     ],
     carries: [
       'A mediator between God and the people, like Moses (Lev 16:17).',
-      'Atonement through a substitute, like the ram for Isaac (Gen 22:13; Lev 16:15).'
+      'Atonement through a substitute, like the ram for Isaac and the Passover lamb (Gen 22:13; Ex 12:13; Lev 16:15).',
+      'Covenant blood, as Moses sprinkled at Sinai (Ex 24:8; Lev 16:14–15).'
     ],
     adds: [
       'Atonement by blood for all the people’s sins (Lev 16:15–16).',
@@ -1105,9 +1131,32 @@ window.OT_ONEMAN_DEEPDIVE = [
     ]
   },
 
+  {
+    id: 'judges', name: 'The Judges', short: 'Judges', accent: 'reality',
+    withLabel: 'Role', with: 'Temporary saviours',
+    passage: 'Judges 2:11–23; 8:22–23; 13–16; 21:25', session: 13,
+    summary: 'In the land at last, Israel spirals: rebellion, oppression, crying out, rescue — again and again, each time worse. Each time, God raises up one deliverer.',
+    lead: { label: 'How God saves through them', text: '“The LORD raised up judges, who saved them out of the hand of those who plundered them… the LORD was with the judge, and he saved them” (Judg 2:16, 18) — Othniel, Ehud, Deborah, Gideon, Samson and more.' },
+    pair: [
+      { label: 'Who is saved', text: 'Israel, or part of it, for a season — “the land had rest forty years” (Judg 3:11; 5:31; 8:28).' },
+      { label: 'Their limit — why another is needed', emphasis: true, text: 'Rescue never lasts: “whenever the judge died, they turned back and were more corrupt than their fathers” (Judg 2:19). The judges themselves decline — Gideon’s ephod becomes a snare (Judg 8:27); Samson breaks his vow (Judg 16:17–21). “In those days there was no king in Israel. Everyone did what was right in his own eyes” (Judg 21:25).' }
+    ],
+    carries: [
+      'One man raised up and sent by God to save, like Moses — “Go… and save Israel; do not I send you?” (Judg 6:14).',
+      'Moses’ successor Joshua led them into the land, but died, and a generation arose “who did not know the LORD” (Judg 2:8–10).'
+    ],
+    adds: [
+      'The Spirit of the LORD comes on the deliverer (Judg 3:10; 6:34; 14:6).',
+      'Saviours raised up again and again, out of pure pity (Judg 2:18).',
+      'Samson’s birth is announced by an angel: “he shall begin to save Israel” (Judg 13:3–5) — and he saves most in his death (Judg 16:30).',
+      'Gideon refuses the crown: “the LORD will rule over you” (Judg 8:23); Abimelech grabs one and it ends in blood (Judg 9:5, 56).',
+      'The book ends longing for a king (Judg 17:6; 21:25).'
+    ]
+  },
+
   /* ── Part 2 · The promised King ─────────────────────────────────────── */
   {
-    id: 'demand', order: 6, name: 'A King Like the Nations', short: 'The demand', accent: 'reality',
+    id: 'demand', name: 'A King Like the Nations', short: 'The demand', accent: 'reality',
     strand: {
       eyebrow: 'Part 2 · One of the most important pictures of the one Man', flow: 'The promised King', accent: 'kingdom',
       title: 'The promised King',
@@ -1125,7 +1174,8 @@ window.OT_ONEMAN_DEEPDIVE = [
     carries: [
       'God promised kings from the start — “kings shall come from you” (Gen 17:6); a sceptre from Judah (Gen 49:10).',
       'God had already given the pattern: a king “whom the LORD your God will choose,” who keeps a copy of the law and does not turn his heart from it (Deut 17:14–20).',
-      'The cry of Judges — “everyone did what was right in his own eyes” (Judg 21:25).'
+      'The cry of Judges — “everyone did what was right in his own eyes” (Judg 21:25); the judges’ rescues never lasted (Judg 2:19).',
+      'Samuel’s own sons “turned aside after gain” — the elders use it as their reason (1 Sam 8:1–5).'
     ],
     adds: [
       'The longing for one man to lead, judge and fight for the many (1 Sam 8:20).',
@@ -1135,7 +1185,7 @@ window.OT_ONEMAN_DEEPDIVE = [
     ]
   },
   {
-    id: 'saul', order: 7, name: 'Saul', accent: 'reality',
+    id: 'saul', name: 'Saul', accent: 'reality',
     withLabel: 'Role', with: 'The king the people asked for',
     passage: '1 Samuel 9–15; 31', session: 14, sessionNote: 'Saul’s failure is recapped at the start of Session 14; see also Session 13.',
     summary: 'Israel gets exactly the king they wanted — impressive to look at, “taller than any of the people” (1 Sam 9:2). For a moment he saves them; then his disobedience costs him the kingdom.',
@@ -1149,6 +1199,7 @@ window.OT_ONEMAN_DEEPDIVE = [
       'One man saving the many, like the deliverers before him (1 Sam 11:13).'
     ],
     adds: [
+      'The king is “the LORD’s anointed” — in Hebrew, mashiach, “messiah” (1 Sam 10:1; 24:6).',
       'A king anointed by God and given His Spirit (1 Sam 10:1, 10).',
       'A king must obey God’s word above all (1 Sam 15:22).',
       'A failed king can lose the kingdom — “the LORD has torn the kingdom… from you” (1 Sam 15:28).',
@@ -1156,7 +1207,7 @@ window.OT_ONEMAN_DEEPDIVE = [
     ]
   },
   {
-    id: 'david', order: 8, name: 'David', accent: 'kingdom',
+    id: 'david', name: 'David', accent: 'kingdom',
     withLabel: 'Role', with: 'The shepherd-king after God’s own heart',
     passage: '1 Samuel 16–17; 2 Samuel 7', session: 14,
     summary: 'God chooses the youngest son, keeping the sheep, because “the LORD looks on the heart” (1 Sam 16:7). David becomes the pattern for every king to come — and God binds Himself to David’s line forever.',
@@ -1168,6 +1219,7 @@ window.OT_ONEMAN_DEEPDIVE = [
     carries: [
       'Anointed with the Spirit, like Saul — but “from that day forward” (1 Sam 16:13).',
       'A shepherd, as Moses was (Ex 3:1; 2 Sam 5:2).',
+      'Like the judges — the Spirit comes on him (1 Sam 16:13) — but he is a king who lasts, not a rescue for a season.',
       'The promise to Abraham — “a great name” (Gen 12:2; 2 Sam 7:9).'
     ],
     adds: [
@@ -1176,11 +1228,12 @@ window.OT_ONEMAN_DEEPDIVE = [
       'A shepherd-king for God’s flock (2 Sam 5:2).',
       'The king as God’s son — “I will be to him a father” (2 Sam 7:14).',
       'A throne and kingdom forever, secured by God’s “I will” (2 Sam 7:12–16).',
-      'The king offers himself for the people — “let your hand be against me” (2 Sam 24:17).'
+      'The king offers himself for the people — “let your hand be against me” (2 Sam 24:17).',
+      'In the psalms the king is God’s Son, ruling the nations (Ps 2:7–8), and David’s Lord is “a priest forever” (Ps 110:1, 4).'
     ]
   },
   {
-    id: 'solomon', order: 9, name: 'Solomon', accent: 'kingdom',
+    id: 'solomon', name: 'Solomon', accent: 'kingdom',
     withLabel: 'Role', with: 'The son of David — king of wisdom and peace',
     passage: '1 Kings 3–11', session: 15,
     summary: 'David’s son sits on the throne, and for a moment the promise seems to arrive in full: wisdom, peace, a temple filled with God’s glory, and the nations coming to listen.',
@@ -1198,14 +1251,15 @@ window.OT_ONEMAN_DEEPDIVE = [
       'Wisdom from God to do justice (1 Kgs 3:28).',
       'Peace and rest on every side (1 Kgs 5:4).',
       'The king who builds God’s dwelling place (1 Kgs 8:10–13).',
-      'A king who intercedes for his people’s sin (1 Kgs 8:46–50).',
+      'A king who intercedes for his people’s sin, and blesses them like a priest (1 Kgs 8:46–50, 55).',
+      'God’s promise kept to the letter: “not one word has failed of all his good promise” (1 Kgs 8:56).',
       'Nations blessing God because of the king (1 Kgs 10:9; Ps 72:17).'
     ]
   },
   {
-    id: 'kings', order: 10, name: 'David’s Sons on the Throne', short: 'Kings of Judah', accent: 'reality',
+    id: 'kings', name: 'David’s Sons on the Throne', short: 'Kings of Judah', accent: 'reality',
     withLabel: 'Role', with: 'A long line of failing kings',
-    passage: '1 Kings 12 – 2 Kings 25; Isaiah 7; Psalm 89', session: 17, sessionNote: 'See also Session 16 — the glory departs.',
+    passage: '1 Kings 12 – 2 Kings 25; Isaiah 7; Ezekiel 8–11; Psalm 89', session: 17, sessionNote: 'See also Session 16 — the glory departs.',
     summary: 'The kingdom splits. The north never has a good king and goes into exile; in Judah, David’s sons rise and fall — until the last one is blinded and led off to Babylon.',
     lead: { label: 'How God still saves through them', text: 'God keeps “a lamp” burning in Jerusalem “for the sake of David his servant” (1 Kgs 15:4; 2 Kgs 8:19). Hezekiah trusts the LORD — “none like him” (2 Kgs 18:5); Josiah turns to the LORD with all his heart (2 Kgs 23:25).' },
     pair: [
@@ -1215,18 +1269,20 @@ window.OT_ONEMAN_DEEPDIVE = [
     carries: [
       'Rehoboam rejects wise counsel and loads on the yoke (1 Kgs 12:8–14) — Solomon’s failure grows.',
       'Jeroboam’s golden calves — “behold your gods, O Israel” — repeat Sinai’s sin (1 Kgs 12:28; Ex 32:4).',
-      'God keeps His promise to David even when the kings do not (2 Sam 7:15; 2 Kgs 8:19).'
+      'God keeps His promise to David even when the kings do not (2 Sam 7:15; 2 Kgs 8:19).',
+      'Manasseh sets an idol in God’s own house (2 Kgs 21:7) — by Ezekiel’s day the Temple is full of idols and God’s glory departs (Ezek 8:6; 10:18).'
     ],
     adds: [
       'A king who trusts the LORD alone — glimpsed in Hezekiah (2 Kgs 18:5).',
       'A king who turns the whole heart back to the law — glimpsed in Josiah (2 Kgs 23:25).',
       'The prophets look past the fallen line: “I will raise up for David a righteous Branch” (Jer 23:5).',
-      '“I myself will be the shepherd… my servant David shall be prince among them” (Ezek 34:15, 24).',
+      '“I myself will be the shepherd… my servant David shall be prince among them” (Ezek 34:15, 24); “one shepherd… my servant David… their prince forever” (Ezek 37:24–25).',
+      'The crown is removed “until he comes, the one to whom judgment belongs” (Ezek 21:26–27).',
       'The honest cry of faith: “How long, O LORD?” (Ps 89:46).'
     ]
   },
   {
-    id: 'godking', order: 11, name: 'The God-King', short: 'God-King', accent: 'kingdom', isNew: true,
+    id: 'godking', name: 'The God-King', short: 'God-King', accent: 'kingdom', isNew: true,
     withLabel: 'Role', with: 'The child born, the son given — God Himself on David’s throne',
     passage: 'Isaiah 7:14; 9:1–7; 11:1–10', session: 18,
     summary: 'In the very days of faithless King Ahaz, Isaiah sees the King God will give. He will be born a child of David’s line — yet His names are names of God. The people once rejected God as their King (1 Sam 8:7); God’s answer is to come and be their King Himself.',
@@ -1267,18 +1323,19 @@ window.OT_ONEMAN_DEEPDIVE = [
       'The Spirit resting on Him for good (Isa 11:2).',
       'Creation itself renewed — the Fall begins to be undone (Isa 11:6–9).',
       'God guarantees it by His own zeal (Isa 9:7).',
-      'The answer to 1 Samuel 8: “The LORD is our king; he will save us” (Isa 33:22).'
+      'The answer to 1 Samuel 8: “The LORD is our king; he will save us” (Isa 33:22).',
+      'The other prophets fill in the same face: a ruler from Bethlehem “whose coming forth is from of old” (Mic 5:2); a Branch named “The LORD is our righteousness” (Jer 23:5–6); a prince who draws near to God like a priest (Jer 30:21).'
     ]
   },
 
   /* ── Part 3 · The two pictures meet ─────────────────────────────────── */
   {
-    id: 'servant', order: 12, name: 'The Suffering Servant', short: 'Servant', accent: 'salvation', isNew: true,
+    id: 'servant', name: 'The Suffering Servant', short: 'Servant', accent: 'salvation', isNew: true,
     strand: {
       eyebrow: 'Part 3', flow: 'The two pictures meet', accent: 'nt',
       title: 'The two pictures meet',
       passage: 'Isaiah 52:13–53:12 → the New Testament · Session 19',
-      text: 'Isaiah’s King is exalted; Isaiah’s Servant is crushed. Yet the Servant too “shall be high and lifted up” and kings shut their mouths before Him (Isa 52:13–15). The mediator-priest and the promised King turn out to be one and the same Man.'
+      text: 'Isaiah’s King is exalted; Isaiah’s Servant is crushed. Yet the Servant too “shall be high and lifted up” and kings shut their mouths before Him (Isa 52:13–15) — and the psalms had already called David’s Lord “a priest forever” (Ps 110:4). The mediator-priest and the promised King turn out to be one and the same Man. Yet when the Old Testament ends, God’s people are home but “slaves” under foreign kings, with no son of David on the throne (Neh 9:36–37) — still waiting for Him.'
     },
     withLabel: 'Role', with: 'The sin-bearing substitute',
     passage: 'Isaiah 52:13–53:12', session: 19,
@@ -1292,7 +1349,8 @@ window.OT_ONEMAN_DEEPDIVE = [
       'The Offspring struck yet victorious (Gen 3:15) — He is “crushed,” yet “shall see his offspring” (Isa 53:10).',
       'The mediator who pleads, like Moses — He “makes intercession for the transgressors” (Isa 53:12).',
       'The sin-bearer of the Day of Atonement — “he shall bear their iniquities” (Isa 53:11; cf. Lev 16:22).',
-      'The exalted King — “high and lifted up,” the words Isaiah used of the LORD on His throne (Isa 52:13; 6:1).',
+      'The exalted King — “high and lifted up,” the words Isaiah used of the LORD on His throne (Isa 52:13; 6:1). The good news just before Him: “Your God reigns” (Isa 52:7).',
+      '“Servant” is the title of Abraham, Moses and David before Him (Gen 26:24; Num 12:7; 2 Sam 7:5) — He is the obedient Servant they never fully were.',
       'A shoot from dry ground, like the shoot from Jesse’s stump (Isa 53:2; 11:1).'
     ],
     adds: [
@@ -1300,14 +1358,15 @@ window.OT_ONEMAN_DEEPDIVE = [
       'Priest and sacrifice in one — His soul “an offering for guilt” (Isa 53:10).',
       'Many made righteous through one (Isa 53:11).',
       'The King wins by suffering — “he poured out his soul to death” and divides the spoil (Isa 53:12).',
-      'Death is not the end — He will “prolong his days” (Isa 53:10).'
+      'Death is not the end — He will “prolong his days” (Isa 53:10).',
+      'The fruit of His death: an “everlasting covenant of peace,” and many become “servants of the LORD” (Isa 54:10, 17).'
     ]
   },
   {
-    id: 'christ', order: 13, badge: '✝', name: 'Jesus Christ — the One Man', short: 'Jesus Christ', accent: 'nt', isNew: true, isChrist: true,
+    id: 'christ', badge: '✝', name: 'Jesus Christ — the One Man', short: 'Jesus Christ', accent: 'nt', isNew: true, isChrist: true,
     withLabel: 'Role', with: 'The final One Man — King, Servant, Mediator, Priest and Sacrifice in one',
     passage: 'Romans 5:19; Colossians 2:17', sessionNote: 'The NT reveal at the end of every session.',
-    summary: 'Every one man before Him was a shadow, cast backwards by the One who was coming. They showed the shape of the Saviour — and each one’s failure showed He had not yet come. Jesus is the substance: the Offspring, the true Son of David, the God-King and the Suffering Servant, all in one Man.',
+    summary: 'Every one man before Him was a shadow, cast backwards by the One who was coming. They showed the shape of the Saviour — and each one’s failure showed He had not yet come. The Old Testament ends unresolved on purpose: every rescuer, king, priest and covenant pointed beyond itself, and it all “must be fulfilled” in Him (Luke 24:44). Jesus is the substance: the last Adam, the Offspring, the true Son of David, the God-King and the Suffering Servant, all in one Man.',
     lead: { label: 'How God saves through Him', text: '“For as by the one man’s disobedience the many were made sinners, so by the one man’s obedience the many will be made righteous” (Rom 5:19). “These are a shadow of the things to come, but the substance belongs to Christ” (Col 2:17).' },
     pair: [
       { label: 'Who is saved', text: '“A great multitude that no one could number, from every nation, from all tribes and peoples and languages,” crying, “Salvation belongs to our God… and to the Lamb!” (Rev 7:9–10).' },
@@ -1316,16 +1375,18 @@ window.OT_ONEMAN_DEEPDIVE = [
     shadowsLabel: 'Every one man was a shadow — Christ is the substance',
     shadowsSub: 'Each figure showed part of the shape of the Saviour — and each one’s failure showed He had not yet come.',
     shadows: [
+      { who: 'Adam',          accent: 'reality',   shadow: 'The first one man — given dominion, he fell and brought death to all.', substance: 'The last Adam: by His one obedience the many are made righteous and made alive.',     ref: 'Rom 5:19; 1 Cor 15:22, 45' },
       { who: 'The Offspring', accent: 'reality',   shadow: 'Promised to crush the serpent, at the cost of a wound.',            substance: 'Born of a woman, He destroys the devil through His own death.',                         ref: 'Gal 4:4; Heb 2:14' },
       { who: 'Noah',          accent: 'kingdom',   shadow: 'Carried a few through judgment — but stayed a sinner.',               substance: 'Suffered “the righteous for the unrighteous” to bring us safely through to God.',     ref: '1 Pet 3:18–21' },
       { who: 'Abraham',       accent: 'promises',  shadow: 'Believed God, but lied to save himself.',                             substance: 'The Offspring in whom all the nations are blessed.',                                    ref: 'Gal 3:8, 16' },
       { who: 'Moses',         accent: 'salvation', shadow: 'Offered to be blotted out — but could not atone.',                    substance: 'The one Mediator, who actually gave Himself as a ransom for all.',                       ref: '1 Tim 2:5–6' },
       { who: 'High Priest',   accent: 'intention', shadow: 'Offered for his own sins first, again every year.',                   substance: 'Sinless, He entered once for all by His own blood.',                                    ref: 'Heb 7:27; 9:12' },
+      { who: 'The Judges',    accent: 'reality',   shadow: 'Saviours raised up for a season — each one died and the people fell back.', substance: 'God raised Him up as “Leader and Saviour” — and He “always lives” to save.',        ref: 'Acts 5:31; Heb 7:25' },
       { who: 'The demand',    accent: 'reality',   shadow: 'Israel rejected God as King for “a king like the nations.”',          substance: 'Again they cried, “We have no king but Caesar” — and He died for them anyway.',        ref: 'John 19:15' },
-      { who: 'Saul',          accent: 'reality',   shadow: 'Chosen by looks; feared the people; disobeyed God.',                  substance: 'No outward majesty, yet “I always do the things that are pleasing to him.”',          ref: 'Isa 53:2; John 8:29' },
+      { who: 'Saul',          accent: 'reality',   shadow: 'Chosen by looks; feared the people; disobeyed God.',                  substance: 'No outward majesty, yet “I always do the things that are pleasing to him.” The true Anointed One — the Messiah, the Christ.', ref: 'Isa 53:2; John 8:29; John 1:41' },
       { who: 'David',         accent: 'kingdom',   shadow: 'The champion and shepherd-king — who sinned and died.',               substance: 'David’s Son and David’s Lord; the Good Shepherd who lays down His life and rises.',    ref: 'Mark 12:35–37; John 10:11' },
-      { who: 'Solomon',       accent: 'kingdom',   shadow: 'Wise, peaceful, temple-builder — whose heart turned away.',           substance: '“Something greater than Solomon is here” — His body the true temple.',                 ref: 'Matt 12:42; John 2:19–21' },
-      { who: 'Kings of Judah', accent: 'reality',  shadow: 'Even the best died, and the throne was cast to the ground.',          substance: 'Given “the throne of his father David… of his kingdom there will be no end.”',         ref: 'Luke 1:32–33' },
+      { who: 'Solomon',       accent: 'kingdom',   shadow: 'Wise, peaceful, temple-builder — whose heart turned away.',           substance: '“Something greater than Solomon is here” — His body the true temple, and He the faithful Son over God’s house.', ref: 'Matt 12:42; John 2:19–21; Heb 3:6' },
+      { who: 'Kings of Judah', accent: 'reality',  shadow: 'Even the best died, and the throne was cast to the ground.',          substance: 'He bore being cast off and shamed (Ps 89:38–45) — and His rejection brought salvation. Now His kingdom has “no end.”', ref: 'Luke 1:32–33' },
       { who: 'The God-King',  accent: 'kingdom',   shadow: 'A promise of God on David’s throne — but no name yet.',               substance: 'Immanuel, God with us; Thomas confesses, “My Lord and my God!”',                       ref: 'Matt 1:23; John 20:28' },
       { who: 'The Servant',   accent: 'salvation', shadow: 'The sinless sin-bearer, never named.',                                substance: 'Named at last: Philip “told him the good news about Jesus.”',                         ref: 'Acts 8:32–35' }
     ],
@@ -1334,17 +1395,31 @@ window.OT_ONEMAN_DEEPDIVE = [
       'The Lion of the tribe of Judah is the Lamb who was slain (Rev 5:5–6; Gen 49:10).',
       'Crowned with thorns, titled “King of the Jews” on the cross (John 19:2, 19).',
       'Risen and enthroned at God’s right hand — David’s Lord (Acts 2:30–36; Ps 110:1).',
+      '“From this man’s offspring God has brought to Israel a Saviour, Jesus, as he promised” (Acts 13:22–23).',
+      'Lifted up on the cross, He draws all people to Himself (John 12:32) — the new heart and Spirit the kings never had are now given in Him (Ezek 36:26–27; John 14:16–17).',
       '“The kingdom of the world has become the kingdom of our Lord and of his Christ, and he shall reign forever and ever” (Rev 11:15).'
     ]
   }
 ];
 
+/* Card numbers follow the order above. */
+window.OT_ONEMAN_DEEPDIVE.forEach(function (c, i) { c.order = i + 1; });
+
 /* What each figure ADDS to the picture of the One who saves — the ladder.
    `strand` shows a part heading above that rung. */
 window.OT_ONEMAN_PROGRESS = [
   {
-    id: 'offspring', name: 'The Woman’s Offspring', accent: 'reality', base: true,
+    id: 'adam', name: 'Adam', accent: 'reality', base: true,
     strand: 'Part 1 · The one man who stands in the gap',
+    note: 'The first one man — and the reason another is needed.',
+    adds: [
+      { text: 'One man whose choice reaches all who come after him', ref: 'Gen 3:17–19' },
+      { text: 'Made to rule creation as God’s king', ref: 'Gen 1:28' },
+      { text: 'Made to serve and guard God’s dwelling, like a priest', ref: 'Gen 2:15' }
+    ]
+  },
+  {
+    id: 'offspring', name: 'The Woman’s Offspring', accent: 'reality',
     note: 'The first promise — spoken in the middle of the curse itself.',
     adds: [
       { text: 'Salvation through one person — a son of the woman', ref: 'Gen 3:15' },
@@ -1377,7 +1452,9 @@ window.OT_ONEMAN_PROGRESS = [
     id: 'moses', name: 'Moses', accent: 'salvation',
     note: 'The one man stands in the gap for a sinful nation.',
     adds: [
+      { text: 'Rescue from slavery through one man — and a Passover lamb', ref: 'Ex 12:13; 14:31' },
       { text: 'A mediator between holy God and sinful people', ref: 'Ex 20:19' },
+      { text: 'The covenant sealed with blood', ref: 'Ex 24:8' },
       { text: 'His plea turns away God’s wrath', ref: 'Ex 32:14' },
       { text: 'He offers his own life', ref: 'Ex 32:32' },
       { text: 'The covenant renewed through him', ref: 'Ex 34:10' }
@@ -1391,6 +1468,16 @@ window.OT_ONEMAN_PROGRESS = [
       { text: 'Access into God’s presence', ref: 'Lev 16:2' },
       { text: 'Sins carried far away', ref: 'Lev 16:21–22' },
       { text: '“Clean from all your sins”', ref: 'Lev 16:30' }
+    ]
+  },
+  {
+    id: 'judges', name: 'The Judges', accent: 'reality',
+    note: 'Saviours again and again — but none of them lasts.',
+    adds: [
+      { text: 'Deliverers raised up and sent by God', ref: 'Judg 2:16; 6:14' },
+      { text: 'The Spirit of the LORD on the one who saves', ref: 'Judg 3:10; 6:34' },
+      { text: 'A saviour whose death saves most', ref: 'Judg 16:30' },
+      { text: 'The longing for a lasting king', ref: 'Judg 21:25' }
     ]
   },
   {
@@ -1481,11 +1568,13 @@ window.OT_ONEMAN_THREADS = [
     id: 'man',
     label: 'The man — whom God works through',
     steps: [
+      { cov: 'reality',   name: 'Adam',        text: 'Made in God’s image to rule.',          ref: 'Gen 1:26–28' },
       { cov: 'reality',   name: 'Offspring',   text: 'A son of the woman.',                   ref: 'Gen 3:15' },
       { cov: 'kingdom',   name: 'Noah',        text: '“Righteous… blameless.”',               ref: 'Gen 6:9' },
       { cov: 'promises',  name: 'Abraham',     text: 'He believed — counted righteous.',      ref: 'Gen 15:6' },
       { cov: 'salvation', name: 'Moses',       text: '“You have found favour in my sight.”',  ref: 'Ex 33:17' },
       { cov: 'intention', name: 'High Priest', text: 'Washed and clothed in holy linen.',     ref: 'Lev 16:4' },
+      { cov: 'reality',   name: 'Judges',      text: 'Raised up by God; the Spirit on them.', ref: 'Judg 2:16; 3:10' },
       { cov: 'salvation', name: 'Servant',     text: '“The righteous one, my servant.”',      ref: 'Isa 53:11' }
     ]
   },
@@ -1493,11 +1582,13 @@ window.OT_ONEMAN_THREADS = [
     id: 'act',
     label: 'What he does',
     steps: [
+      { cov: 'reality',   name: 'Adam',        text: 'Listens to the serpent, not God.',       ref: 'Gen 3:6, 17' },
       { cov: 'reality',   name: 'Offspring',   text: 'Crushes the serpent’s head.',           ref: 'Gen 3:15' },
       { cov: 'kingdom',   name: 'Noah',        text: 'Builds the ark, as God commanded.',     ref: 'Gen 6:22' },
       { cov: 'promises',  name: 'Abraham',     text: 'Pleads for Sodom.',                     ref: 'Gen 18:23' },
       { cov: 'salvation', name: 'Moses',       text: 'Implores God to turn from wrath.',      ref: 'Ex 32:11' },
       { cov: 'intention', name: 'High Priest', text: 'Makes atonement with blood.',           ref: 'Lev 16:15–16' },
+      { cov: 'reality',   name: 'Judges',      text: 'Save Israel from its oppressors.',       ref: 'Judg 2:18' },
       { cov: 'salvation', name: 'Servant',     text: 'Pours out His soul to death.',          ref: 'Isa 53:12' }
     ]
   },
@@ -1505,11 +1596,13 @@ window.OT_ONEMAN_THREADS = [
     id: 'many',
     label: 'The many who are saved',
     steps: [
+      { cov: 'reality',   name: 'Adam',        text: 'All his children — and the ground.',     ref: 'Gen 3:17' },
       { cov: 'reality',   name: 'Offspring',   text: 'Eve’s children — all humanity.',        ref: 'Gen 3:20' },
       { cov: 'kingdom',   name: 'Noah',        text: 'Those with him in the ark.',            ref: 'Gen 7:23' },
       { cov: 'promises',  name: 'Abraham',     text: 'All the families of the earth.',        ref: 'Gen 12:3' },
       { cov: 'salvation', name: 'Moses',       text: 'The whole covenant-breaking nation.',   ref: 'Ex 32:14' },
       { cov: 'intention', name: 'High Priest', text: 'All the assembly of Israel.',           ref: 'Lev 16:17' },
+      { cov: 'reality',   name: 'Judges',      text: 'Israel, for a season of rest.',          ref: 'Judg 3:11' },
       { cov: 'salvation', name: 'Servant',     text: '“The many” — even the nations.',        ref: 'Isa 53:11–12' }
     ]
   },
@@ -1517,11 +1610,13 @@ window.OT_ONEMAN_THREADS = [
     id: 'cost',
     label: 'The cost — how sin is dealt with',
     steps: [
+      { cov: 'reality',   name: 'Adam',        text: 'Death — “to dust you shall return.”',    ref: 'Gen 3:19' },
       { cov: 'reality',   name: 'Offspring',   text: 'His heel is struck.',                   ref: 'Gen 3:15' },
       { cov: 'kingdom',   name: 'Noah',        text: 'Burnt offerings after the flood.',      ref: 'Gen 8:20' },
       { cov: 'promises',  name: 'Abraham',     text: 'A ram offered in Isaac’s place.',       ref: 'Gen 22:13' },
       { cov: 'salvation', name: 'Moses',       text: '“Blot me out of your book.”',           ref: 'Ex 32:32' },
       { cov: 'intention', name: 'High Priest', text: 'Blood, and a goat that bears their sins.', ref: 'Lev 16:21–22' },
+      { cov: 'reality',   name: 'Judges',      text: 'Samson dies to defeat the enemy.',       ref: 'Judg 16:30' },
       { cov: 'salvation', name: 'Servant',     text: 'He Himself is pierced and crushed.',    ref: 'Isa 53:5' }
     ]
   },
@@ -1529,11 +1624,13 @@ window.OT_ONEMAN_THREADS = [
     id: 'limit',
     label: 'The limit — why another is needed',
     steps: [
+      { cov: 'reality',   name: 'Adam',        text: 'Falls himself — driven out of Eden.',    ref: 'Gen 3:23–24' },
       { cov: 'reality',   name: 'Offspring',   text: 'Eve’s first son becomes a murderer.',   ref: 'Gen 4:8' },
       { cov: 'kingdom',   name: 'Noah',        text: 'Drunk and shamed after the flood.',     ref: 'Gen 9:21' },
       { cov: 'promises',  name: 'Abraham',     text: 'Lies to save himself.',                 ref: 'Gen 12:13' },
       { cov: 'salvation', name: 'Moses',       text: 'Cannot atone for others’ sin.',         ref: 'Ex 32:33' },
       { cov: 'intention', name: 'High Priest', text: 'Atones for himself first, every year.', ref: 'Lev 16:6, 34' },
+      { cov: 'reality',   name: 'Judges',      text: 'They die; the people turn back.',        ref: 'Judg 2:19' },
       { cov: 'salvation', name: 'Servant',     text: 'None — “no deceit in his mouth.”',      ref: 'Isa 53:9' }
     ]
   }
@@ -1615,15 +1712,47 @@ window.OT_ONEMAN_KING_THREADS = [
   }
 ];
 
+/* Key sessions for "Saved through One Man" — shown prominently under the
+   section title. `main` = the sessions where the one-man idea is the main
+   point; `also` = sessions that add to the thread along the way. */
+window.OT_ONEMAN_KEY_SESSIONS = {
+  head: 'Key sessions for this thread',
+  sub: 'Start here — these are the sessions where “saved through one man” is the main point.',
+  main: [
+    { session: 3,  title: 'The Fall',              ref: 'Genesis 3',          part: 'Part 1', accent: 'reality',   why: 'The first one man falls — and God promises one Offspring who will crush the serpent.' },
+    { session: 4,  title: 'Noah',                  ref: 'Genesis 6–9',        part: 'Part 1', accent: 'kingdom',   why: 'One favoured, righteous man carries the many safely through judgment.' },
+    { session: 9,  title: 'Golden Calf & Renewal', ref: 'Exodus 32–34',       part: 'Part 1', accent: 'salvation', why: 'A favoured mediator stands in the gap for a covenant-breaking people.' },
+    { session: 10, title: 'Day of Atonement',      ref: 'Leviticus 16',       part: 'Part 1', accent: 'intention', why: 'One high priest makes atonement for all Israel — again, every year.' },
+    { session: 13, title: 'The Need for a King',   ref: 'Judges 1–2; 1 Samuel 8', part: 'Part 2', accent: 'reality', why: 'The judges’ rescues never last, and Israel demands “a king like all the nations.”' },
+    { session: 14, title: 'Davidic Covenant',      ref: '2 Samuel 7',         part: 'Part 2', accent: 'kingdom',   why: 'God promises David’s son an everlasting throne — the King strand’s great promise.' },
+    { session: 18, title: 'God’s King Who Saves',  ref: 'Isaiah 9; 11',       part: 'Part 2', accent: 'kingdom',   peak: 'Peak · King', why: 'The God-King with four names: Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.' },
+    { session: 19, title: 'The Suffering Servant', ref: 'Isaiah 52–53',       part: 'Part 3', accent: 'salvation', peak: 'Peak · Servant', why: 'The sinless Servant bears the sin of many — the two pictures meet.' }
+  ],
+  also: [
+    { session: 2,  title: 'Creation',          why: 'Adam made to rule and serve under God' },
+    { session: 5,  title: 'Abrahamic Covenant', why: 'Blessing for the nations through one man’s offspring; kings promised' },
+    { session: 6,  title: 'Passover',          why: 'Rescue through Moses and a substitute lamb' },
+    { session: 7,  title: 'Mosaic Covenant',   why: 'Moses the mediator at Sinai' },
+    { session: 8,  title: 'Mosaic Covenant Pt 2', why: 'The covenant sealed with blood through Moses' },
+    { session: 15, title: 'The Temple',        why: 'Solomon, son of David — wisdom, peace, and a turned heart' },
+    { session: 16, title: 'The Glory Departs', why: 'The kings fill God’s house with idols' },
+    { session: 17, title: 'Clinging to the Promise', why: 'Psalm 89 — the Davidic throne cast down' },
+    { session: 20, title: 'The New Covenant',  why: 'A Branch of David and a priest-like prince (Jer 23; 30; 33)' },
+    { session: 22, title: 'How the OT Ends',   why: 'Home, but under foreign kings — still waiting' }
+  ]
+};
+
 /* "Fulfilled in Christ" — the New Testament witness, following the order of
    the cards above: the mediators, then the promised King, then both in one. */
 window.OT_ONEMAN_FULFILMENT = [
   { label: 'The one Man',                 text: '“By the one man’s obedience the many will be made righteous.”', ref: 'Rom 5:19' },
+  { label: 'The last Adam',               text: '“As in Adam all die, so also in Christ shall all be made alive… The last Adam became a life-giving spirit.”', ref: '1 Cor 15:22, 45' },
   { label: 'The Offspring who wins',      text: 'Through His death He destroys the one who has the power of death, the devil.', ref: 'Heb 2:14' },
   { label: 'Rescue through judgment',     text: 'Christ suffered once for sins, the righteous for the unrighteous, to bring us to God — the true ark.', ref: '1 Pet 3:18–20' },
   { label: 'Abraham’s offspring',         text: 'The promises were spoken to Abraham “and to your offspring… who is Christ.”', ref: 'Gal 3:16' },
   { label: 'The one Mediator',            text: '“There is one mediator between God and men, the man Christ Jesus, who gave himself as a ransom for all.”', ref: '1 Tim 2:5–6' },
   { label: 'The great High Priest',       text: 'He has no need to offer first for His own sins — He offered Himself once for all.', ref: 'Heb 7:26–27' },
+  { label: 'Leader and Saviour',          text: 'Unlike the judges, who died, “God exalted him at his right hand as Leader and Savior” — and He always lives to save.', ref: 'Acts 5:31; Heb 7:25' },
   { label: 'The King God chose',          text: 'When the crowd tried to make Him king by force, He withdrew; before Pilate, “My kingdom is not of this world.” Yet the people cried again, “We have no king but Caesar.”', ref: 'John 6:15; 18:36; 19:15' },
   { label: 'The King who serves',         text: 'A king like the nations takes; this King “came not to be served but to serve, and to give his life as a ransom for many.”', ref: 'Mark 10:45' },
   { label: 'The Son of David',            text: '“The Lord God will give to him the throne of his father David… and of his kingdom there will be no end.”', ref: 'Luke 1:32–33' },

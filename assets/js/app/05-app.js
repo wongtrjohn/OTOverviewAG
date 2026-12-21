@@ -927,8 +927,57 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     ) : null)
     );
 
+  /* Optional "Key sessions" panel shown right under the section title:
+     `cfg.keySessions` = { head, sub, main: [{ session, title, ref, why, part, accent }], also: [{ session, title, why }] }. */
+  const IMGS = window.OT_IMAGES || {};
+  const pad2 = (sid) => String(sid).padStart(2, '0');
+  const KS = cfg.keySessions;
+  const renderKeySessions = () => /*#__PURE__*/
+    React.createElement("section", { className: "covkeys", "aria-label": KS.head || "Key sessions" }, /*#__PURE__*/
+    React.createElement("div", { className: "covkeys__headrow" }, /*#__PURE__*/
+    React.createElement("h3", { className: "covkeys__head" }, KS.head || "Key sessions"),
+    KS.sub ? /*#__PURE__*/React.createElement("p", { className: "covkeys__sub" }, KS.sub) : null
+    ), /*#__PURE__*/
+    React.createElement("ol", { className: "covkeys__grid" },
+    (KS.main || []).map((k) => /*#__PURE__*/
+    React.createElement("li", { key: k.session }, /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "covkeys__card" + (k.peak ? " is-peak" : ""), style: { '--cov-accent': `var(--c-${k.accent || 'salvation'})` }, onClick: () => openSession(k.session), title: "Open Session " + pad2(k.session) },
+    IMGS[k.session] ? /*#__PURE__*/React.createElement("span", { className: "covkeys__img", style: { backgroundImage: `url("${IMGS[k.session]}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__body" }, /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__meta" }, /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__num" }, "Session ", pad2(k.session)),
+    k.part ? /*#__PURE__*/React.createElement("span", { className: "covkeys__part" }, k.part) : null,
+    k.peak ? /*#__PURE__*/React.createElement("span", { className: "covkeys__peak" }, "★ ", k.peak === true ? "Peak" : k.peak) : null
+    ), /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__title" }, k.title),
+    k.ref ? /*#__PURE__*/React.createElement("span", { className: "covkeys__ref" }, k.ref) : null, /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__why" }, k.why), /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__go", "aria-hidden": "true" }, "Open session →")
+    )
+    )
+    )
+    )
+    ),
+    KS.also && KS.also.length ? /*#__PURE__*/
+    React.createElement("div", { className: "covkeys__also" }, /*#__PURE__*/
+    React.createElement("span", { className: "covkeys__alsolabel" }, KS.alsoLabel || "Also touches this thread:"),
+    KS.also.map((k) => /*#__PURE__*/
+    React.createElement("button", { key: k.session, type: "button", className: "mncard__chip covkeys__chip", onClick: () => openSession(k.session), title: (k.why ? k.why + " — " : "") + "Open Session " + pad2(k.session) },
+    IMGS[k.session] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${IMGS[k.session]}")` }, "aria-hidden": "true" }) : null,
+    pad2(k.session), " · ", k.title
+    )
+    )
+    ) : null
+    );
+
   return (/*#__PURE__*/
-    React.createElement("div", { className: "covdeep" }, /*#__PURE__*/
+    React.createElement("div", { className: "covdeep" },
+    cfg.title ? /*#__PURE__*/
+    React.createElement("header", { className: "covdeep__header" },
+    cfg.eyebrow ? /*#__PURE__*/React.createElement("span", { className: "covdeep__eyebrow" }, cfg.eyebrow) : null, /*#__PURE__*/
+    React.createElement("h2", { className: "covdeep__title" }, cfg.title)
+    ) : null,
+    KS ? renderKeySessions() : null, /*#__PURE__*/
     React.createElement("p", { className: "covdeep__lede" }, cfg.lede), /*#__PURE__*/
 
     React.createElement("div", { className: "covdeep__flow", "aria-hidden": "true" },
@@ -981,7 +1030,7 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     g.rows.map((row) => /*#__PURE__*/
     React.createElement("div", { key: row.id, className: "covglance__row" }, /*#__PURE__*/
     React.createElement("div", { className: "covglance__rowlabel" }, row.label), /*#__PURE__*/
-    React.createElement("div", { className: "covglance__steps", style: { '--steps': row.steps.length } },
+    React.createElement("div", { className: "covglance__steps", style: { '--steps': row.steps.length > 6 ? Math.ceil(row.steps.length / 2) : row.steps.length } },
     row.steps.map((s, i) => /*#__PURE__*/
     React.createElement("div", { key: i, className: "covglance__step", style: { '--cov-accent': `var(--c-${s.cov})`, '--cov-soft': `var(--c-${s.cov}-soft)` } }, /*#__PURE__*/
     React.createElement("span", { className: "covglance__stepname" }, s.name), /*#__PURE__*/
@@ -1032,12 +1081,14 @@ function CovenantDeepDive({ onOpenSession }) {
 function OneManDeepDive({ onOpenSession }) {
   const b = (t) => /*#__PURE__*/React.createElement("b", null, t);
   return /*#__PURE__*/React.createElement(ThreadDeepDive, { onOpenSession: onOpenSession, cfg: {
+      eyebrow: "God’s Salvation · Sub-thread", title: "Saved through One Man",
+      keySessions: window.OT_ONEMAN_KEY_SESSIONS,
       cards: window.OT_ONEMAN_DEEPDIVE, progress: window.OT_ONEMAN_PROGRESS, fulfil: window.OT_ONEMAN_FULFILMENT,
       glances: [
-      { head: "At a glance — the one man in the gap", sub: "Follow any row left to right to watch a single theme grow from the first promise to the Suffering Servant.", rows: window.OT_ONEMAN_THREADS || [] },
+      { head: "At a glance — the one man in the gap", sub: "Follow any row to watch a single theme grow — from Adam’s fall, through the mediators and judges, to the Suffering Servant.", rows: window.OT_ONEMAN_THREADS || [] },
       { head: "At a glance — the promised King", sub: "From the people’s demand in 1 Samuel 8 to Isaiah’s God-King: follow any row to see what each king showed — and where each fell short.", rows: window.OT_ONEMAN_KING_THREADS || [] }].
       filter((g) => g.rows.length),
-      lede: /*#__PURE__*/React.createElement(React.Fragment, null, "Again and again, God saves ", b("the many through one man"), ". Each figure ", b("carries forward"), " what came before and ", b("adds"), " something new — yet each one also ", b("falls short"), ", showing that another is needed. Two great pictures build side by side: the one man who ", b("stands in the gap"), " (mediator, priest), and the ", b("promised King"), " — a story that begins with Israel’s sinful demand for “a king like all the nations” (1 Sam 8) and climbs to Isaiah’s ", b("God-King"), " with four names (Isa 9:6). The two pictures meet in the ", b("Suffering Servant"), " — and in ", b("Jesus Christ"), ", the final One Man, of whom every other was only a shadow."),
+      lede: /*#__PURE__*/React.createElement(React.Fragment, null, "It begins with one man who fails — ", b("Adam"), ", through whom all fall. Then, again and again, God saves ", b("the many through one man"), ". Each figure ", b("carries forward"), " what came before and ", b("adds"), " something new — yet each one also ", b("falls short"), ", showing that another is needed. Two great pictures build side by side: the one man who ", b("stands in the gap"), " (mediator, priest), and the ", b("promised King"), " — a story that begins with Israel’s sinful demand for “a king like all the nations” (1 Sam 8) and climbs to Isaiah’s ", b("God-King"), " with four names (Isa 9:6). The two pictures meet in the ", b("Suffering Servant"), " — and in ", b("Jesus Christ"), ", the final One Man, of whom every other was only a shadow."),
       progressHead: "The progress of the one Man",
       progressSub: /*#__PURE__*/React.createElement(React.Fragment, null, "Each new figure keeps what came before and fills in more of the picture of the One who will save. Here is what each one ", b("adds"), ", step by step."),
       fulfilSub: "Every one of these men was partial — every mediator fell short, every king failed, and the God-King and the Servant were never named. Jesus is the one Man they all pointed toward: righteous, obedient, mediator, priest and sacrifice — and the King on David’s throne who is God Himself." } });

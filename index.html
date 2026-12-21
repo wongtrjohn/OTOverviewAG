@@ -1071,6 +1071,76 @@
   color: var(--cov-accent, #736750);
 }
 
+/* ── Deep-dive title + "Key sessions" panel ─────────────────────────── */
+.covdeep__header { margin: 0 0 14px; }
+.covdeep__eyebrow {
+  display: block; font-family: var(--sans); font-size: 11px; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--c-salvation, #c2451e);
+  margin-bottom: 4px;
+}
+.covdeep__title {
+  font-family: var(--serif); font-size: 32px; font-weight: 700; line-height: 1.1;
+  color: var(--ink, #1d1812); margin: 0;
+}
+.covkeys {
+  margin: 0 0 24px; padding: 18px 18px 16px;
+  border: 1.5px solid color-mix(in oklab, var(--c-salvation, #c2451e) 35%, transparent);
+  border-radius: 14px;
+  background:
+    radial-gradient(800px 260px at 100% 0%, var(--c-salvation-soft), transparent 70%),
+    var(--bg-card, #fbf7ec);
+  box-shadow: var(--shadow-soft);
+}
+.covkeys__headrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+.covkeys__head { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--ink, #1d1812); margin: 0; }
+.covkeys__sub { margin: 0; font-size: 13.5px; color: var(--muted, #736750); }
+.covkeys__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+@media (max-width: 559px) {
+  .covkeys { padding: 14px 12px 12px; }
+  .covkeys__img { height: 52px; }
+  .covkeys__body { padding: 7px 8px 8px; }
+  .covkeys__title { font-size: 14.5px; }
+  .covkeys__why { font-size: 11.5px; }
+  .covkeys__part, .covkeys__go { display: none; }
+}
+@media (min-width: 560px) { .covkeys__grid { gap: 10px; } }
+@media (min-width: 980px) { .covkeys__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.covkeys__grid > li { display: flex; }
+.covkeys__card {
+  flex: 1; display: flex; flex-direction: column; text-align: left; cursor: pointer;
+  padding: 0; overflow: hidden; font: inherit; color: inherit;
+  background: var(--bg-card, #fbf7ec);
+  border: 1px solid var(--rule, #d5c8a8);
+  border-top: 4px solid var(--cov-accent, #c2451e);
+  border-radius: 10px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.covkeys__card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.covkeys__card:focus-visible { outline: 2px solid var(--cov-accent); outline-offset: 2px; }
+.covkeys__card.is-peak { border-width: 2px; border-top-width: 5px; border-color: var(--cov-accent); }
+.covkeys__img { display: block; height: 74px; background-size: cover; background-position: center; }
+.covkeys__body { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px 10px; flex: 1; }
+.covkeys__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.covkeys__num {
+  font-family: var(--sans); font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--cov-accent, #c2451e);
+}
+.covkeys__part, .covkeys__peak {
+  font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  padding: 0 6px; border-radius: 999px; line-height: 1.6;
+}
+.covkeys__part { color: var(--muted, #736750); background: var(--bg-card-2, #f7f1de); border: 1px solid var(--rule, #d5c8a8); }
+.covkeys__peak { color: #fff; background: var(--cov-accent, #c2451e); }
+.covkeys__title { font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.2; color: var(--ink, #1d1812); }
+.covkeys__ref { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--muted, #736750); }
+.covkeys__why { font-size: 12.5px; line-height: 1.45; color: var(--ink-2, #3d342a); }
+.covkeys__go { margin-top: auto; padding-top: 4px; font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--cov-accent, #c2451e); }
+.covkeys__also { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.covkeys__alsolabel { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted, #736750); margin-right: 2px; }
+
 /* ── Strand headings inside a deep dive (e.g. "The promised King") ──── */
 .covstrand {
   margin: 18px 0 -4px; padding: 18px 20px 16px;
