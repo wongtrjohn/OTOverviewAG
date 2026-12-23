@@ -9264,6 +9264,15 @@ body.is-recap-mode .sidenav{
   .tourdock .tour__dot::after{ content: ""; position: absolute; inset: -9px -4px; }
   .tourdock__close, .sidenav__close{ min-width: 44px; min-height: 44px; }
 
+  /* Computers: leave room for the side menu, which used to cover the text */
+  @media (min-width: 1041px){
+    .shell{ padding-left: 84px; }
+    .bigpic-page, .rc-review2__bigpic .bigpic-page{ width: min(calc(100vw - 168px), 1500px); }
+    .shell .bigpic-page{ width: 100%; margin-left: 0; transform: none; }
+    .rc-collapse--at-a-glance.is-open > .rc-collapse__head, .rc-collapse--at-a-glance.is-open > .rc-collapse__body{ padding-left: 84px !important; padding-right: 84px !important; }
+    .intro-bg::before{ left: -100px; right: -100px; }
+  }
+
   /* Nothing pulses for people who ask for less movement */
   @media (prefers-reduced-motion: reduce){
     .rc-acts__breath-circle{ animation: none !important; }
