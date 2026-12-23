@@ -42,6 +42,7 @@ Claude Code may run the converter and the git commands directly. Always run the 
 - `assets/js/app/00-helpers.js` — shared helpers, parsers, and the `useLocalStorage` hook.
 - `assets/js/app/01-nav.js` … `05-app.js` — navigation, subway map, views, recap mode, app shell.
 - `assets/js/app/04-recap.js` — Recap Mode (Study & Meditate): all member-facing answer inputs.
+- `assets/js/image-sizes.js`, `assets/img/small/`, `assets/img/medium/` — **generated** by `make_thumbnails.py` (needs `pip install pillow`). Run it after adding or replacing a picture in `assets/img/`. Get a picture through `OTImg(src, 'small' | 'medium')`.
 - `assets/js/data.js` — curated structural/visual data (arcs, covenants, maps). Generated-ish; do not hand-edit content into it.
 - `assets/js/content-overrides.js` — **generated** from the workbook. Do not edit by hand.
 - `build_site_data.py` / `update-site.bat` / `update-site.command` — the converter and runners.
@@ -61,7 +62,13 @@ Member answers are saved in `localStorage`, namespaced per session **and** per m
 1. `useLocalStorage` in `00-helpers.js` is **key-aware** — it re-reads storage whenever the key (session/mode) changes. Do not revert it to a one-time `useState` initialiser, or typed notes will "follow" the user across sessions/tabs and overwrite each other.
 2. `CR_SessionRecap` and `CR_ReviewReflect` are rendered with `key={mode + ':' + session.id}` so each session/mode gets a fresh component instance.
 
+The Journal lists answers through `recapJournalGroups` in `04-recap.js`. Every new answer box must be added there too, or members won't find it in the Journal or the Excel file. Ticks and "x of 6 done" come only from `getSessionParts` / `getSessionStatus` in `00-helpers.js`.
+
 If you add new per-session inputs, route them through `useLocalStorage` with a session+mode-scoped key.
+
+## Screens and the Back button
+
+`05-app.js` keeps one `route` (view, session, journal, mode) and writes it to the address, e.g. `#view=recap&s=6&m=study`. Change screens only with its `go()` / `openSession()`, never with a separate piece of state, or the phone's Back button will leave the site again. Pop-ups use `useDialog` (focus moves in, Escape closes, focus returns).
 
 ## Future: Supabase
 

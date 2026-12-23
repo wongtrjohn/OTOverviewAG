@@ -3,31 +3,20 @@ function _extends() {return _extends = Object.assign ? Object.assign.bind() : fu
 /* Detail panel + Thread story panel */
 const { useMemo: useMemoD } = React;
 
-function SessionDetail({ session, sessions, themes, onSelectSession, onPinTheme }) {
+function SessionDetail({ session, themes, onPinTheme }) {
   if (!session) return null;
-  const idx = sessions.findIndex((s) => s.id === session.id);
-  const prev = idx > 0 ? sessions[idx - 1] : null;
-  const next = idx < sessions.length - 1 ? sessions[idx + 1] : null;
   const hasImage = !!session.image;
 
   return (/*#__PURE__*/
     React.createElement("section", { className: `detail ${hasImage ? 'has-image' : ''}` },
     hasImage ? /*#__PURE__*/
-    React.createElement("div", { className: "detail__hero", style: { backgroundImage: `url("${session.image}")` } }, /*#__PURE__*/
-    React.createElement("div", { className: "detail__hero-nav" }, /*#__PURE__*/
-    React.createElement("button", { className: "navbtn", onClick: () => prev && onSelectSession(prev.id), disabled: !prev }, "\u2190 prev"), /*#__PURE__*/
-    React.createElement("button", { className: "navbtn", onClick: () => next && onSelectSession(next.id), disabled: !next }, "next \u2192"), /*#__PURE__*/
-    React.createElement("button", { className: "navbtn", onClick: () => onSelectSession(null), title: "close" }, "\u2715")
-    ), /*#__PURE__*/
+    React.createElement("div", { className: "detail__hero", style: { backgroundImage: `url("${window.OTImg(session.image, 'medium')}")` } }, /*#__PURE__*/
     React.createElement("div", { className: "detail__hero-content" }, /*#__PURE__*/
     React.createElement("div", null, /*#__PURE__*/
     React.createElement("div", { className: "detail__hero-num" }, "SESSION ", String(session.id).padStart(2, '0'), " \xB7 ", session.book), /*#__PURE__*/
     React.createElement("h2", { className: "detail__hero-title" }, longPassage(session)), /*#__PURE__*/
     React.createElement("div", { className: "detail__hero-topic" }, session.topic)
-    ),
-    session.mainPoint ? /*#__PURE__*/
-    React.createElement("div", { className: "detail__hero-mp" }, session.mainPoint) :
-    null
+    )
     )
     ) : /*#__PURE__*/
 
@@ -36,10 +25,6 @@ function SessionDetail({ session, sessions, themes, onSelectSession, onPinTheme 
     React.createElement("div", { className: "detail__num" }, "Session ", String(session.id).padStart(2, '0')), /*#__PURE__*/
     React.createElement("h2", { className: "detail__title" }, longPassage(session)), /*#__PURE__*/
     React.createElement("div", { className: "detail__topic" }, session.topic)
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "detail__nav" }, /*#__PURE__*/
-    React.createElement("button", { className: "navbtn", onClick: () => prev && onSelectSession(prev.id), disabled: !prev }, "\u2190 prev"), /*#__PURE__*/
-    React.createElement("button", { className: "navbtn", onClick: () => next && onSelectSession(next.id), disabled: !next }, "next \u2192")
     )
     ),
 
@@ -230,12 +215,11 @@ function linkifyRefs(text) {
     pieces.forEach((p, pi) => {
       if (pi > 0) out.push(", ");
       out.push(
-        React.createElement("span", {
+        React.createElement("span", Object.assign({
           key: "r" + key++,
           className: "passage-ref passage-ref--inline",
-          style: { cursor: "pointer" },
           onClick: function (e) {e.stopPropagation();}
-        }, p)
+        }, window.OT_REF_BUTTON), p)
       );
     });
     last = m.index + ref.length;
@@ -454,7 +438,7 @@ function ThreadStory({ theme, sessions, onSelectSession }) {
         React.createElement("b", null, shortPassage(s))
         ),
         s.image ? /*#__PURE__*/
-        React.createElement("div", { className: "tstop__thumb", style: { backgroundImage: `url("${s.image}")` } }) : /*#__PURE__*/
+        React.createElement("div", { className: "tstop__thumb", style: { backgroundImage: `url("${window.OTImg(s.image, 'small')}")` } }) : /*#__PURE__*/
 
         React.createElement("div", { className: "tstop__thumb is-placeholder" }, theme.glyph), /*#__PURE__*/
 

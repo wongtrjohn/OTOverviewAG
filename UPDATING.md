@@ -42,10 +42,16 @@ This was set up so all future edits live in the **Data Entry workbook only** —
 
 The README tab inside the workbook documents every column.
 
-### New Meditate-mode columns (optional)
-If you want to control the Meditate-mode prompts, add these columns (the converter picks them up automatically by name; blank = sensible default is used):
-- Sessions tab: a **Reflection Focus** column → `reflectionFocus`; for Session 12, **Review Questions** → `reviewQuestions`, and **Prayer Prompts** → `prayerPrompts` (put each item on its own line with Alt+Enter).
-- Division Questions tab: a **Meditate Prompt** column → `meditatePrompt`.
+### Columns that are read but not shown yet
+The converter still reads these columns, but no screen shows them today, so filling them in changes nothing for members: **Reflection Focus**, **Review Questions** and **Prayer Prompts** (Sessions tab), **Meditate Prompt** (Division Questions tab), and the flashcard hints.
+
+### Adding or replacing a picture
+Session pictures live in `assets/img/`. The session list and page headers use smaller copies so the site opens quickly on a phone. After you add or replace a picture, make the copies again:
+
+1. Once only: `pip install pillow`
+2. Run `python make_thumbnails.py`, then commit and push as usual.
+
+If you replace a picture and skip this, the lists keep showing the old small copy.
 
 ---
 

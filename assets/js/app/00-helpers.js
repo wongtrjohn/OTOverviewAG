@@ -20,7 +20,8 @@ function useLocalStorage(key, defaultVal) {
   const read = (k) => {
     try {
       const s = localStorage.getItem(k);
-      return s !== null ? JSON.parse(s) : defaultVal;
+      const v = s !== null ? JSON.parse(s) : null;
+      return v !== null ? v : defaultVal;
     } catch (e) {return defaultVal;}
   };
   /* state carries the key it belongs to, so a key change is detectable. */
@@ -44,129 +45,74 @@ function useLocalStorage(key, defaultVal) {
   return [val, set];
 }
 
-/* ── Progress ring — small SVG donut showing % completion ─────────────── */
-function ProgressRing({ pct, size, strokeW }) {
-  const s = size || 40;
-  const sw = strokeW || 4;
-  const r = (s - sw) / 2;
-  const circ = 2 * Math.PI * r;
-  const p = Math.min(100, Math.max(0, pct || 0));
-  const offset = circ - p / 100 * circ;
-  const done = p >= 100;
-  return (/*#__PURE__*/
-    React.createElement("span", { className: "prog-ring", style: { width: s, height: s }, title: p + '% complete' }, /*#__PURE__*/
-    React.createElement("svg", { width: s, height: s, viewBox: "0 0 " + s + " " + s,
-      style: { transform: 'rotate(-90deg)', display: 'block' } }, /*#__PURE__*/
-    React.createElement("circle", { cx: s / 2, cy: s / 2, r: r, fill: "none", stroke: "#e0d0b0", strokeWidth: sw }), /*#__PURE__*/
-    React.createElement("circle", { cx: s / 2, cy: s / 2, r: r, fill: "none",
-      stroke: done ? "#4a7c3f" : "#b5894a", strokeWidth: sw,
-      strokeDasharray: circ, strokeDashoffset: offset, strokeLinecap: "round" })
-    ), /*#__PURE__*/
-    React.createElement("span", { className: "prog-ring__label", style: { color: done ? '#4a7c3f' : '#7c6535' } }, p, "%")
-    ));
-
-}
-
-/* ── Canonical recap progress ──────────────────────────────────────────
-   Progress is tied ONLY to the user-input *blanks* the UI actually renders
-   for this session, and reaches 100% when every blank is filled:
-     • the four scratchpads — own-division attempt, main point, tension, apply
-     • every passage-division question that exists (no phantom q-slots)
-     • each cloze blank (OT and/or NT)
-   Reveal buttons and thread-picks are deliberately NOT counted, so filling
-   the answers alone yields 100%.                                          */
-function getSessionProgressData(session, data, mode) {
-  session = session || {};
-  data = data || {};
-  var __med = mode === "meditate";
-  const txt = (v) => !!(v && String(v).trim());
-  let filled = 0,total = 0;
-  const add = (ok) => {total++;if (ok) filled++;};
-
-  /* scratchpads (always rendered) */
-  add(txt(data.mp));
-  add(txt(data.ten));
-
-  /* apply-this-week: one blank per apply question (Apply Q1/Q2/Q3) */
-  const applyQs = session.applyQuestions && session.applyQuestions.length ?
-  session.applyQuestions.filter((q) => txt(q)) :
-  session.ntApplication ? [session.ntApplication] : [];
-  if (applyQs.length) {
-    applyQs.forEach((q, i) => add(txt(data['app' + (i + 1)]) || i === 0 && txt(data.app)));
-  } else {
-    add(txt(data.app));
-  }
-
-  /* pause & pray reflection — any ACTS field counts (always rendered) */
-  add(txt(data.acts_a) || txt(data.acts_c) || txt(data.acts_t) || txt(data.acts_s) || txt(data.pray));
-
-  /* passage divisions + their actual questions */
-  const parseDiv = window.parseDivisions;
-  const divisions = (parseDiv ? parseDiv(session.divisions) : []) || [];
-  if (divisions.length) {
-    if (__med) {
-      /* meditate: one reflective prompt input per division (no comprehension Q&A) */
-      divisions.forEach((div, i) => {
-        const saved = (data.divs || {})[String(i)] || {};
-        add(txt(saved.reflect));
-      });
-    } else {
-      if (session.id !== 1) add(txt(data.myDivAttempt));
-      const detail = (window.OT_DIVISION_DETAIL || {})[session.id] || [];
-      const used = new Set();
-      const norm = (s) => (s || '').replace(/\s+/g, '');
-      const chapterKey = (s) => {
-        const m = (s || '').match(/^([1-3]?\s*[A-Za-z]+)\s+(\d+)/);
-        return m ? m[1].replace(/\s+/g, '') + ' ' + m[2] : norm(s);
-      };
-      divisions.forEach((div, i) => {
-        let d = detail.find((x, j) => !used.has(j) && x.range && norm(x.range) === norm(div.range));
-        if (!d) d = detail.find((x, j) => !used.has(j) && x.range && chapterKey(x.range) === chapterKey(div.range));
-        if (!d && divisions.length === detail.length) d = detail[i] || null;
-        if (d) used.add(detail.indexOf(d));
-        const qs = d && d.questions ? d.questions.filter((q) => q && q.prompt) : [];
-        const n = Math.min(qs.length, 3);
-        const saved = (data.divs || {})[String(i)] || {};
-        for (let j = 1; j <= n; j++) add(txt(saved['q' + j]));
-      });
-    }
-  }
-
-  /* (cloze removed in v21 — Test Yourself is now a separate flashcard deck) */
-
-  const pct = total > 0 ? Math.round(filled / total * 100) : 0;
-  return { pct, filled, total };
-}
-
-/* Read this session's saved answers from localStorage, then count blanks. */
 /* v29: storage namespace differs per mode so Study and Meditate inputs never collide */
 function recapStorageKey(sessionId, mode) {
   return (mode === 'meditate' ? 'OT_RECAP_MED_v1_' : 'OT_RECAP_v1_') + sessionId;
 }
-function getSessionProgress(sessionId, session, mode) {
-  let data = {};
-  try {
-    const s = localStorage.getItem(recapStorageKey(sessionId, mode));
-    if (s) data = JSON.parse(s);
-  } catch (e) {}
-  return getSessionProgressData(session, data, mode);
-}
-/* v33: a session counts as "visited" once any free-text input has been typed.
-   Walks the whole saved object so it works for both standard and review
-   sessions; ignores the prayMode UI toggle (not user input). */
+
+/* True once any free text has been typed anywhere in a saved-answers object.
+   Ignores the prayMode toggle, which is a setting and not an answer. */
 function objHasAnyText(v) {
   if (typeof v === 'string') return v.trim().length > 0;
   if (Array.isArray(v)) return v.some(objHasAnyText);
   if (v && typeof v === 'object') return Object.keys(v).some((k) => k !== 'prayMode' && objHasAnyText(v[k]));
   return false;
 }
-function sessionHasAnyInput(sessionId, mode) {
-  try {
-    const s = localStorage.getItem(recapStorageKey(sessionId, mode));
-    if (!s) return false;
-    return objHasAnyText(JSON.parse(s));
-  } catch (e) {return false;}
+
+/* ── Progress: ONE rule for the whole app ──────────────────────────────
+   A session is a handful of parts, and each part is either done or not. The
+   ticks and the bar inside a session, and the mark beside it in the session
+   list, all come from here, so they can never disagree.
+
+   A part with a box counts as done once something is written in it (Study's
+   Main Point and Threads also count once revealed or picked). Meditate parts
+   with nothing to type count once opened; those are kept in data.seen.
+   Session 12 is always the Meditate review, whichever mode is chosen.
+
+   Returns { tones, done: { tone: true|false }, doneN, total }.              */
+const RECAP_REVIEW_ID = 12;
+function getSessionParts(session, data, mode) {
+  session = session || {};
+  data = data || {};
+  const txt = (...keys) => keys.some((k) => !!(data[k] && String(data[k]).trim()));
+  const seen = data.seen || {};
+  const prayed = txt('acts_a', 'acts_c', 'acts_t', 'acts_s', 'pray', 'commitPrayer');
+  const done = {};
+  if (session.id === RECAP_REVIEW_ID) {
+    done.threads = txt('otrev1', 'otrev2', 'otrev3');
+    done.apply = txt('ntrev');
+  } else if (mode === 'meditate') {
+    done.divisions = !!seen.divisions;
+    done.mainpoint = !!seen.mainpoint;
+    done.threads = txt('otReflect');
+    done.tension = !!seen.tension;
+    done.apply = txt('ntReflect');
+  } else {
+    if (parseDivisions(session.divisions).length) done.divisions = txt('myDivAttempt') || objHasAnyText(data.divs);
+    done.mainpoint = txt('mp') || !!data.mpR;
+    done.threads = (data.tPicked || []).length > 0 || !!data.tReveal;
+    done.tension = txt('ten');
+    done.apply = txt('app', 'app1', 'app2', 'app3');
+  }
+  done.pray = prayed;
+  const tones = Object.keys(done);
+  return { tones: tones, done: done, doneN: tones.filter((k) => done[k]).length, total: tones.length };
 }
+
+/* Not started / Started / Done for one session, read from this browser. */
+function getSessionStatus(session, mode) {
+  const m = session.id === RECAP_REVIEW_ID ? 'meditate' : mode;
+  let data = {};
+  try {
+    const s = localStorage.getItem(recapStorageKey(session.id, m));
+    if (s) data = JSON.parse(s) || {};
+  } catch (e) {}
+  const p = getSessionParts(session, data, m);
+  const key = p.doneN >= p.total ? 'done' : p.doneN > 0 || objHasAnyText(data) ? 'started' : 'none';
+  return { key: key, label: key === 'done' ? 'Done' : key === 'started' ? 'Started' : 'Not started',
+    doneN: p.doneN, total: p.total, pct: Math.round(p.doneN / p.total * 100) };
+}
+
 /* v29: global Study/Meditate preference */
 function getRecapMode() {
   try {const m = localStorage.getItem('OT_RECAP_MODE');return m === 'study' ? 'study' : 'meditate';}
@@ -177,13 +123,66 @@ function setRecapMode(m) {
 }
 
 window.useLocalStorage = useLocalStorage;
-window.ProgressRing = ProgressRing;
-window.getSessionProgress = getSessionProgress;
-window.sessionHasAnyInput = sessionHasAnyInput;
+window.getSessionParts = getSessionParts;
+window.getSessionStatus = getSessionStatus;
+window.RECAP_REVIEW_ID = RECAP_REVIEW_ID;
 window.recapStorageKey = recapStorageKey;
 window.getRecapMode = getRecapMode;
 window.setRecapMode = setRecapMode;
-window.getSessionProgressData = getSessionProgressData;
+
+/* ── Pictures: use a lighter copy where the picture is shown small ────────
+   size 'small' (240px) for thumbnails, 'medium' (960px) for cards and page
+   headers. make_thumbnails.py makes the copies and lists them in
+   image-sizes.js; anything not listed falls back to the full picture. */
+function OTImg(src, size) {
+  const m = /^(assets\/img\/)([^\/]+)$/.exec(src || '');
+  return m && (window.OT_IMG_COPIES || []).indexOf(m[2]) !== -1 ? m[1] + size + '/' + m[2] : src;
+}
+window.OTImg = OTImg;
+
+/* ── Pop-ups: one behaviour for every dialog ──────────────────────────────
+   While `active`: focus moves into the box, Tab stays inside it, Escape closes
+   it, and the page behind keeps still. When it closes, focus goes back to
+   where it was. Put the returned ref on the dialog element. */
+function useDialog(active, onClose, opts) {
+  const ref = useRefH(null);
+  const close = useRefH(onClose);
+  close.current = onClose;
+  const lock = !(opts && opts.lock === false);
+  useEffectH(() => {
+    const box = ref.current;
+    if (!active || !box) return;
+    const before = document.activeElement;
+    const root = document.documentElement;
+    const oldOverflow = root.style.overflow, oldPad = root.style.paddingRight;
+    if (lock) {
+      const bar = window.innerWidth - root.clientWidth;
+      root.style.overflow = 'hidden';
+      if (bar > 0) root.style.paddingRight = bar + 'px';
+    }
+    box.setAttribute('tabindex', '-1');
+    box.focus({ preventScroll: true });
+    function onKey(e) {
+      if (e.key === 'Escape') {e.preventDefault();e.stopPropagation();close.current();return;}
+      if (e.key !== 'Tab') return;
+      const items = Array.from(box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter((el) => el.getClientRects().length);
+      if (!items.length) {e.preventDefault();return;}
+      const first = items[0], last = items[items.length - 1], at = document.activeElement;
+      if (!box.contains(at)) {e.preventDefault();first.focus();} else
+      if (e.shiftKey && (at === first || at === box)) {e.preventDefault();last.focus();} else
+      if (!e.shiftKey && at === last) {e.preventDefault();first.focus();}
+    }
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      root.style.overflow = oldOverflow;
+      root.style.paddingRight = oldPad;
+      if (before && before !== document.body && document.contains(before)) before.focus({ preventScroll: true });
+    };
+  }, [active]);
+  return ref;
+}
+window.useDialog = useDialog;
 
 /* Parse "range|title\nrange|title" → [{range,title}, ...] */
 function parseDivisions(raw) {
@@ -211,6 +210,10 @@ function parseFurtherStudy(raw) {
 /* PassageRef — Bible reference chips. Rendered as plain <span> text so that
    RefTagger can add hover-to-read tooltips automatically. RefTagger handles
    the click-to-open-Bible-Gateway behaviour via linksOpenBibleGW:true.      */
+/* References sit inside sentences, so they stay <span>s that wrap with the text,
+   but they act as buttons for the keyboard and for screen readers. */
+const REF_BUTTON = { role: "button", tabIndex: 0, "aria-haspopup": "dialog" };
+window.OT_REF_BUTTON = REF_BUTTON;
 /* Split a reference string into individually-resolvable references, carrying
    book + chapter forward so each piece is a complete lookup:
      "Hebrews 9:1; 9:11-14"        -> ["Hebrews 9:1", "Hebrews 9:11-14"]
@@ -233,8 +236,10 @@ function splitBibleRef(refs) {
   });
 }
 
-function PassageRef({ refs, className }) {
+function PassageRef({ refs, className, plain }) {
   if (!refs) return null;
+  /* Inside another button a reference is just text; a button can't hold a button. */
+  if (plain) return /*#__PURE__*/React.createElement("span", { className: "passage-refs " + (className || "") }, String(refs));
   // Normalise unicode dashes so RefTagger recognises verse ranges (5–13 → 5-13).
   const raw = String(refs).replace(/[\u2010-\u2015\u2212]/g, '-');
   // Split on ";", "&", and book-introducing "," — each piece becomes its own
@@ -257,11 +262,7 @@ function PassageRef({ refs, className }) {
   return (/*#__PURE__*/
     React.createElement("span", { className: "passage-refs " + (className || "") },
     withBook.map((p, i) => /*#__PURE__*/
-    React.createElement("span", {
-      key: i,
-      className: "passage-ref",
-      style: { cursor: 'pointer' } },
-    p)
+    React.createElement("span", _extends({ key: i, className: "passage-ref" }, REF_BUTTON), p)
     )
     ));
 
@@ -277,73 +278,114 @@ function PassageRef({ refs, className }) {
   if (typeof document === 'undefined' || (typeof window !== 'undefined' && window.__otRefHover)) return;
   if (typeof window !== 'undefined') window.__otRefHover = true;
   var cache = {}, tip = null, hideTimer = null, enterTimer = null, n = 0;
+  var opener = null;      // the reference this pop-up belongs to
+  var pinned = false;     // opened by click, tap or keyboard: stays until closed
   function bgUrl(ref) { return 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=ESV'; }
   function ensureTip() {
     if (tip) return tip;
     tip = document.createElement('div');
     tip.className = 'otref-tip';
+    tip.setAttribute('role', 'dialog');
+    tip.innerHTML = '<div class="otref-tip__head"><span class="otref-tip__ref"></span>' +
+                    '<button type="button" class="otref-tip__close" aria-label="Close the passage">✕</button></div>' +
+                    '<div class="otref-tip__body" tabindex="0" aria-live="polite"></div>' +
+                    '<div class="otref-tip__foot"><a class="otref-tip__more" target="_blank" rel="noopener">See more on Bible Gateway →</a></div>';
     document.body.appendChild(tip);
+    tip.querySelector('.otref-tip__close').addEventListener('click', function () {close(true);});
     tip.addEventListener('mouseenter', function () {clearTimeout(hideTimer);});
     tip.addEventListener('mouseleave', hide);
     return tip;
   }
+  function isOpen() {return !!tip && tip.classList.contains('is-on');}
+  /* Under the reference, or above it when there is no room below. */
   function place(span) {
-    var r = span.getBoundingClientRect(), t = ensureTip();
-    var w = 340;
-    t.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + window.innerWidth - w - 12)) + 'px';
-    t.style.top = (window.scrollY + r.bottom + 8) + 'px';
+    var r = span.getBoundingClientRect(), t = ensureTip(), page = document.documentElement;
+    t.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + page.clientWidth - t.offsetWidth - 12)) + 'px';
+    var below = r.bottom + 8, above = r.top - 8 - t.offsetHeight;
+    var fits = below + t.offsetHeight <= page.clientHeight - 8;
+    t.style.top = (window.scrollY + (!fits && above >= 8 ? above : below)) + 'px';
   }
   function show(span, ref, html) {
     var t = ensureTip();
-    t.innerHTML = '<div class="otref-tip__head">' + ref + ' · ESV</div>' +
-                  '<div class="otref-tip__body">' + html + '</div>' +
-                  '<div class="otref-tip__foot"><a class="otref-tip__more" href="' + bgUrl(ref) + '" target="_blank" rel="noopener">See more on Bible Gateway →</a></div>';
+    opener = span;
+    t.setAttribute('aria-label', ref + ', ESV');
+    t.querySelector('.otref-tip__ref').textContent = ref + ' · ESV';
+    t.querySelector('.otref-tip__body').innerHTML = html;
+    t.querySelector('.otref-tip__more').href = bgUrl(ref);
     place(span);
     t.classList.add('is-on');
   }
-  function hide() {hideTimer = setTimeout(function () {if (tip) tip.classList.remove('is-on');}, 140);}
+  function close(returnFocus) {
+    clearTimeout(hideTimer);clearTimeout(enterTimer);
+    if (!isOpen()) return;
+    tip.classList.remove('is-on');
+    pinned = false;
+    if (returnFocus && opener && document.contains(opener)) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+  function hide() {if (!pinned) hideTimer = setTimeout(function () {if (!pinned) close(false);}, 140);}
   function fetchVerse(ref, cb) {
-    if (cache[ref] !== undefined) {cb(cache[ref]);return;}
+    if (cache[ref]) {cb(cache[ref]);return;}
     var cbName = '__otref_cb_' + n++, s = document.createElement('script'), done = false;
-    function cleanup() {try {delete window[cbName];} catch (e) {}if (s.parentNode) s.parentNode.removeChild(s);}
-    window[cbName] = function (d) {done = true;cache[ref] = d && d.content || '';cb(cache[ref]);cleanup();};
-    s.onerror = function () {if (!done) {cache[ref] = '';cb('');cleanup();}};
+    function finish(html) {
+      if (done) return;
+      done = true;
+      if (html) cache[ref] = html;
+      window[cbName] = function () {};   // a late answer is ignored
+      if (s.parentNode) s.parentNode.removeChild(s);
+      cb(html);
+    }
+    window[cbName] = function (d) {finish(d && d.content || '');};
+    s.onerror = function () {finish('');};
     s.src = 'https://reftagger.bibliacdn.com/bible/ESV/' + encodeURIComponent(ref) + '?target=reftagger&callback=' + cbName + '&noInlineStyle=true';
     document.head.appendChild(s);
-    setTimeout(function () {if (!done) cleanup();}, 8000);
+    setTimeout(function () {finish('');}, 8000);
   }
-  // Strip any native browser tooltip ("Read … (ESV)") off references so it can
-  // never overlap our own popup — now and for any future-rendered ref.
-  function stripTitle(span) {if (span && span.hasAttribute('title')) span.removeAttribute('title');}
-  document.addEventListener('mouseover', function (e) {
-    var span = e.target && e.target.closest ? e.target.closest('.passage-ref') : null;
-    if (!span) return;
+  /* Click, tap or keyboard: open at once, then fill in the passage. */
+  function openPinned(span, fromKeyboard) {
     stripTitle(span);
     clearTimeout(hideTimer);clearTimeout(enterTimer);
     var ref = (span.textContent || '').trim();
     if (!ref) return;
-    enterTimer = setTimeout(function () {fetchVerse(ref, function (html) {if (html) show(span, ref, html);});}, 130);
+    pinned = true;
+    show(span, ref, cache[ref] || '<p>Loading the passage…</p>');
+    if (fromKeyboard) tip.querySelector('.otref-tip__close').focus({ preventScroll: true });
+    if (!cache[ref]) fetchVerse(ref, function (html) {
+      if (opener === span && isOpen()) show(span, ref, html || '<p>This passage couldn’t be loaded here. Use “See more” below to read it.</p>');
+    });
+  }
+  // Strip any native browser tooltip ("Read … (ESV)") off references so it can
+  // never overlap our own popup — now and for any future-rendered ref.
+  function stripTitle(span) {if (span && span.hasAttribute('title')) span.removeAttribute('title');}
+  function refAt(e) {return e.target && e.target.closest ? e.target.closest('.passage-ref') : null;}
+  document.addEventListener('mouseover', function (e) {
+    var span = refAt(e);
+    if (!span || pinned) return;
+    stripTitle(span);
+    clearTimeout(hideTimer);clearTimeout(enterTimer);
+    var ref = (span.textContent || '').trim();
+    if (!ref) return;
+    enterTimer = setTimeout(function () {fetchVerse(ref, function (html) {if (html && !pinned) show(span, ref, html);});}, 130);
   });
   document.addEventListener('mouseout', function (e) {
-    var span = e.target && e.target.closest ? e.target.closest('.passage-ref') : null;
-    if (!span) return;
+    if (!refAt(e)) return;
     clearTimeout(enterTimer);hide();
   });
   /* Click / tap shows the popup — it no longer jumps straight to the website
      (the "See more" button in the popup opens Bible Gateway). On mobile, where
      there is no hover, this is how the passage is read. */
   document.addEventListener('click', function (e) {
-    var span = e.target && e.target.closest ? e.target.closest('.passage-ref') : null;
-    if (span) {
-      stripTitle(span);
-      e.preventDefault();
-      clearTimeout(hideTimer);clearTimeout(enterTimer);
-      var ref = (span.textContent || '').trim();
-      if (ref) fetchVerse(ref, function (html) {show(span, ref, html || '<em>Couldn’t load this passage — use “See more” below.</em>');});
-      return;
-    }
-    if (!(e.target && e.target.closest && e.target.closest('.otref-tip'))) {if (tip) tip.classList.remove('is-on');}
+    var span = refAt(e);
+    if (span) {e.preventDefault();openPinned(span, false);return;}
+    if (!(e.target && e.target.closest && e.target.closest('.otref-tip'))) close(false);
   });
+  /* Capture on window, so Escape closes the passage before any dialog under it. */
+  window.addEventListener('keydown', function (e) {
+    var span = refAt(e);
+    if (span && (e.key === 'Enter' || e.key === ' ')) {e.preventDefault();e.stopPropagation();openPinned(span, true);return;}
+    if (e.key === 'Escape' && isOpen()) {e.preventDefault();e.stopPropagation();close(true);}
+  }, true);
+  window.OT_closePassage = function () {close(false);};
 })();
 
 /* Section divider — horizontal rule + chip with label/sub. */

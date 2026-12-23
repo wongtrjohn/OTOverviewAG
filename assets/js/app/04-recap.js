@@ -47,7 +47,7 @@ function CR_RevealAnswer({ answer }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "rc-revealans" },
     !shown ? /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--primary", onClick: () => setShown(true) }, "Reveal suggested answer \u2192"
+    React.createElement("button", { className: "rc-btn rc-btn--primary", onClick: () => setShown(true) }, "Show suggested answer"
 
     ) : /*#__PURE__*/
 
@@ -93,6 +93,7 @@ function CR_QuestionRow({ idx, q, initValue, onAttemptChange }) {
     ), /*#__PURE__*/
     React.createElement("textarea", {
       className: "rc-question__field",
+      "aria-label": "Your answer to question " + idx + ": " + q.prompt,
       rows: 2,
       placeholder: "Your answer\u2026",
       value: attempt,
@@ -106,7 +107,7 @@ function CR_QuestionRow({ idx, q, initValue, onAttemptChange }) {
     null,
     q.answer ? /*#__PURE__*/
     React.createElement("button", { className: "rc-btn rc-btn--primary", onClick: () => setShowAnswer((v) => !v) },
-    showAnswer ? "Hide answer" : "Finished typing? Click here."
+    showAnswer ? "Hide suggested answer" : "Show suggested answer"
     ) :
     null
     ),
@@ -157,14 +158,15 @@ function CR_DivisionCard({ div, detail, sessionId, index, divSaved, onDivSave })
     React.createElement("button", { className: "rc-divcard__head", onClick: () => setOpen((v) => !v), "aria-expanded": open }, /*#__PURE__*/
     React.createElement("span", { className: "rc-divcard__chev" }, open ? "▾" : "▸"), /*#__PURE__*/
     React.createElement("span", { className: "rc-divcard__index" }, "Division ", index), /*#__PURE__*/
-    React.createElement("span", { className: "rc-divcard__range" },
-    PassageRef ? /*#__PURE__*/React.createElement(PassageRef, { refs: div.range }) : div.range
+    React.createElement("span", { className: "rc-divcard__range" }, /*#__PURE__*/
+    React.createElement(PassageRef, { refs: div.range, plain: true })
     ),
     div.title ? /*#__PURE__*/React.createElement("span", { className: "rc-divcard__title" }, div.title) : null,
     !open ? /*#__PURE__*/React.createElement("span", { className: "rc-divcard__cta" }, "click to open questions \u2192") : null
     ),
     open ? /*#__PURE__*/
-    React.createElement("div", { className: "rc-divcard__body" },
+    React.createElement("div", { className: "rc-divcard__body" }, /*#__PURE__*/
+    React.createElement("p", { className: "rc-divcard__read" }, "Read ", /*#__PURE__*/React.createElement(PassageRef, { refs: div.range })),
     questions.length ? /*#__PURE__*/
     React.createElement("div", { className: "rc-divcard__questions" },
     questions.slice(0, 3).map((q, i) => /*#__PURE__*/
@@ -174,20 +176,16 @@ function CR_DivisionCard({ div, detail, sessionId, index, divSaved, onDivSave })
     )
     ) : /*#__PURE__*/
 
-    React.createElement("p", { className: "rc-divcard__empty" }, "No prompted questions for this division yet \u2014 fill in ", /*#__PURE__*/
-    React.createElement("b", null, "Division Questions"), " in the data file to populate."
-    ), /*#__PURE__*/
+    React.createElement("p", { className: "rc-divcard__empty" }, "No questions for this part. Read it and note what stands out."
+    ),
+    summary ? /*#__PURE__*/
 
     React.createElement(CR_Collapsible, { label: `Mini Summary — ${div.title || div.range}`, kind: "summary",
       hint: saved.sumRevealed ? "click to hide" : "click to reveal",
       defaultOpen: !!saved.sumRevealed,
-      onToggle: (o) => {if (onDivSave) onDivSave({ sumRevealed: o });} },
-    summary ? /*#__PURE__*/
-    React.createElement("p", { className: "rc-divcard__summary" }, summary) : /*#__PURE__*/
-
-    React.createElement("p", { className: "rc-divcard__empty" }, "No Mini Summary written for this division yet.")
-
-    )
+      onToggle: (o) => {if (onDivSave) onDivSave({ sumRevealed: o });} }, /*#__PURE__*/
+    React.createElement("p", { className: "rc-divcard__summary" }, summary)
+    ) : null
     ) :
     null
     ));
@@ -223,6 +221,7 @@ function CR_ThreadsBlock({ session, themes, initPicked, initRevealed, onChange }
     React.createElement("button", {
       key: t.id,
       type: "button",
+      "aria-pressed": picked.has(t.id),
       className: "rc-threadchip" + (picked.has(t.id) ? " is-on" : ""),
       style: { '--theme-color': `var(--c-${t.id})`, '--theme-soft': `var(--c-${t.id}-soft)` },
       onClick: () => togglePick(t.id) }, /*#__PURE__*/
@@ -275,40 +274,6 @@ function CR_ThreadsBlock({ session, themes, initPicked, initRevealed, onChange }
 
 }
 
-/* ────────────────── Cloze (test-yourself) ────────────────── */
-
-function CR_ClozeRow({ label, word, context, initGuess, initChecked, onChange }) {
-  const [guess, setGuess] = useStateR(initGuess || "");
-  const [checked, setChecked] = useStateR(!!initChecked);
-  if (!word || !context) return null;
-  const norm = (s) => (s || "").trim().toLowerCase();
-  const correct = checked && norm(guess) === norm(word);
-  function handleCheck() {
-    setChecked(true);
-    if (onChange) onChange({ guess, correct: norm(guess) === norm(word) });
-  }
-  return (/*#__PURE__*/
-    React.createElement("div", { className: "rc-cloze" }, /*#__PURE__*/
-    React.createElement("div", { className: "rc-cloze__row" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-cloze__label" }, label), /*#__PURE__*/
-    React.createElement("p", { className: "rc-cloze__context" }, context)
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "rc-cloze__inputrow" }, /*#__PURE__*/
-    React.createElement("input", {
-      className: "rc-cloze__input" + (checked && !correct ? " is-wrong" : "") + (correct ? " is-right" : ""),
-      placeholder: "type the missing word\u2026",
-      value: guess,
-      onChange: (e) => {setGuess(e.target.value);setChecked(false);if (onChange) onChange({ guess: e.target.value, correct: false });},
-      onKeyDown: (e) => {if (e.key === 'Enter') handleCheck();} }
-    ), /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn", onClick: handleCheck }, "Check"),
-    checked && !correct ? /*#__PURE__*/React.createElement("span", { className: "rc-cloze__answer" }, "answer \xB7 ", /*#__PURE__*/React.createElement("b", null, word)) : null,
-    correct ? /*#__PURE__*/React.createElement("span", { className: "rc-cloze__ok" }, "\u2713 correct") : null
-    )
-    ));
-
-}
-
 /* ────────────────── Section Tile (design box style) ────────────────── */
 const CR_TILE_GLYPH = { divisions: '§', mainpoint: '◆', threads: '❖', tension: '✝', apply: '✎', pray: '✦', recap: '↻' };
 function CR_SectionTile({ tone, step, label, sublabel, defaultOpen, children, done, onOpen }) {
@@ -355,7 +320,7 @@ function CR_MeditatePray({ session, sd, patch }) {
     React.createElement("p", { className: "rc-acts__stillness-text" }, "Take a breath. Let the passage settle in your heart before you pray.")
     ),
     React.createElement("p", { className: "rc-medpray__lede" }, "Pause to give thanks and hear what God is saying to you now. Write a prayer in response to Him below, committing this time into His hands."),
-    React.createElement("textarea", { className: "rc-medpray__field", rows: 8, placeholder: "Write your prayer here — it’s saved in your browser.", value: sd.commitPrayer || '', onChange: (e) => patch({ commitPrayer: e.target.value }) }),
+    React.createElement("textarea", { className: "rc-medpray__field", "aria-label": "Your prayer", rows: 8, placeholder: "Write your prayer here — it’s saved in your browser.", value: sd.commitPrayer || '', onChange: (e) => patch({ commitPrayer: e.target.value }) }),
     (sd.commitPrayer || '').trim() ? React.createElement("span", { className: "rc-acts__step-saved" }, "✓ saved to your browser") : null,
     React.createElement("div", { className: "rc-medpray__guided" },
     React.createElement("span", { className: "rc-medpray__guided-label" }, "Or follow a guided prayer:"),
@@ -406,7 +371,7 @@ function CR_MeditateBody({ session, sd, patch, themes, pairedDivisions, doneOf, 
 
     React.createElement(CR_SectionTile, { tone: "threads", step: "03", label: "Reflect — Old Testament", sublabel: "Sit with the passage before God", done: doneOf('threads'), onOpen: () => markSeen('threads') },
     React.createElement("p", { className: "rc-medq__prompt" }, otQ),
-    React.createElement("textarea", { className: "rc-medq__field", rows: 4, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd.otReflect || '', onChange: (e) => patch({ otReflect: e.target.value }) }),
+    React.createElement("textarea", { className: "rc-medq__field", "aria-label": "Your reflection: " + otQ, rows: 4, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd.otReflect || '', onChange: (e) => patch({ otReflect: e.target.value }) }),
     (sd.otReflect || '').trim() ? React.createElement("span", { className: "rc-acts__step-saved" }, "✓ saved to your browser") : null
     ),
 
@@ -440,7 +405,7 @@ function CR_MeditateBody({ session, sd, patch, themes, pairedDivisions, doneOf, 
 
     React.createElement(CR_SectionTile, { tone: "apply", step: "05", label: "Reflect — New Testament", sublabel: "How does Christ meet you here?", done: doneOf('apply'), onOpen: () => markSeen('apply') },
     React.createElement("p", { className: "rc-medq__prompt" }, ntQ),
-    React.createElement("textarea", { className: "rc-medq__field", rows: 4, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd.ntReflect || '', onChange: (e) => patch({ ntReflect: e.target.value }) }),
+    React.createElement("textarea", { className: "rc-medq__field", "aria-label": "Your reflection: " + ntQ, rows: 4, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd.ntReflect || '', onChange: (e) => patch({ ntReflect: e.target.value }) }),
     (sd.ntReflect || '').trim() ? React.createElement("span", { className: "rc-acts__step-saved" }, "✓ saved to your browser") : null
     ),
 
@@ -487,7 +452,7 @@ function CR_ACTSPrayer({ session, sd, patch, startAt }) {
       return (/*#__PURE__*/
         React.createElement("div", { key: i, className: "rc-acts__step" + (isOpen ? " is-open" : "") + (hasContent ? " has-content" : ""),
           style: { '--step-color': step.color } }, /*#__PURE__*/
-        React.createElement("button", { className: "rc-acts__step-head", onClick: () => setOpenMap((m) => Object.assign({}, m, { [i]: !m[i] })) }, /*#__PURE__*/
+        React.createElement("button", { className: "rc-acts__step-head", "aria-expanded": isOpen, onClick: () => setOpenMap((m) => Object.assign({}, m, { [i]: !m[i] })) }, /*#__PURE__*/
         React.createElement("span", { className: "rc-acts__step-badge" }, step.letter), /*#__PURE__*/
         React.createElement("span", { className: "rc-acts__step-label" }, step.label),
         hasContent && !isOpen ? /*#__PURE__*/React.createElement("span", { className: "rc-acts__step-done" }, "\u2713 written") : null, /*#__PURE__*/
@@ -496,7 +461,7 @@ function CR_ACTSPrayer({ session, sd, patch, startAt }) {
         isOpen ? /*#__PURE__*/
         React.createElement("div", { className: "rc-acts__step-body" }, /*#__PURE__*/
         React.createElement("p", { className: "rc-acts__step-prompt" }, step.prompt), /*#__PURE__*/
-        React.createElement("textarea", { className: "rc-acts__step-field", rows: 3, placeholder: step.placeholder,
+        React.createElement("textarea", { className: "rc-acts__step-field", "aria-label": step.label + ": " + step.prompt, rows: 3, placeholder: step.placeholder,
           value: val, onChange: (e) => patch({ [step.key]: e.target.value }) }),
         val ? /*#__PURE__*/React.createElement("span", { className: "rc-acts__step-saved" }, "\u2713 saved to your browser") : null
         ) :
@@ -528,6 +493,29 @@ function OTThreadChips({ session }) {
 }
 window.OTThreadChips = OTThreadChips;
 
+/* Pair each division of a session with its questions and mini summary:
+   1. exact match by range (whitespace-insensitive)
+   2. same book and chapter (e.g. "Exodus 32:1-24" → the row for "Exodus 32")
+   3. by position, only when both lists are the same length
+   Answers are saved by position in this list ("0", "1", …). */
+function pairDivisions(session) {
+  const detail = (window.OT_DIVISION_DETAIL || {})[session.id] || [];
+  const divisions = window.parseDivisions(session.divisions);
+  const used = new Set();
+  const norm = (s) => (s || '').replace(/\s+/g, '');
+  const chapterKey = (s) => {
+    const m = (s || '').match(/^([1-3]?\s*[A-Za-z]+)\s+(\d+)/);
+    return m ? m[1].replace(/\s+/g, '') + ' ' + m[2] : norm(s);
+  };
+  return divisions.map((div, i) => {
+    let d = detail.find((x, j) => !used.has(j) && x.range && norm(x.range) === norm(div.range));
+    if (!d) d = detail.find((x, j) => !used.has(j) && x.range && chapterKey(x.range) === chapterKey(div.range));
+    if (!d && divisions.length === detail.length) d = detail[i] || null;
+    if (d) used.add(detail.indexOf(d));
+    return { div, detail: d };
+  });
+}
+
 /* ────────────────── Main recap-per-session view ────────────────── */
 function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
   const meditate = mode === "meditate";
@@ -536,28 +524,8 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
   const parseDivisions = window.parseDivisions;
   const parseFurtherStudy = window.parseFurtherStudy;
 
-  const detail = (window.OT_DIVISION_DETAIL || {})[session.id] || [];
   const divisions = parseDivisions(session.divisions);
-  // pair each parsed division with its detail entry
-  // 1. Try exact match by range (whitespace-insensitive)
-  // 2. Fall back to chapter-prefix match (e.g. "Exodus 32:1-24" → Q&A row with range "Exodus 32")
-  // 3. Fall back to positional index (only when counts match)
-  const usedDetails = new Set();
-  const norm = (s) => (s || '').replace(/\s+/g, '');
-  // Pull the "Book Chapter" prefix from a range string (handles "Exodus 32:1-24", "Genesis 8-9", etc.)
-  const chapterKey = (s) => {
-    const m = (s || '').match(/^([1-3]?\s*[A-Za-z]+)\s+(\d+)/);
-    return m ? m[1].replace(/\s+/g, '') + ' ' + m[2] : norm(s);
-  };
-  const pairedDivisions = divisions.map((div, i) => {
-    let d = detail.find((x, j) => !usedDetails.has(j) && x.range && norm(x.range) === norm(div.range));
-    if (!d) {
-      d = detail.find((x, j) => !usedDetails.has(j) && x.range && chapterKey(x.range) === chapterKey(div.range));
-    }
-    if (!d && divisions.length === detail.length) d = detail[i] || null;
-    if (d) usedDetails.add(detail.indexOf(d));
-    return { div, detail: d };
-  });
+  const pairedDivisions = pairDivisions(session);
 
   /* ── Persistent session data (localStorage) ─────────────────────── */
   const useLocalStorage = window.useLocalStorage;
@@ -585,11 +553,6 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
   const tensionRevealed = !!sd.tenR;
   const applyAttempt = sd.app || '';
 
-  /* ── progress: tied to the user-input blanks, identical to the picker ── */
-  const ProgressRing = window.ProgressRing;
-  const progressPct = window.getSessionProgressData ?
-  window.getSessionProgressData(session, sd, mode).pct :
-  0;
   function handleReset() {
     const msg = meditate ?
     'Reset your Meditate & Reflect notes for this session? This cannot be undone. (Your Study mode answers are kept separately and are not affected.)' :
@@ -600,39 +563,19 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
     }
   }
 
-  /* Scroll to top whenever a new session is opened. */
-  useEffectR(() => {
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [session.id]);
 
   const furtherStudy = parseFurtherStudy(session.furtherStudy);
 
-  /* Per-part "done" ticks + the 6-part progress bar. Typed answers count as
-     done; parts with nothing to type (Meditate summaries, main point, NT
-     fulfilment) count once opened. Opened parts are remembered in sd.seen
-     (booleans only, so they never mark a session "Visited" or reach the journal). */
-  const txt = (v) => !!(v && String(v).trim());
-  const anyText = (o) => !!o && Object.keys(o).some((k) => {const v = o[k];return typeof v === 'string' ? txt(v) : v && typeof v === 'object' ? anyText(v) : false;});
-  const seen = sd.seen || {};
-  function markSeen(tone) {if (!seen[tone]) patch({ seen: Object.assign({}, seen, { [tone]: true }) });}
-  const prayed = txt(sd.acts_a) || txt(sd.acts_c) || txt(sd.acts_t) || txt(sd.acts_s) || txt(sd.pray) || txt(sd.commitPrayer);
-  function doneOf(tone) {
-    if (meditate) {
-      if (tone === 'threads') return txt(sd.otReflect);
-      if (tone === 'apply') return txt(sd.ntReflect);
-      if (tone === 'pray') return prayed;
-      return !!seen[tone];
-    }
-    if (tone === 'divisions') return txt(sd.myDivAttempt) || anyText(sd.divs);
-    if (tone === 'mainpoint') return txt(sd.mp) || !!sd.mpR;
-    if (tone === 'threads') return (sd.tPicked || []).length > 0 || !!sd.tReveal;
-    if (tone === 'tension') return txt(sd.ten);
-    if (tone === 'apply') return txt(sd.app) || txt(sd.app1) || txt(sd.app2) || txt(sd.app3);
-    if (tone === 'pray') return prayed;
-    return false;
+  /* Per-part "done" ticks + the progress bar. The rule lives in getSessionParts
+     (00-helpers.js), which the session list uses too. Opened Meditate parts are
+     remembered in sd.seen (booleans only, so they never reach the journal). */
+  const parts = window.getSessionParts(session, sd, mode);
+  const partTones = parts.tones, doneN = parts.doneN;
+  function doneOf(tone) {return !!parts.done[tone];}
+  function markSeen(tone) {
+    const seen = sd.seen || {};
+    if (!seen[tone]) patch({ seen: Object.assign({}, seen, { [tone]: true }) });
   }
-  const partTones = (meditate || divisions.length ? ['divisions'] : []).concat(['mainpoint', 'threads', 'tension', 'apply', 'pray']);
-  const doneN = partTones.filter(doneOf).length;
   const prevS = (sessions || []).find((x) => x.id === session.id - 1);
   const nextS = (sessions || []).find((x) => x.id === session.id + 1);
   const shortTopic = (x) => (x.id === 1 ? 'Introduction' : String(x.topic || '').split('\n')[0]);
@@ -653,9 +596,7 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
       return (/*#__PURE__*/
         React.createElement(SessionDetail, {
           session: session,
-          sessions: sessions || [session],
           themes: themes,
-          onSelectSession: () => {},
           onPinTheme: () => {} }
         ));
 
@@ -683,11 +624,11 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
 
 
     session.image ? /*#__PURE__*/
-    React.createElement("div", { className: "rc-session__banner", style: { backgroundImage: `url("${session.image}")` } }, /*#__PURE__*/
+    React.createElement("div", { className: "rc-session__banner", style: { backgroundImage: `url("${window.OTImg(session.image, 'medium')}")` } }, /*#__PURE__*/
     React.createElement("div", { className: "rc-session__banner-fade", "aria-hidden": "true" }), /*#__PURE__*/
     React.createElement("div", { className: "rc-session__banner-text" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-session__banner-num" }, "SESSION ", String(session.id).padStart(2, '0')), /*#__PURE__*/
-    React.createElement("span", { className: "rc-session__banner-topic" }, session.topic), /*#__PURE__*/
+    React.createElement("h1", { className: "rc-session__banner-topic" }, session.topic), /*#__PURE__*/
     React.createElement("span", { className: "rc-session__banner-passage" }, session.book, " ", session.chapter)
     )
     ) :
@@ -883,6 +824,10 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
       onChange: (v) => patch({ ten: v }),
       rows: 4 }
     ),
+    /* The suggested answer stays hidden until asked for, like every other one. */
+    (session.ntPoint || session.intention || session.reality) && !sd.ntR ? /*#__PURE__*/
+    React.createElement("button", { className: "rc-btn rc-btn--primary rc-btn--lg", onClick: () => patch({ ntR: true }) }, "Show suggested answer") : /*#__PURE__*/
+    React.createElement(React.Fragment, null,
     session.ntPoint ? /*#__PURE__*/
     React.createElement("article", { className: "rc-tension__cell rc-tension__cell--resolve" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-tension__resolve-glyph", "aria-hidden": "true" }, "\u271D"), /*#__PURE__*/
@@ -912,6 +857,7 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
     )
     ) :
     null
+    )
 
     ), /*#__PURE__*/
 
@@ -933,6 +879,7 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
         ), /*#__PURE__*/
         React.createElement("textarea", {
           className: "rc-apply__input",
+          "aria-label": "Your answer: " + q,
           rows: 3,
           placeholder: "Write your answer here \u2014 it's saved locally in your browser.",
           value: sd['app' + (i + 1)] || (i === 0 ? sd.app || '' : ''),
@@ -989,47 +936,32 @@ function CR_SessionRecap({ session, sessions, themes, onBack, mode, onGo }) {
 /* ────────────────── Landing — session picker ────────────────── */
 
 function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
-  const ProgressRing = window.ProgressRing;
-  const getSessionProgress = window.getSessionProgress;
   const meditate = mode === 'meditate';
-
-  /* overall progress across the recap sessions (2–12), in the active mode */
-  const recapSessions = (sessions || []).filter((s) => s.id >= 2);
-  const overall = recapSessions.reduce((acc, s) => {
-    const p = getSessionProgress(s.id, s, mode);
-    return { filled: acc.filled + p.filled, total: acc.total + p.total };
-  }, { filled: 0, total: 0 });
-  const overallPct = overall.total > 0 ? Math.round(overall.filled / overall.total * 100) : 0;
 
   const sessionOne = (sessions || []).find((s) => s.id === 1);
   const readReflect = (sessions || []).filter((s) => s.id >= 2 && s.id <= 11);
   const reviewReflect = (sessions || []).filter((s) => s.id === 12);
   const secondHalf = (sessions || []).filter((s) => s.id >= 13 && s.id <= 22);
 
-  /* Status of a session in the active mode: done / started / not started. */
-  function statusOf(s) {
-    const prog = getSessionProgress(s.id, s, mode);
-    const touched = window.sessionHasAnyInput ? window.sessionHasAnyInput(s.id, mode) : prog.pct > 0;
-    if (!meditate && prog.pct >= 100) return { key: 'done', label: 'Done', pct: 100 };
-    if (meditate && touched) return { key: 'visited', label: 'Visited', pct: prog.pct };
-    if (!meditate && prog.pct > 0) return { key: 'started', label: prog.pct + '% done', pct: prog.pct };
-    return { key: 'none', label: 'Not started', pct: 0 };
-  }
+  /* Not started / Started / Done, from the same rule as the ticks inside a session. */
+  const statusOf = (s) => window.getSessionStatus(s, mode);
+  const statusText = (st) => st.key === 'started' ? st.label + ', ' + st.doneN + ' of ' + st.total + ' parts done' : st.label;
   function StatusDot({ st }) {
     return (/*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__status rc-picker__status--" + st.key, title: st.label }, /*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__status rc-picker__status--" + st.key, title: statusText(st) }, /*#__PURE__*/
+      st.key === 'none' ? null : /*#__PURE__*/React.createElement("span", { className: "rc-picker__status-word", "aria-hidden": "true" }, st.label), /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__status-dot", "aria-hidden": "true" },
       st.key === 'done' ? /*#__PURE__*/React.createElement("svg", { width: 13, height: 13, viewBox: "0 0 20 20", fill: "none", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: "M4.8 10.3l3.3 3.3 7-7.4", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" })) : null), /*#__PURE__*/
-      React.createElement("span", { className: "sr-only" }, st.label)));
+      React.createElement("span", { className: "sr-only" }, statusText(st))));
   }
 
   function Row({ s }) {
     const st = statusOf(s);
     return (/*#__PURE__*/
       React.createElement("li", null, /*#__PURE__*/
-      React.createElement("button", { className: "rc-picker__row rc-picker__row--" + st.key, onClick: () => onPick(s.id) },
+      React.createElement("button", { className: "rc-picker__row rc-picker__row--" + st.key, "data-session": s.id, onClick: () => onPick(s.id) },
       s.image ? /*#__PURE__*/
-      React.createElement("span", { className: "rc-picker__thumb", style: { backgroundImage: `url("${s.image}")` }, "aria-hidden": "true" }) : /*#__PURE__*/
+      React.createElement("span", { className: "rc-picker__thumb", style: { backgroundImage: `url("${window.OTImg(s.image, 'small')}")` }, "aria-hidden": "true" }) : /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__thumb rc-picker__thumb--empty", "aria-hidden": "true" }, s.book?.[0] || '\u00b7'), /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__body" }, /*#__PURE__*/
       React.createElement("span", { className: "rc-picker__titleline" }, /*#__PURE__*/
@@ -1050,23 +982,22 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
   const cards = view === 'cards';
 
   function Card({ s }) {
-    const prog = getSessionProgress(s.id, s, mode);
-    const visited = meditate && window.sessionHasAnyInput && window.sessionHasAnyInput(s.id, mode);
+    const st = statusOf(s);
     const passage = [s.book, s.chapter].filter(Boolean).join(' ');
     return (/*#__PURE__*/
       React.createElement("li", null, /*#__PURE__*/
-      React.createElement("button", { className: "rc-card", onClick: () => onPick(s.id), title: s.topic + ' \u2014 ' + passage },
-      React.createElement("span", { className: "rc-card__img" + (s.image ? "" : " rc-card__img--empty"), style: s.image ? { backgroundImage: `url("${s.image}")` } : null }, s.image ? null : /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, s.book?.[0] || '\u00b7'), /*#__PURE__*/
+      React.createElement("button", { className: "rc-card", "data-session": s.id, onClick: () => onPick(s.id), title: s.topic + ' \u2014 ' + passage },
+      React.createElement("span", { className: "rc-card__img" + (s.image ? "" : " rc-card__img--empty"), style: s.image ? { backgroundImage: `url("${window.OTImg(s.image, 'medium')}")` } : null }, s.image ? null : /*#__PURE__*/React.createElement("span", { "aria-hidden": "true" }, s.book?.[0] || '\u00b7'), /*#__PURE__*/
       React.createElement("span", { className: "rc-card__passage" }, passage),
-      !meditate && prog.pct >= 100 ? /*#__PURE__*/React.createElement("span", { className: "rc-card__done", "aria-label": "Done" }, /*#__PURE__*/React.createElement("svg", { width: 13, height: 13, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: "M4.8 10.3l3.3 3.3 7-7.4", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }))) : null), /*#__PURE__*/
+      st.key === 'done' ? /*#__PURE__*/React.createElement("span", { className: "rc-card__done", "aria-hidden": "true" }, /*#__PURE__*/React.createElement("svg", { width: 13, height: 13, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: "M4.8 10.3l3.3 3.3 7-7.4", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }))) : null), /*#__PURE__*/
       React.createElement("span", { className: "rc-card__foot" }, /*#__PURE__*/
       React.createElement("span", { className: "rc-card__num" }, String(s.id).padStart(2, '0')), /*#__PURE__*/
-      React.createElement("span", { className: "rc-card__topic" }, s.topic),
-      visited ? /*#__PURE__*/React.createElement("span", { className: "rc-card__visited", title: "Visited", "aria-label": "Visited" }) : null
+      React.createElement("span", { className: "rc-card__topic" }, s.topic), /*#__PURE__*/
+      React.createElement("span", { className: "sr-only" }, statusText(st))
       ),
-      !meditate && prog.pct > 0 ? /*#__PURE__*/
-      React.createElement("span", { className: "rc-card__bar", title: prog.pct + '% complete', "aria-label": prog.pct + '% complete' }, /*#__PURE__*/
-      React.createElement("span", { style: { width: prog.pct + '%' }, className: prog.pct >= 100 ? 'is-done' : '' })) :
+      st.key !== 'none' ? /*#__PURE__*/
+      React.createElement("span", { className: "rc-card__bar", title: statusText(st), "aria-hidden": "true" }, /*#__PURE__*/
+      React.createElement("span", { style: { width: Math.max(6, st.pct) + '%' }, className: st.key === 'done' ? 'is-done' : '' })) :
       null
       )
       ));
@@ -1092,7 +1023,7 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
   return (/*#__PURE__*/
     React.createElement("section", { className: "rc-picker" + (cards ? " rc-picker--cards" : "") },
     React.createElement("header", { className: "rc-picker__head" }, /*#__PURE__*/
-    React.createElement("div", { className: "rc-picker__masthead hero-band", style: { '--hero-img': 'url("assets/img/gen1.webp")' } }, /*#__PURE__*/
+    React.createElement("div", { className: "rc-picker__masthead hero-band", style: { '--hero-img': 'url("' + window.OTImg('assets/img/gen1.webp', 'medium') + '")' } }, /*#__PURE__*/
     React.createElement("span", { className: "hero-band__glow", "aria-hidden": "true" }), /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__eyebrow" }, meditate ? "Gentle" : "In depth"), /*#__PURE__*/
     React.createElement("h1", { className: "rc-picker__title" }, meditate ? "Meditate & Reflect" : "Study & Reflect"), /*#__PURE__*/
@@ -1134,7 +1065,7 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
 
     sessionOne ? /*#__PURE__*/
     React.createElement("button", { className: "rc-picker__introrow", onClick: () => onPick(1) }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-picker__thumb", style: { backgroundImage: 'url("assets/img/ot-overview.webp")' }, "aria-hidden": "true" }), /*#__PURE__*/
+    React.createElement("span", { className: "rc-picker__thumb", style: { backgroundImage: 'url("' + window.OTImg('assets/img/ot-overview.webp', 'small') + '")' }, "aria-hidden": "true" }), /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__body" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__titleline" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-picker__num" }, "01"), /*#__PURE__*/
@@ -1190,6 +1121,14 @@ function CR_Picker({ sessions, themes, mode, onPick, onOpenJournal }) {
 
 /* ────────────────── My Reflective Journal (rollup) ────────────────── */
 
+/* Session 12's four reflection boxes. Shared by the session itself and the
+   journal, so a box can't be added to one and forgotten in the other. */
+const CR_REVIEW_QS = [
+{ text: "How have you grown in appreciation of God’s pattern of Salvation throughout these books?", word: "Salvation", thread: "salvation", key: "otrev1" },
+{ text: "What has struck you about God’s character as we read about his covenants and Promises to his people?", word: "Promises", thread: "promises", key: "otrev2" },
+{ text: "How has what we’ve seen helped you to long for God’s Kingdom?", word: "Kingdom", thread: "kingdom", key: "otrev3" },
+{ text: "Share one aspect of the journey so far in the OT that has impacted your heart — what about our God have you seen anew or refreshed?", key: "ntrev" }];
+
 /* recapJournalGroups: turns ONE session's saved answers (sd) into labelled,
    grouped entries. Shared by the on-screen Journal and the Excel export so the
    two never drift. Returns [] when nothing has been written. */
@@ -1202,11 +1141,31 @@ function recapJournalGroups(s, sd) {
   const groups = [];
   const reflect = [];
   if (T(sd.mp)) reflect.push({ label: 'Main Point — your guess', value: T(sd.mp) });
-  if (T(sd.ten)) reflect.push({ label: 'Tension & NT — your reflection', value: T(sd.ten) });
+  if (T(sd.ten)) reflect.push({ label: 'New Testament fulfilment — your reflection', value: T(sd.ten) });
   if (T(sd.myDivAttempt)) reflect.push({ label: 'Passage divisions — your attempt', value: T(sd.myDivAttempt) });
   if (T(sd.otReflect)) reflect.push({ label: 'Old Testament reflection', value: T(sd.otReflect) });
   if (T(sd.ntReflect)) reflect.push({ label: 'New Testament reflection', value: T(sd.ntReflect) });
+  /* Session 12's own boxes */
+  if (s.id === window.RECAP_REVIEW_ID) {
+    CR_REVIEW_QS.forEach((q) => {if (T(sd[q.key])) reflect.push({ label: q.text, value: T(sd[q.key]) });});
+  }
   if (reflect.length) groups.push({ group: 'Reflections', color: 'var(--c-promises)', items: reflect });
+  /* Division by division: the Study answers (q1-q3) and any Meditate note */
+  const divs = sd.divs || {};
+  const passage = [];
+  if (Object.keys(divs).length) {
+    pairDivisions(s).forEach(({ div, detail }, i) => {
+      const saved = divs[String(i)] || {};
+      const qs = detail && detail.questions ? detail.questions.filter((q) => q && q.prompt) : [];
+      const where = div.title ? div.range + ' — ' + div.title : div.range;
+      [1, 2, 3].forEach((n) => {
+        const v = T(saved['q' + n]);
+        if (v) passage.push({ label: where + ' · ' + (qs[n - 1] ? qs[n - 1].prompt : 'Question ' + n), value: v });
+      });
+      if (T(saved.reflect)) passage.push({ label: where + ' · Your note', value: T(saved.reflect) });
+    });
+  }
+  if (passage.length) groups.push({ group: 'Working through the passage', color: 'var(--c-kingdom)', items: passage });
   const apply = [];
   ['app1', 'app2', 'app3'].forEach((k, i) => {
     const v = sd[k] || (i === 0 ? sd.app : '');
@@ -1282,7 +1241,7 @@ function CR_JournalRollup({ sessions, onBack }) {
     null, /*#__PURE__*/
     React.createElement("div", { className: "rc-journal__intro" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-journal__eyebrow" }, "MY JOURNAL"), /*#__PURE__*/
-    React.createElement("h2", { className: "rc-journal__title" }, "View & manage all my inputs"), /*#__PURE__*/
+    React.createElement("h1", { className: "rc-journal__title" }, "View & manage all my inputs"), /*#__PURE__*/
     React.createElement("p", { className: "rc-journal__lede" }, "Everything you\u2019ve written \u2014 reflections, commitments, and prayers \u2014 collected from every session, in both Study and Meditate mode. It all stays in this browser unless you export a backup."), /*#__PURE__*/
     React.createElement("div", { className: "rc-journal__toggle" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-journal__toggle-label" }, "Show"), /*#__PURE__*/
@@ -1338,37 +1297,34 @@ function CR_JournalRollup({ sessions, onBack }) {
 
 /* ────────────────── Outer component ────────────────── */
 
-function RecapMode({ sessions, themes, onExit, initialSession, onSessionChange, onGotoIntro, initialMode, onModeChange, initialJournalOpen }) {
-  const [selected, setSelected] = useStateR(initialSession || null);
-  const [journalOpen, setJournalOpen] = useStateR(!!initialJournalOpen);
-  const [mode, setMode] = useStateR(initialMode || (window.getRecapMode ? window.getRecapMode() : 'meditate'));
-  const [studyNotice, setStudyNotice] = useStateR(false);
-  const session = selected ? sessions.find((s) => s.id === selected) : null;
+/* The reminder shown when someone switches to Study. */
+function CR_StudyNotice({ onClose }) {
+  const ref = window.useDialog(true, onClose);
+  return ReactDOM.createPortal( /*#__PURE__*/
+    React.createElement("div", { className: "rc-modal", onClick: onClose }, /*#__PURE__*/
+    React.createElement("div", { className: "rc-modal__box", ref: ref, role: "dialog", "aria-modal": "true", "aria-labelledby": "rc-modal-title", "aria-describedby": "rc-modal-body", onClick: (e) => e.stopPropagation() }, /*#__PURE__*/
+    React.createElement("h2", { id: "rc-modal-title", className: "rc-modal__title" }, "Study & Reflect Mode"), /*#__PURE__*/
+    React.createElement("p", { id: "rc-modal-body", className: "rc-modal__body" }, "Note: This mode is for studying God’s Word in depth. It is strongly recommended to study God’s Word in depth with someone else who has been through the study before."), /*#__PURE__*/
+    React.createElement("button", { className: "rc-btn rc-modal__ok", onClick: onClose }, "Got it")
+    )
+    ), document.body);
+}
 
-  /* persist + broadcast mode (for deep-link hash) */
+/* What is open (the list, a session or the journal) and the mode both come from
+   the app shell, which keeps them in step with the web address and the Back
+   button. This component only asks for changes. */
+function RecapMode({ sessions, themes, onExit, sessionId, mode, journalOpen, onOpenSession, onOpenList, onOpenJournal, onModeChange }) {
+  const [studyNotice, setStudyNotice] = useStateR(false);
+  const session = sessionId ? sessions.find((s) => s.id === sessionId) : null;
+  const isReview = !!session && session.id === window.RECAP_REVIEW_ID;
+
   function chooseMode(m) {
-    /* Switching from Meditate & Reflect → Study & Reflect surfaces a one-time
+    /* Switching from Meditate & Reflect → Study & Reflect surfaces a
        reminder that in-depth study is best done alongside someone else. */
     if (m === 'study' && mode === 'meditate') setStudyNotice(true);
-    setMode(m);
     if (window.setRecapMode) window.setRecapMode(m);
-    if (onModeChange) onModeChange(m);
+    onModeChange(m);
   }
-
-  /* picking a session — Session 1 is the Introduction, which lives on its own page */
-  function pick(id) {
-    if (id === 1) {if (onGotoIntro) onGotoIntro();return;}
-    setSelected(id);
-  }
-
-  /* v28: sync selection out (deep-link hash) + remember the last-opened
-     session so the Home screen can offer "Continue where you left off". */
-  useEffectR(() => {
-    if (onSessionChange) onSessionChange(selected || null);
-    if (selected) {
-      try {localStorage.setItem('OT_LAST_v1', JSON.stringify({ sessionId: selected, ts: Date.now() }));} catch (e) {}
-    }
-  }, [selected]);
 
   useEffectR(() => {
     document.body.classList.add('is-recap-mode');
@@ -1401,30 +1357,24 @@ function RecapMode({ sessions, themes, onExit, initialSession, onSessionChange, 
     });
     obs.observe(body, { childList: true, subtree: true });
     return () => {obs.disconnect();clearTimeout(timer);};
-  }, [selected, mode]);
+  }, [sessionId, mode]);
 
   return (/*#__PURE__*/
-    React.createElement("div", { className: "rc-mode rc-mode--" + mode, role: "region", "aria-label": "Recap Mode" },
-    studyNotice ? ReactDOM.createPortal( /*#__PURE__*/
-    React.createElement("div", { className: "rc-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "rc-modal-title", onClick: () => setStudyNotice(false) }, /*#__PURE__*/
-    React.createElement("div", { className: "rc-modal__box", onClick: (e) => e.stopPropagation() }, /*#__PURE__*/
-    React.createElement("h2", { id: "rc-modal-title", className: "rc-modal__title" }, "Study & Reflect Mode"), /*#__PURE__*/
-    React.createElement("p", { className: "rc-modal__body" }, "Note: This mode is for studying God’s Word in depth. It is strongly recommended to study God’s Word in depth with someone else who has been through the study before."), /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-modal__ok", onClick: () => setStudyNotice(false) }, "Got it")
-    )
-    ), document.body) :
-    null, /*#__PURE__*/
+    React.createElement("div", { className: "rc-mode rc-mode--" + mode, id: "ot-main", role: "main", "aria-label": "Recap Mode" },
+    studyNotice ? /*#__PURE__*/React.createElement(CR_StudyNotice, { onClose: () => setStudyNotice(false) }) : null, /*#__PURE__*/
     React.createElement("header", { className: "rc-mode__topbar" }, /*#__PURE__*/
     React.createElement("div", { className: "rc-mode__topnav" }, /*#__PURE__*/
     React.createElement("button", { className: "rc-btn rc-btn--ghost", onClick: onExit }, window.OTIcon('back'), "Exit recap"),
     session && !journalOpen ? /*#__PURE__*/
-    React.createElement("button", { className: "rc-btn rc-btn--backlist", onClick: () => setSelected(null) }, window.OTIcon('list'), "All sessions") :
+    React.createElement("button", { className: "rc-btn rc-btn--backlist", onClick: onOpenList }, window.OTIcon('list'), "All sessions") :
     null
     ), /*#__PURE__*/
     React.createElement("span", { className: "rc-mode__title" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-mode__glyph" }, window.OTIcon('recap')), "Recap Mode"
 
-    ), /*#__PURE__*/
+    ),
+    /* Session 12 is one review for both modes, so there is nothing to choose. */
+    isReview ? null : /*#__PURE__*/
     React.createElement("div", { className: "rc-modetoggle-wrap" }, /*#__PURE__*/
     React.createElement("span", { className: "rc-modetoggle__label" }, "Choose a mode:"), /*#__PURE__*/
     React.createElement("div", { className: "rc-modetoggle", role: "group", "aria-label": "Choose recap mode" }, /*#__PURE__*/
@@ -1450,13 +1400,13 @@ function RecapMode({ sessions, themes, onExit, initialSession, onSessionChange, 
 
     React.createElement("div", { className: "rc-mode__body" },
     journalOpen ? /*#__PURE__*/
-    React.createElement(CR_JournalRollup, { sessions: sessions, onBack: () => setJournalOpen(false) }) :
+    React.createElement(CR_JournalRollup, { sessions: sessions, onBack: onOpenList }) :
     !session ? /*#__PURE__*/
-    React.createElement(CR_Picker, { sessions: sessions, themes: themes, mode: mode, onPick: pick, onOpenJournal: () => setJournalOpen(true) }) :
-    session.id === 12 ? /*#__PURE__*/
-    React.createElement(CR_ReviewReflect, { key: 'meditate:' + session.id, session: session, sessions: sessions, themes: themes, mode: 'meditate', onBack: () => setSelected(null) }) : /*#__PURE__*/
+    React.createElement(CR_Picker, { sessions: sessions, themes: themes, mode: mode, onPick: onOpenSession, onOpenJournal: onOpenJournal }) :
+    isReview ? /*#__PURE__*/
+    React.createElement(CR_ReviewReflect, { key: 'meditate:' + session.id, session: session, sessions: sessions, themes: themes, mode: 'meditate', onBack: onOpenList }) : /*#__PURE__*/
 
-    React.createElement(CR_SessionRecap, { key: mode + ':' + session.id, session: session, sessions: sessions, themes: themes, mode: mode, onBack: () => setSelected(null), onGo: pick })
+    React.createElement(CR_SessionRecap, { key: mode + ':' + session.id, session: session, sessions: sessions, themes: themes, mode: mode, onBack: onOpenList, onGo: onOpenSession })
 
     )
     ));
@@ -1599,7 +1549,7 @@ function exportJournalXlsx(sessions) {
   [{ v: 'How to use this workbook', s: 1 }],
   [{ v: 'Each session you have written in has its OWN sheet (tab).', s: 0 }],
   [{ v: 'Use the sheet tabs at the BOTTOM of this window to switch between sessions.', s: 0 }],
-  [{ v: 'Inside each sheet your entries are grouped: Reflections, Apply to Me, and Pause & Pray.', s: 0 }],
+  [{ v: 'Inside each sheet your entries are grouped: Reflections, Working through the passage, Apply to Me, and Pause & Pray.', s: 0 }],
   [''],
   [{ v: 'Sessions included in this export', s: 1 }],
   [{ v: 'Session', s: 4 }, { v: 'Entries written', s: 4 }]];
@@ -1730,65 +1680,8 @@ function CR_MeditativeDivision({ div, detail, session, index, divSaved, onDivSav
 }
 window.CR_MeditativeDivision = CR_MeditativeDivision;
 
-/* A simple, calm countdown timer for deliberate reflection. No audio (stays
-   quiet and autoplay-safe); finishing shows a gentle "time's up" state. */
-function CR_ReflectionTimer({ label, presets }) {
-  const opts = presets && presets.length ? presets : [1, 2, 3, 5];
-  const [mins, setMins] = useStateR(opts[0]);
-  const [left, setLeft] = useStateR(opts[0] * 60);
-  const [running, setRunning] = useStateR(false);
-  const [done, setDone] = useStateR(false);
-
-  useEffectR(() => {
-    if (!running) return;
-    const id = setInterval(() => {
-      setLeft((v) => {
-        if (v <= 1) {setRunning(false);setDone(true);return 0;}
-        return v - 1;
-      });
-    }, 1000);
-    return () => clearInterval(id);
-  }, [running]);
-
-  function choose(m) {setMins(m);setLeft(m * 60);setRunning(false);setDone(false);}
-  function startPause() {if (done) {setLeft(mins * 60);setDone(false);setRunning(true);return;}setRunning((r) => !r);}
-  function reset() {setLeft(mins * 60);setRunning(false);setDone(false);}
-
-  const mm = String(Math.floor(left / 60)).padStart(2, '0');
-  const ss = String(left % 60).padStart(2, '0');
-  const total = mins * 60;
-  const pct = total ? Math.round((total - left) / total * 100) : 0;
-
-  return (/*#__PURE__*/
-    React.createElement("div", { className: "rc-timer" + (done ? " is-done" : "") + (running ? " is-running" : "") }, /*#__PURE__*/
-    React.createElement("div", { className: "rc-timer__top" }, /*#__PURE__*/
-    React.createElement("span", { className: "rc-timer__label" }, label || 'Reflection timer'), /*#__PURE__*/
-    React.createElement("div", { className: "rc-timer__presets", role: "group", "aria-label": "Choose minutes" },
-    opts.map((m) => /*#__PURE__*/
-    React.createElement("button", { key: m, type: "button",
-      className: "rc-timer__preset" + (m === mins ? " is-active" : ""),
-      onClick: () => choose(m) }, m, "m")
-    )
-    )
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "rc-timer__clock", "aria-live": "polite" },
-    done ? /*#__PURE__*/React.createElement("span", { className: "rc-timer__doneword" }, "Time\u2019s up \u2014 rest in it.") : /*#__PURE__*/
-    React.createElement("span", { className: "rc-timer__digits" }, mm, ":", ss)
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "rc-timer__track" }, /*#__PURE__*/React.createElement("span", { className: "rc-timer__fill", style: { width: pct + '%' } })), /*#__PURE__*/
-    React.createElement("div", { className: "rc-timer__controls" }, /*#__PURE__*/
-    React.createElement("button", { type: "button", className: "rc-btn rc-btn--primary", onClick: startPause },
-    done ? 'Again' : running ? 'Pause' : left < total ? 'Resume' : 'Begin'
-    ), /*#__PURE__*/
-    React.createElement("button", { type: "button", className: "rc-btn rc-btn--ghost rc-btn--sm", onClick: reset }, "Reset")
-    )
-    ));
-
-}
-window.CR_ReflectionTimer = CR_ReflectionTimer;
-
-/* Set-aside prayer time — frames the timer for prayer and surfaces this
-   session's prayer focus (session.prayFor) if present. */
+/* Set-aside prayer time — surfaces this session's prayer focus
+   (session.prayFor) if present. */
 function CR_PrayerTime({ session }) {
   const t = (v) => v && String(v).trim() ? String(v).trim() : '';
   const prayFor = t(session && session.prayFor);
@@ -1823,8 +1716,6 @@ function CR_ReviewReflect({ session, sessions, themes, mode, onBack }) {
   const [sd, setSd] = useLocalStorage(window.recapStorageKey ? window.recapStorageKey(session.id, mode) : 'OT_RECAP_v1_' + session.id, defaultSD);
   function patch(u) {setSd((prev) => ({ ...prev, ...u }));}
 
-  useEffectR(() => {if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });}, [session.id]);
-
   /* Highlight one word inside a question, coloured by its thread. */
   function hl(text, word, thread) {
     const parts = String(text).split(word);
@@ -1838,11 +1729,8 @@ function CR_ReviewReflect({ session, sessions, themes, mode, onBack }) {
   }
   const refEl = (r) => PassageRef ? React.createElement(PassageRef, { refs: r }) : r;
 
-  const otQs = [
-  { text: "How have you grown in appreciation of God’s pattern of Salvation throughout these books?", word: "Salvation", thread: "salvation", key: "otrev1" },
-  { text: "What has struck you about God’s character as we read about his covenants and Promises to his people?", word: "Promises", thread: "promises", key: "otrev2" },
-  { text: "How has what we’ve seen helped you to long for God’s Kingdom?", word: "Kingdom", thread: "kingdom", key: "otrev3" }];
-
+  const otQs = CR_REVIEW_QS.filter((q) => q.thread);
+  const ntQ = CR_REVIEW_QS.find((q) => q.key === 'ntrev').text;
   const tensionQs = [
   "How can the holy God dwell with sinful humanity?",
   "How can merciful and gracious Yahweh also justly visit the sins of the guilty — all at the same time?"];
@@ -1958,7 +1846,7 @@ function CR_ReviewReflect({ session, sessions, themes, mode, onBack }) {
 
     React.createElement("section", { className: "rc-review2__bigpic" }, /*#__PURE__*/
     React.createElement("h2", { className: "rc-bigpic__h" }, "The Big Picture — the whole Pentateuch in one view"), /*#__PURE__*/
-    React.createElement("p", { className: "rc-bigpic__nav" }, "Freely navigate this big picture view by mousing over the dots, then reflect on the 3 questions below."),
+    React.createElement("p", { className: "rc-bigpic__nav" }, "Explore the map below, then reflect on the three questions under it."),
     window.BigPictureView ? /*#__PURE__*/
     React.createElement(window.BigPictureView, { sessions: (sessions || []).filter((s) => s.id <= 12), themes: themes, embedded: true }) : /*#__PURE__*/
     React.createElement("p", { className: "rc-medsum__empty" }, "Big Picture view unavailable.")
@@ -1971,7 +1859,7 @@ function CR_ReviewReflect({ session, sessions, themes, mode, onBack }) {
     otQs.map((q) => /*#__PURE__*/
     React.createElement("div", { key: q.key, className: "rc-medq__block" }, /*#__PURE__*/
     React.createElement("p", { className: "rc-medq__prompt" }, hl(q.text, q.word, q.thread)), /*#__PURE__*/
-    React.createElement("textarea", { className: "rc-medq__field", rows: 3, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd[q.key] || '', onChange: (e) => patch({ [q.key]: e.target.value }) }),
+    React.createElement("textarea", { className: "rc-medq__field", "aria-label": "Your reflection: " + q.text, rows: 3, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd[q.key] || '', onChange: (e) => patch({ [q.key]: e.target.value }) }),
     (sd[q.key] || '').trim() ? /*#__PURE__*/React.createElement("span", { className: "rc-acts__step-saved" }, "✓ saved to your browser") : null
     ))
     ), /*#__PURE__*/
@@ -2031,8 +1919,8 @@ function CR_ReviewReflect({ session, sessions, themes, mode, onBack }) {
     ), /*#__PURE__*/
 
     React.createElement(CR_SectionTile, { tone: "apply", step: "07", label: "Reflection — New Testament", sublabel: "How has Christ met you across this journey?", defaultOpen: true }, /*#__PURE__*/
-    React.createElement("p", { className: "rc-medq__prompt" }, "Share one aspect of the journey so far in the OT that has impacted your heart — what about our God have you seen anew or refreshed?"), /*#__PURE__*/
-    React.createElement("textarea", { className: "rc-medq__field", rows: 4, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd.ntrev || '', onChange: (e) => patch({ ntrev: e.target.value }) }),
+    React.createElement("p", { className: "rc-medq__prompt" }, ntQ), /*#__PURE__*/
+    React.createElement("textarea", { className: "rc-medq__field", "aria-label": "Your reflection: " + ntQ, rows: 4, placeholder: "Write your reflection here — it’s saved in your browser.", value: sd.ntrev || '', onChange: (e) => patch({ ntrev: e.target.value }) }),
     (sd.ntrev || '').trim() ? /*#__PURE__*/React.createElement("span", { className: "rc-acts__step-saved" }, "✓ saved to your browser") : null
     ), /*#__PURE__*/
 

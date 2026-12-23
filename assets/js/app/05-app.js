@@ -1,4 +1,4 @@
-const { useState: useStateA, useMemo: useMemoA, useEffect: useEffectA } = React;
+const { useState: useStateA, useMemo: useMemoA, useEffect: useEffectA, useLayoutEffect: useLayoutEffectA, useRef: useRefA } = React;
 
 /* ── Small inline illustrations for each view (used on the Home cards and at the
    bottom of the Introduction). Neutral strokes use currentColor so they read on
@@ -99,15 +99,11 @@ const HOME_INTENTS = [
 
 
 function HomeWelcome({ onChoose, onDismiss }) {
-  useEffectA(() => {
-    function onKey(e) {if (e.key === 'Escape') onDismiss();}
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  const ref = window.useDialog(true, onDismiss);
   return (/*#__PURE__*/
     React.createElement(React.Fragment, null, /*#__PURE__*/
     React.createElement("div", { className: "welcome-scrim", onClick: onDismiss, "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("div", { className: "welcome-card", role: "dialog", "aria-modal": "true", "aria-label": "Welcome to the OT Overview" }, /*#__PURE__*/
+    React.createElement("div", { className: "welcome-card", ref: ref, role: "dialog", "aria-modal": "true", "aria-label": "Welcome to the OT Overview" }, /*#__PURE__*/
     React.createElement("span", { className: "welcome-card__glyph", "aria-hidden": "true" }, "✝"), /*#__PURE__*/
     React.createElement("p", { className: "welcome-card__eyebrow" }, "WELCOME"), /*#__PURE__*/
     React.createElement("h2", { className: "welcome-card__title" }, "Welcome to the OT Overview"), /*#__PURE__*/
@@ -178,7 +174,7 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
     (window.collectJournal ? window.collectJournal(sessions) : []).forEach((r) => r.groups.forEach((g) => {journalCount += g[1].length;}));
   } catch (e) {journalCount = 0;}
   return (/*#__PURE__*/
-    React.createElement("div", { className: "home-screen" }, /*#__PURE__*/
+    React.createElement("main", { className: "home-screen", id: "ot-main" }, /*#__PURE__*/
     React.createElement("header", { className: "home-screen__header hb-header" }, /*#__PURE__*/
     React.createElement("div", { className: "home-screen__masthead hb-hero" }, /*#__PURE__*/
     React.createElement("p", { className: "hb-hero__eyebrow" }, "OT Overview \u00B7 Recap edition"), /*#__PURE__*/
@@ -250,7 +246,7 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
     React.createElement("span", { className: "home-card__title" }, "Recap Mode"), /*#__PURE__*/
     React.createElement("p", { className: "home-card__desc" }, "Reflect, meditate and study \u2014 session by session."), /*#__PURE__*/
     React.createElement("span", { className: "hb-thumbs", "aria-hidden": "true" },
-    ['gen1', 'gen3', 'gen6', 'gen12'].map((k) => /*#__PURE__*/React.createElement("span", { key: k, className: "hb-thumb", style: { backgroundImage: 'url("assets/img/' + k + '.webp")' } }))), /*#__PURE__*/
+    ['gen1', 'gen3', 'gen6', 'gen12'].map((k) => /*#__PURE__*/React.createElement("span", { key: k, className: "hb-thumb", style: { backgroundImage: 'url("' + window.OTImg('assets/img/' + k + '.webp', 'small') + '")' } }))), /*#__PURE__*/
     React.createElement("span", { className: "home-card__cta" }, "Start recapping \u2192")
     ), /*#__PURE__*/
 
@@ -286,7 +282,7 @@ function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, o
     )
     ), /*#__PURE__*/
 
-    React.createElement("footer", { className: "home-screen__foot" }, "\u201CThe purpose of the OT is to know Jesus.\u201D \u2014 John 5:39\u201340, 46", /*#__PURE__*/
+    React.createElement("footer", { className: "home-screen__foot" }, "The purpose of the OT is to know Jesus (see John 5:39\u201340, 46).", /*#__PURE__*/
 
     React.createElement("span", { className: "home-screen__esv" }, "Scripture quotations are from the ESV\xAE Bible (The Holy Bible, English Standard Version\xAE), \xA9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.")
     )
@@ -623,7 +619,7 @@ function BigPicturePhoneList({ sessions, themes, onOpenSession }) {
         React.createElement("div", { key: s.id, className: "bpl__item" + (open ? " is-open" : "") }, /*#__PURE__*/
         React.createElement("button", { type: "button", className: "bpl__row", "aria-expanded": open, "aria-label": summary,
           onClick: () => setOpenId(open ? null : s.id) },
-        s.image ? /*#__PURE__*/React.createElement("span", { className: "bpl__thumb", style: { backgroundImage: 'url("' + s.image + '")' }, "aria-hidden": "true" }) : /*#__PURE__*/
+        s.image ? /*#__PURE__*/React.createElement("span", { className: "bpl__thumb", style: { backgroundImage: 'url("' + window.OTImg(s.image, 'small') + '")' }, "aria-hidden": "true" }) : /*#__PURE__*/
         React.createElement("span", { className: "bpl__thumb bpl__thumb--empty", "aria-hidden": "true" }), /*#__PURE__*/
         React.createElement("span", { className: "bpl__name" }, /*#__PURE__*/
         React.createElement("span", { className: "bpl__num" }, "Session " + pad(s.id)), /*#__PURE__*/
@@ -716,7 +712,7 @@ function BigPictureView({ sessions, themes, embedded, onOpenSession }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "bigpic-page" + (embedded ? " bigpic-page--embedded" : "") },
     !embedded && window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "bigpicture" }) : null, /*#__PURE__*/
-    !embedded ? /*#__PURE__*/React.createElement(PageHero, { img: "assets/img/ot-overview.webp", eyebrow: "OT OVERVIEW · BIG PICTURE", title: "The Big Picture", sub: isPhone ? "Every session and thread, woven together." : "Every session and theme, woven together across the Old Testament." }) : null,
+    !embedded ? /*#__PURE__*/React.createElement(PageHero, { img: window.OTImg("assets/img/ot-overview.webp", "medium"), eyebrow: "OT OVERVIEW · BIG PICTURE", title: "The Big Picture", sub: isPhone ? "Every session and thread, woven together." : "Every session and theme, woven together across the Old Testament." }) : null,
     !embedded && isPhone ? /*#__PURE__*/
     React.createElement("nav", { className: "bp-tabs", "aria-label": "Big Picture or Thread view" }, /*#__PURE__*/
     React.createElement("button", { type: "button", className: "bp-tabs__tab is-active", "aria-current": "page", onClick: () => {const el = document.getElementById('big-picture-section');if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });} }, window.OTIcon('grid', 15), "Big Picture"), /*#__PURE__*/
@@ -989,7 +985,7 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     (KS.main || []).map((k) => /*#__PURE__*/
     React.createElement("li", { key: k.session }, /*#__PURE__*/
     React.createElement("button", { type: "button", className: "covkeys__card" + (k.peak ? " is-peak" : ""), style: { '--cov-accent': `var(--c-${k.accent || 'salvation'})` }, onClick: () => openSession(k.session), title: "Open Session " + pad2(k.session) },
-    IMGS[k.session] ? /*#__PURE__*/React.createElement("span", { className: "covkeys__img", style: { backgroundImage: `url("${IMGS[k.session]}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
+    IMGS[k.session] ? /*#__PURE__*/React.createElement("span", { className: "covkeys__img", style: { backgroundImage: `url("${window.OTImg(IMGS[k.session], 'medium')}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
     React.createElement("span", { className: "covkeys__body" }, /*#__PURE__*/
     React.createElement("span", { className: "covkeys__meta" }, /*#__PURE__*/
     React.createElement("span", { className: "covkeys__num" }, "Session ", pad2(k.session)),
@@ -1010,7 +1006,7 @@ function ThreadDeepDive({ cfg, onOpenSession }) {
     React.createElement("span", { className: "covkeys__alsolabel" }, KS.alsoLabel || "Also touches this thread:"),
     KS.also.map((k) => /*#__PURE__*/
     React.createElement("button", { key: k.session, type: "button", className: "mncard__chip covkeys__chip", onClick: () => openSession(k.session), title: (k.why ? k.why + " — " : "") + "Open Session " + pad2(k.session) },
-    IMGS[k.session] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${IMGS[k.session]}")` }, "aria-hidden": "true" }) : null,
+    IMGS[k.session] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${window.OTImg(IMGS[k.session], 'small')}")` }, "aria-hidden": "true" }) : null,
     pad2(k.session), " · ", k.title
     )
     )
@@ -1158,12 +1154,12 @@ function MadeNewInChrist({ onOpenSession, onOpenThread }) {
   React.createElement("span", { className: cls },
   it.sessions.map((sid) => /*#__PURE__*/
   React.createElement("button", { key: sid, type: "button", className: "mncard__chip", onClick: () => openSession(sid), title: "Open Session " + pad(sid) },
-  IMGS[sid] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${IMGS[sid]}")` }, "aria-hidden": "true" }) : null,
+  IMGS[sid] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${window.OTImg(IMGS[sid], 'small')}")` }, "aria-hidden": "true" }) : null,
   "Session ", pad(sid), " \u2192"))) : null;
 
   function Card({ it }) {
     const imgSid = it.cardImgSession || (it.sessions && it.sessions[0]);
-    const img = imgSid ? IMGS[imgSid] : null;
+    const img = imgSid ? window.OTImg(IMGS[imgSid], 'medium') : null;
     const refs = String(it.refs || '').split(';').map((r) => r.trim()).filter(Boolean);
     return (/*#__PURE__*/
       React.createElement("li", { className: "mncard" },
@@ -1246,7 +1242,7 @@ function BigStory({ onOpenSession, onOpenThread }) {
     React.createElement("div", { className: "bigstory__imgs bigstory__imgs--" + st.images.length },
     st.images.map((im, k) => /*#__PURE__*/
     React.createElement("button", { key: k, type: "button", className: "bigstory__img", onClick: () => openSession(im.session), title: "Open Session " + pad(im.session) },
-    IMGS[im.session] ? /*#__PURE__*/React.createElement("span", { className: "bigstory__imgpic", style: { backgroundImage: `url("${IMGS[im.session]}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
+    IMGS[im.session] ? /*#__PURE__*/React.createElement("span", { className: "bigstory__imgpic", style: { backgroundImage: `url("${window.OTImg(IMGS[im.session], 'medium')}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
     React.createElement("span", { className: "bigstory__imgcap" }, /*#__PURE__*/
     React.createElement("b", null, "Session ", pad(im.session)), " \xB7 ", im.caption)))), /*#__PURE__*/
     React.createElement("div", { className: "bigstory__text" }, /*#__PURE__*/
@@ -1258,7 +1254,7 @@ function BigStory({ onOpenSession, onOpenThread }) {
     React.createElement("div", { className: "bigstory__links" },
     st.sessions.map((sid) => /*#__PURE__*/
     React.createElement("button", { key: sid, type: "button", className: "mncard__chip", onClick: () => openSession(sid), title: "Open Session " + pad(sid) },
-    IMGS[sid] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${IMGS[sid]}")` }, "aria-hidden": "true" }) : null,
+    IMGS[sid] ? /*#__PURE__*/React.createElement("span", { className: "mncard__chipimg", style: { backgroundImage: `url("${window.OTImg(IMGS[sid], 'small')}")` }, "aria-hidden": "true" }) : null,
     "Session ", pad(sid), " →")), /*#__PURE__*/
     React.createElement("button", { type: "button", className: "bigstory__threadlink", onClick: () => openThread(st.thread) }, "Explore the thread: ", st.threadLabel, " →")))), /*#__PURE__*/
 
@@ -1272,7 +1268,7 @@ function BigStory({ onOpenSession, onOpenThread }) {
         React.createElement("li", { key: st.id, className: "bigstory__sumcol", style: { '--ph': `var(--c-${st.color})` } }, /*#__PURE__*/
         React.createElement("button", { type: "button", className: "bigstory__sumbtn", onClick: () => jump(st.id) }, /*#__PURE__*/
         React.createElement("span", { className: "bigstory__sumpill" }, st.phrase.replace(/^back into /, '').replace(/^through /, '')),
-        IMGS[sid] ? /*#__PURE__*/React.createElement("span", { className: "bigstory__sumimg", style: { backgroundImage: `url("${IMGS[sid]}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
+        IMGS[sid] ? /*#__PURE__*/React.createElement("span", { className: "bigstory__sumimg", style: { backgroundImage: `url("${window.OTImg(IMGS[sid], 'medium')}")` }, "aria-hidden": "true" }) : null, /*#__PURE__*/
         React.createElement("span", { className: "bigstory__sumdesc" }, st.desc.split(' — ')[0]), /*#__PURE__*/
         React.createElement("span", { className: "bigstory__sumref" }, st.quotes.map((q) => q.ref).join('; ')))));
     })), /*#__PURE__*/
@@ -1282,6 +1278,7 @@ function BigStory({ onOpenSession, onOpenThread }) {
 
 function ThreadViewPage({ sessions, themes, onOpenSession }) {
   const [activeThread, setActiveThread] = useStateA(function () { try { var t = window.__OT_THREAD; if (t) { delete window.__OT_THREAD; return t; } } catch (e) {} return 'kingdom'; });
+  window.__OT_THREAD_LAST = activeThread;
   const ThreadStory = window.ThreadStory;
   const TensionTriad = window.TensionTriad;
   const openSession = onOpenSession || function () {};
@@ -1497,7 +1494,7 @@ function MatrixViewPage({ sessions, themes }) {
   return (/*#__PURE__*/
     React.createElement("div", { className: "bigpic-page matrix-page" },
     window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "matrix" }) : null, /*#__PURE__*/
-    React.createElement(PageHero, { img: "assets/img/gen1.webp", eyebrow: "OT OVERVIEW · MATRIX", title: "The Matrix", sub: "Every theme against every session, point by point in one grid." }), /*#__PURE__*/
+    React.createElement(PageHero, { img: window.OTImg("assets/img/gen1.webp", "medium"), eyebrow: "OT OVERVIEW · MATRIX", title: "The Matrix", sub: "Every theme against every session, point by point in one grid." }), /*#__PURE__*/
     React.createElement("div", { className: "bigpic-selector" }, /*#__PURE__*/
     React.createElement("label", { className: "bigpic-selector__label", htmlFor: "matrix-upto" }, "Show sessions up to:"
 
@@ -1611,31 +1608,165 @@ function BigPictureAndThreadPage({ sessions, themes, onNavigate, onOpenSession }
 
 }
 
+/* ── Web address ⇄ screen ─────────────────────────────────────────────────
+   #view=recap&s=6&m=study opens Session 6 in Study, #view=recap&journal=1 the
+   journal, and no hash at all is Home. */
+function readRoute() {
+  const r = { view: 'home', session: null, journal: false, mode: null };
+  let p;
+  try {p = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));} catch (e) {return r;}
+  const v = p.get('view');
+  if (['intro', 'bigpicture', 'threadview', 'matrix', 'recap'].indexOf(v) === -1) return r;
+  r.view = v === 'threadview' ? 'bigpicture' : v;
+  if (v !== 'recap') return r;
+  const m = p.get('m'), s = parseInt(p.get('s'), 10);
+  if (m === 'meditate' || m === 'study') r.mode = m;
+  if (s === 1) {r.view = 'intro';return r;}
+  if ((window.OT_SESSIONS || []).some((x) => x.id === s)) {
+    r.session = s;
+    /* Links shared before December 2026 left the mode out when it was Study. */
+    if (!r.mode) r.mode = 'study';
+  } else if (p.get('journal')) r.journal = true;
+  return r;
+}
+function routeToHash(r) {
+  if (r.view === 'home') return '';
+  if (r.view !== 'recap') return 'view=' + r.view;
+  if (r.journal) return 'view=recap&journal=1';
+  return 'view=recap' + (r.session ? '&s=' + r.session : '') + '&m=' + r.mode;
+}
+function routeTitle(r, sessions) {
+  const app = 'OT Overview';
+  if (r.view === 'home') return app + ' · Recap Edition';
+  if (r.view === 'intro') return 'Introduction · ' + app;
+  if (r.view === 'bigpicture') return 'Big Picture and Thread View · ' + app;
+  if (r.view === 'matrix') return 'Matrix View · ' + app;
+  if (r.journal) return 'My journal · ' + app;
+  const mode = r.mode === 'study' ? 'Study' : 'Meditate';
+  const s = r.session ? (sessions || []).find((x) => x.id === r.session) : null;
+  if (!s) return mode + ': all sessions · ' + app;
+  return 'Session ' + s.id + ': ' + String(s.topic || '').split('\n')[0] + (s.id === window.RECAP_REVIEW_ID ? '' : ' (' + mode + ')') + ' · ' + app;
+}
+
+/* Scroll positions, one per step in the browser's history. Kept for this tab
+   only, so a reload or the Back button returns to the same spot. */
+let placeCount = 0;
+function newPlaceKey() {return Date.now().toString(36) + '-' + ++placeCount;}
+function loadPlaces() {
+  let at = {};
+  try {at = JSON.parse(sessionStorage.getItem('OT_PLACES') || '{}') || {};} catch (e) {}
+  return { at: at, list: 0, key: history.state && history.state.ot || newPlaceKey() };
+}
+function savePlaces(pl) {
+  const keys = Object.keys(pl.at).slice(-60), at = {};
+  keys.forEach((k) => {at[k] = pl.at[k];});
+  try {sessionStorage.setItem('OT_PLACES', JSON.stringify(at));} catch (e) {}
+}
+
 function AppRecap() {
   const allSessions = window.OT_SESSIONS;                       // full set incl. Part 2 (sessions 13-22) — used by Home + Recap Mode
   const sessions = allSessions;  // every view now covers the whole OT; Session 12's review embed scopes its own copy to 1-12
   const themes = window.OT_THEMES;
-  /* v28: read any deep link BEFORE first render — in v27 the hash-write
-     effect ran first on mount and wiped the incoming hash. */
-  const __h = (() => {
-    try {
-      const p = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
-      return { v: p.get('view'), s: parseInt(p.get('s'), 10), m: p.get('m') };
-    } catch (e) {return {};}
-  })();
-  const __valid = ['intro', 'bigpicture', 'threadview', 'matrix', 'recap'];
-  /* Session 1 is the Introduction page — a recap deep link of s=1 redirects there. */
-  const __initialView = __h.v === 'recap' && __h.s === 1 ?
-  'intro' :
-  __h.v && __valid.includes(__h.v) ? __h.v === 'threadview' ? 'bigpicture' : __h.v : 'home';
-  const [currentView, setCurrentView] = useStateA(__initialView);
+
+  /* ── Where the member is ──────────────────────────────────────────────
+     One object says what is on screen, and the web address always matches it:
+       view     home · intro · bigpicture · matrix · recap
+       session  the open session in Recap Mode, or null for the list
+       journal  the journal is open
+       mode     meditate · study
+     Every move goes through go(), which adds a step the Back button can undo
+     ('push') or updates the current step ('replace'). `y` is where to scroll
+     to afterwards; null leaves the page where it is.                       */
+  const [route, setRoute] = useStateA(() => {
+    const r = readRoute();
+    return { view: r.view, session: r.session, journal: r.journal,
+      mode: r.mode || (window.getRecapMode ? window.getRecapMode() : 'meditate'), kind: 'replace', y: null, n: 0 };
+  });
+  const currentView = route.view, recapSession = route.session, recapMode = route.mode;
   const [tourOpen, setTourOpen] = useStateA(false);
   const [tourId, setTourId] = useStateA('overview');
-  const [recapSession, setRecapSession] = useStateA(__h.v === 'recap' && __h.s >= 2 ? __h.s : null);
-  const [recapMode, setRecapMode] = useStateA(
-    __h.m === 'meditate' || __h.m === 'study' ? __h.m : window.getRecapMode ? window.getRecapMode() : 'meditate'
-  );
-  const [recapJournal, setRecapJournal] = useStateA(false);
+  /* A tour moves through the site for the member; none of that is their history. */
+  const tourRef = useRefA(false);
+  tourRef.current = tourOpen;
+  const place = useRefA(null);
+  if (!place.current) place.current = loadPlaces();
+
+  const routeRef = useRefA(route);
+  function setPlace(next) {routeRef.current = next;setRoute(next);}
+  function go(patch, opts) {
+    opts = opts || {};
+    const pl = place.current, r = routeRef.current;
+    const next = Object.assign({}, r, patch);
+    const isList = (x) => x.view === 'recap' && !x.session && !x.journal;
+    pl.at[pl.key] = window.scrollY;
+    if (isList(r) && !isList(next)) pl.list = window.scrollY;
+    /* Coming back to the list returns to the row you left from. */
+    const backToList = isList(next) && !isList(r) && r.view === 'recap';
+    setPlace(Object.assign(next, {
+      kind: tourRef.current ? 'replace' : opts.kind || 'push',
+      y: 'y' in opts ? opts.y : backToList ? pl.list : 0,
+      from: r.session, n: r.n + 1 }));
+  }
+  /* Session 1 is the Introduction, which has its own page. */
+  function openSession(id) {go(id === 1 ? { view: 'intro', session: null, journal: false } : { view: 'recap', session: id, journal: false });}
+  const setTourState = (st) => go({ view: 'recap', session: st.session, journal: st.journal });
+
+  /* Back, Forward, or an address typed or pasted while the app is open. */
+  useEffectA(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    function onPop(e) {
+      const pl = place.current;
+      pl.at[pl.key] = window.scrollY;
+      const own = e.state && e.state.ot;       // a step this app recorded
+      pl.key = own || newPlaceKey();
+      const r = readRoute();
+      const patch = { view: r.view, session: r.session, journal: r.journal };
+      /* Back keeps the mode chosen last; a pasted link says which mode it wants. */
+      if (!own && r.mode) patch.mode = r.mode;
+      if (window.__OT_THREAD_LAST) window.__OT_THREAD = window.__OT_THREAD_LAST;
+      setTourOpen(false);
+      setWelcomeOpen(false);
+      const old = routeRef.current;
+      setPlace(Object.assign({}, old, patch, { kind: 'replace', y: pl.at[pl.key] || 0, from: old.session, n: old.n + 1 }));
+    }
+    const save = () => {place.current.at[place.current.key] = window.scrollY;savePlaces(place.current);};
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('pagehide', save);
+    return () => {window.removeEventListener('popstate', onPop);window.removeEventListener('pagehide', save);};
+  }, []);
+
+  /* Keep the address, the tab title, the scroll position and the focus in step. */
+  useLayoutEffectA(() => {
+    const pl = place.current;
+    const hash = routeToHash(route);
+    if (hash !== window.location.hash.replace(/^#/, '') || !(history.state && history.state.ot)) {
+      if (route.kind === 'push') pl.key = newPlaceKey();
+      const url = hash ? '#' + hash : window.location.pathname + window.location.search;
+      try {history[route.kind === 'push' ? 'pushState' : 'replaceState']({ ot: pl.key }, '', url);} catch (_) {}
+    }
+    document.title = routeTitle(route, allSessions);
+    if (window.OT_closePassage) window.OT_closePassage();
+    const y = route.n === 0 ? pl.at[pl.key] : route.y;
+    if (y != null) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      if (y > 0) requestAnimationFrame(() => {if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' });});
+    }
+    /* The button that was pressed is often gone now. Rather than lose the place
+       for keyboard and screen-reader users, move focus to the new screen. */
+    const at = document.activeElement;
+    if (route.n > 0 && !tourRef.current && (!at || at === document.body || at.id === 'ot-main')) {
+      const row = route.from && !route.session ? document.querySelector('[data-session="' + route.from + '"]') : null;
+      const el = row || document.getElementById('ot-main');
+      if (el) {
+        if (!row) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+      }
+    }
+    /* Remember the last session the member opened, for "Continue" on Home. */
+    if (route.view === 'recap' && route.session && !tourRef.current) {
+      try {localStorage.setItem('OT_LAST_v1', JSON.stringify({ sessionId: route.session, ts: Date.now() }));} catch (e) {}
+    }
+  }, [route]);
 
   /* First-visit welcome — replaces the old auto-fired tour. Suppressed once
      answered/dismissed, and for anyone who already has saved recap answers or
@@ -1690,9 +1821,8 @@ function AppRecap() {
     dismissWelcome();
     if (intent === 'tour') {setTourId('overview');setTourOpen(true);return;}
     if (intent === 'reflect') {
-      setRecapMode('meditate');
       if (window.setRecapMode) window.setRecapMode('meditate');
-      navigateTo('recap');
+      go({ view: 'recap', session: null, journal: false, mode: 'meditate' });
       return;
     }
     /* "how it all fits together" → the three explore views on the home page,
@@ -1702,11 +1832,8 @@ function AppRecap() {
   }
 
   function navigateTo(dest, scrollId) {
-    setRecapJournal(false);
-    const view = dest === 'threadview' ? 'bigpicture' : dest;
-    if (view !== 'recap') setRecapSession(null);
-    setCurrentView(view);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (dest === 'threadview' && !scrollId) scrollId = 'thread-view-section';
+    go({ view: dest === 'threadview' ? 'bigpicture' : dest, session: null, journal: false });
     if (scrollId) {
       const tryScroll = (n) => {
         const el = document.getElementById(scrollId);
@@ -1726,18 +1853,6 @@ function AppRecap() {
     }
   }, [currentView, coachmark]);
 
-  /* Write current view to hash for deep-linking */
-  useEffectA(() => {
-    try {
-      let h = currentView !== 'home' ? 'view=' + currentView : '';
-      if (currentView === 'recap') {
-        if (recapSession) h += '&s=' + recapSession;
-        if (recapMode === 'meditate') h += '&m=meditate';
-      }
-      history.replaceState(null, '', h ? '#' + h : window.location.pathname + window.location.search);
-    } catch (_) {}
-  }, [currentView, recapSession, recapMode]);
-
   /* RefTagger for non-recap views */
   useEffectA(() => {
     if (currentView === 'recap') return;
@@ -1755,13 +1870,15 @@ function AppRecap() {
      and only ever once (OT_RECAP_TOUR_SEEN_v1). */
   useEffectA(() => {
     if (currentView !== 'recap' || tourOpen) return;
+    /* Someone who followed a link to a session came to read it, not to be toured. */
+    if (route.session || route.journal) return;
     let seen = true;
     try {seen = !!(window.localStorage && window.localStorage.getItem('OT_RECAP_TOUR_SEEN_v1'));} catch (_) {seen = true;}
     if (seen) return;
     try {if (window.localStorage) window.localStorage.setItem('OT_RECAP_TOUR_SEEN_v1', '1');} catch (_) {}
     setTourId('recap');
     setTourOpen(true);
-  }, [currentView, tourOpen]);
+  }, [route, tourOpen]);
 
   const SideNav = window.SideNav;
   const GuidedTour = window.GuidedTour;
@@ -1772,21 +1889,26 @@ function AppRecap() {
      view change during a tour remounts GuidedTour and snaps it back to step 1. */
   const chrome = /*#__PURE__*/
   React.createElement(React.Fragment, { key: "chrome" },
-  SideNav ? /*#__PURE__*/React.createElement(SideNav, { currentView: currentView, onNavigate: navigateTo, recapOpen: currentView === 'recap' }) : null,
+  SideNav ? /*#__PURE__*/React.createElement(SideNav, { currentView: currentView, onNavigate: navigateTo }) : null,
   GuidedTour ? /*#__PURE__*/
   React.createElement(GuidedTour, { open: tourOpen, tourId: tourId, onClose: () => setTourOpen(false),
-    onNavigate: navigateTo }) :
+    onNavigate: navigateTo, onRecapState: setTourState }) :
   null
   );
 
 
   if (currentView === 'home') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(HomeScreen, { sessions: allSessions, themes: themes, onNavigate: navigateTo, onContinue: (sid) => {setRecapSession(sid);navigateTo('recap');}, onOpenJournal: () => {setRecapSession(null);navigateTo('recap');setRecapJournal(true);}, onOpenWelcome: () => setWelcomeOpen(true), coachmark: coachmark }),
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(HomeScreen, { sessions: allSessions, themes: themes, onNavigate: navigateTo, onContinue: openSession, onOpenJournal: () => go({ view: 'recap', session: null, journal: true }), onOpenWelcome: () => setWelcomeOpen(true), coachmark: coachmark }),
     welcomeOpen ? /*#__PURE__*/React.createElement(HomeWelcome, { onChoose: chooseIntent, onDismiss: declineWelcome }) : null,
     chrome);
   }
   if (currentView === 'recap') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, RecapMode ? /*#__PURE__*/React.createElement(RecapMode, { sessions: allSessions, themes: themes, onExit: goHome, initialSession: recapSession, onSessionChange: setRecapSession, onGotoIntro: () => navigateTo('intro'), initialMode: recapMode, onModeChange: setRecapMode, initialJournalOpen: recapJournal }) : /*#__PURE__*/React.createElement("p", null, "Loading\u2026"), chrome);
+    return /*#__PURE__*/React.createElement(React.Fragment, null, RecapMode ? /*#__PURE__*/React.createElement(RecapMode, { sessions: allSessions, themes: themes, onExit: goHome,
+      sessionId: recapSession, mode: recapMode, journalOpen: route.journal,
+      onOpenSession: openSession,
+      onOpenList: () => go({ view: 'recap', session: null, journal: false }),
+      onOpenJournal: () => go({ view: 'recap', session: null, journal: true }),
+      onModeChange: (m) => go({ mode: m }, { kind: 'replace', y: recapSession ? 0 : null }) }) : /*#__PURE__*/React.createElement("p", null, "Loading\u2026"), chrome);
   }
 
   const LABELS = { intro: 'Introduction', bigpicture: 'Big Picture & Thread View', matrix: 'Matrix View' };
@@ -1798,13 +1920,13 @@ function AppRecap() {
 
 
   if (currentView === 'intro') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", { className: "shell" }, backBar, /*#__PURE__*/React.createElement(IntroductionPage, { sessions: sessions, themes: themes, onNavigate: navigateTo })), chrome);
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("main", { className: "shell", id: "ot-main" }, backBar, /*#__PURE__*/React.createElement(IntroductionPage, { sessions: sessions, themes: themes, onNavigate: navigateTo })), chrome);
   }
   if (currentView === 'bigpicture') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", { className: "shell" }, backBar, /*#__PURE__*/React.createElement(BigPictureAndThreadPage, { sessions: allSessions, themes: themes, onNavigate: navigateTo, onOpenSession: (sid) => { setRecapSession(sid); navigateTo('recap'); } })), chrome);
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("main", { className: "shell", id: "ot-main" }, backBar, /*#__PURE__*/React.createElement(BigPictureAndThreadPage, { sessions: allSessions, themes: themes, onNavigate: navigateTo, onOpenSession: openSession })), chrome);
   }
   if (currentView === 'matrix') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", { className: "shell" }, backBar, /*#__PURE__*/React.createElement(MatrixViewPage, { sessions: allSessions, themes: themes })), chrome);
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("main", { className: "shell", id: "ot-main" }, backBar, /*#__PURE__*/React.createElement(MatrixViewPage, { sessions: allSessions, themes: themes })), chrome);
   }
   return null;
 }

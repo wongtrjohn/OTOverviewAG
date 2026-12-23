@@ -11,6 +11,7 @@ function SearchBox({ value, onChange, matchCount, total }) {
     React.createElement("input", {
       type: "text",
       className: "searchbox__input",
+      "aria-label": "Search sessions and themes",
       placeholder: "Search \u2014 try 'passover', 'high priest', 'covenant'\u2026",
       value: value,
       onChange: (e) => onChange(e.target.value) }
@@ -38,16 +39,16 @@ function searchMatches(s, q) {
 
 /* ───────── SideNav ───────── */
 
-function SideNav({ currentView, onNavigate, recapOpen }) {
+function SideNav({ currentView, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useStateN(false);
   const [hovered, setHovered] = useStateN(false);
-  const isRecap = recapOpen || currentView === 'recap';
+  /* On a phone the menu is a panel over the page, so it behaves like a pop-up. */
+  const panelRef = window.useDialog(mobileOpen, () => setMobileOpen(false));
 
   function go(dest) {
-    if (isRecap && dest !== 'home') return;
-    if (onNavigate) onNavigate(dest);
     setMobileOpen(false);
     setHovered(false);
+    if (onNavigate) onNavigate(dest);
   }
 
   const navItems = [
@@ -61,12 +62,13 @@ function SideNav({ currentView, onNavigate, recapOpen }) {
 
   return (/*#__PURE__*/
     React.createElement(React.Fragment, null, /*#__PURE__*/
-    React.createElement("button", { className: "sidenav-fab", onClick: () => setMobileOpen(true), "aria-label": "Open section menu" }, /*#__PURE__*/
+    React.createElement("button", { className: "sidenav-fab", onClick: () => setMobileOpen(true), "aria-label": "Jump to: open the menu", "aria-expanded": mobileOpen }, /*#__PURE__*/
     React.createElement("span", { className: "sidenav-fab__icon" }, "\u2261"), /*#__PURE__*/
     React.createElement("span", { className: "sidenav-fab__txt" }, "Jump to")
     ),
     mobileOpen ? /*#__PURE__*/React.createElement("div", { className: "sidenav__scrim", onClick: () => setMobileOpen(false) }) : null, /*#__PURE__*/
     React.createElement("nav", {
+      ref: panelRef,
       className: "sidenav" + (mobileOpen ? " is-mobile-open" : "") + (hovered ? " is-hovered" : ""),
       "aria-label": "Jump to section",
       onMouseEnter: () => setHovered(true),
@@ -78,17 +80,17 @@ function SideNav({ currentView, onNavigate, recapOpen }) {
     ),
     navItems.map((item) => {
       const isActive = currentView === item.id;
-      const isDisabled = isRecap && item.id !== 'home';
       return (/*#__PURE__*/
         React.createElement("button", { key: item.id,
-          className: "sidenav__item" + (isActive ? " is-active" : "") + (isDisabled ? " is-disabled" : ""),
+          className: "sidenav__item" + (isActive ? " is-active" : ""),
+          "aria-current": isActive ? "page" : undefined,
           onClick: () => go(item.id),
-          title: isDisabled ? "Exit Recap Mode to navigate" : item.label }, /*#__PURE__*/
+          title: item.label }, /*#__PURE__*/
 
         React.createElement("span", { className: "sidenav__glyph" }, item.glyph), /*#__PURE__*/
         React.createElement("span", { className: "sidenav__body" }, /*#__PURE__*/
         React.createElement("span", { className: "sidenav__label" }, item.label), /*#__PURE__*/
-        React.createElement("span", { className: "sidenav__sel" }, isDisabled ? "exit recap to navigate" : item.sub)
+        React.createElement("span", { className: "sidenav__sel" }, item.sub)
         )
         ));
 
@@ -111,15 +113,15 @@ const OT_TOURS = {
     title: "1 · Introduction — start here",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "The ", /*#__PURE__*/React.createElement("b", null, "Introduction"), " lays the foundations: the three threads \u2014 Kingdom, Salvation, Promises \u2014 and the tension between God's character and our reality that only Christ resolves. New here? ", /*#__PURE__*/React.createElement("b", null, "Begin with this.")) },
 
-  { glyph: "↻", view: "recap", target: ".rc-picker",
+  { glyph: "↻", view: "recap", session: null, target: ".rc-picker",
     title: "2 · Recap Mode — the heart of the site",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "Pick any session and go through it at your own pace. It has ", /*#__PURE__*/React.createElement("b", null, "two styles"), " \u2014 ", /*#__PURE__*/React.createElement("b", null, "Meditate"), " (the gentle default, for the heart) and ", /*#__PURE__*/React.createElement("b", null, "Study"), " (to catch up in depth) \u2014 and I'll explain those inside. This is where you ", /*#__PURE__*/React.createElement("b", null, "write and save your answers"), ".") },
 
-  { glyph: "✍", view: "recap", clickSelector: ".rc-picker .rc-btn--journal", target: ".rc-journal__intro",
+  { glyph: "✍", view: "recap", journal: true, target: ".rc-journal__intro",
     title: "Your Journal — everything you write, gathered",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "Let's step inside ", /*#__PURE__*/React.createElement("b", null, "My Journal"), ". It collects every answer you've written — across all sessions and both styles — ", /*#__PURE__*/React.createElement("b", null, "grouped by session"), ". Filter to ", /*#__PURE__*/React.createElement("b", null, "Apply & Pray only"), " for a quick devotional review, or download it all to ", /*#__PURE__*/React.createElement("b", null, "Excel"), ".") },
 
-  { glyph: "?", view: "recap", clickSelector: ".rc-picker .rc-btn--journal", openSelector: ".rc-journal__help-btn", target: ".rc-journal__help",
+  { glyph: "?", view: "recap", journal: true, openSelector: ".rc-journal__help-btn", target: ".rc-journal__help",
     title: "How your answers are saved — please read",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "The ", /*#__PURE__*/React.createElement("b", null, "How this works"), " button opens this guide. The key point: your answers are saved ", /*#__PURE__*/React.createElement("b", null, "only in this browser, on this device"), " — they're private and never uploaded. To use them on ", /*#__PURE__*/React.createElement("b", null, "another device or browser"), ", tap ", /*#__PURE__*/React.createElement("b", null, "Export backup"), " here, then ", /*#__PURE__*/React.createElement("b", null, "Import backup"), " on the other one.") },
 
@@ -137,7 +139,7 @@ const OT_TOURS = {
 
   { glyph: "≡", view: "home", peekNav: true, targets: [".sidenav", ".sidenav-fab"],
     title: "The 'Jump to' menu — go anywhere",
-    body: /*#__PURE__*/React.createElement(React.Fragment, null, "This menu on the left jumps you ", /*#__PURE__*/React.createElement("b", null, "straight to any mode"), " from wherever you are. On a phone, tap the ", /*#__PURE__*/React.createElement("b", null, "Jump to"), " tab on the left edge.") },
+    body: /*#__PURE__*/React.createElement(React.Fragment, null, "This menu takes you ", /*#__PURE__*/React.createElement("b", null, "straight to any part of the site"), " from wherever you are. On a phone, tap the ", /*#__PURE__*/React.createElement("b", null, "Jump to"), " button in the bottom corner.") },
 
   { glyph: "→", view: "home", target: ".home-screen__layout",
     title: "A simple way through",
@@ -166,26 +168,26 @@ const OT_TOURS = {
 
   /* ── Recap Mode (session picker, then a peek inside a session) ── */
   recap: [
-  { glyph: "✦", view: "recap", target: ".rc-modetoggle",
+  { glyph: "✦", view: "recap", session: null, target: ".rc-modetoggle",
     title: "Two ways to recap — pick what fits you",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "Up here you choose your style. ", /*#__PURE__*/React.createElement("b", null, "Meditate & Reflect"), " is the gentle default — fewer prompts, more space to dwell and pray; best for a session you ", /*#__PURE__*/React.createElement("b", null, "already attended"), ". ", /*#__PURE__*/React.createElement("b", null, "Study & Reflect"), " goes deeper — guided questions and thread reveals; best for ", /*#__PURE__*/React.createElement("b", null, "catching up"), " on one you missed. Switch anytime — each style keeps its own answers.") },
 
-  { glyph: "↻", view: "recap", target: ".rc-picker__list",
+  { glyph: "↻", view: "recap", session: null, target: ".rc-picker__list, .rc-cards",
     title: "Pick a session",
-    body: /*#__PURE__*/React.createElement(React.Fragment, null, "Each row is one session. The ", /*#__PURE__*/React.createElement("b", null, "ring on the right"), " shows how much you've filled in. Tap a row to open it.") },
-  { glyph: "✍", view: "recap", target: ".rc-btn--journal",
+    body: /*#__PURE__*/React.createElement(React.Fragment, null, "Each picture is one session. The ", /*#__PURE__*/React.createElement("b", null, "mark beside it"), " shows whether you've started or finished. Tap a session to open it.") },
+  { glyph: "✍", view: "recap", session: null, target: ".rc-btn--journal",
     title: "My Journal \u2014 view & manage all my inputs",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "Everything you write across all sessions is gathered here. ", /*#__PURE__*/React.createElement("b", null, "Export"), " / ", /*#__PURE__*/React.createElement("b", null, "Import"), " a backup to move between devices, filter to ", /*#__PURE__*/React.createElement("b", null, "Apply & Pray only"), ", or tap the ", /*#__PURE__*/React.createElement("b", null, "?"), " button on the journal page for a full guide.") },
-  { glyph: "?", view: "recap", target: ".help-tour__btn",
+  { glyph: "?", view: "recap", session: null, target: ".help-tour__btn",
     title: "Need help? It's always right here",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "See this ", /*#__PURE__*/React.createElement("b", null, "?"), " button at the top of the page? Tap it anytime to get help or replay this tour — ", /*#__PURE__*/React.createElement("b", null, "every page has one"), ".") },
-  { glyph: "⬚", view: "recap", clickSelector: ".rc-picker__list li:nth-child(2) .rc-picker__row", target: ".rc-session",
+  { glyph: "⬚", view: "recap", session: 2, target: ".rc-session",
     title: "Inside a session — Session 02 · Creation",
-    body: /*#__PURE__*/React.createElement(React.Fragment, null, "I've opened ", /*#__PURE__*/React.createElement("b", null, "Session 02 \u2014 Creation"), " as an example. A recap walks you from the ", /*#__PURE__*/React.createElement("b", null, "starting question"), " through divisions, main point, threads, tension & NT, and ", /*#__PURE__*/React.createElement("b", null, "Pause & Pray"), ". Tap any numbered box to reveal it.") },
-  { glyph: "✎", view: "recap", openSelector: ".rc-tile--apply .rc-tile__head", target: ".rc-tile--apply",
-    title: "Apply to Me — don't rush this one",
+    body: /*#__PURE__*/React.createElement(React.Fragment, null, "I've opened ", /*#__PURE__*/React.createElement("b", null, "Session 02 \u2014 Creation"), " as an example. Each session is a few short parts, from the passage to ", /*#__PURE__*/React.createElement("b", null, "Pause & Pray"), ". Tap a part to open it. What you write is saved as you type.") },
+  { glyph: "✎", view: "recap", session: 2, openSelector: ".rc-tile--apply .rc-tile__head", target: ".rc-tile--apply",
+    title: "Make it yours — don't rush this one",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "This is where the passage meets your life. ", /*#__PURE__*/React.createElement("b", null, "Take your time here"), " and write honestly. Truth we only understand stays in the head; truth we ", /*#__PURE__*/React.createElement("b", null, "apply"), " begins to take root in the heart.") },
-  { glyph: "✦", view: "recap", openSelector: ".rc-tile--pray .rc-tile__head", target: ".rc-tile--pray",
+  { glyph: "✦", view: "recap", session: 2, openSelector: ".rc-tile--pray .rc-tile__head", target: ".rc-tile--pray",
     title: "Pause & Pray — let it sink in",
     body: /*#__PURE__*/React.createElement(React.Fragment, null, "End by bringing it to God. ", /*#__PURE__*/React.createElement("b", null, "Linger here in prayer"), " \u2014 adore, confess, thank, and ask. This is how God's truths move from the page into our hearts and slowly change us.") }],
 
@@ -242,11 +244,10 @@ const OT_TOURS = {
 };
 window.OT_TOURS = OT_TOURS;
 
-/* When a per-page tour ends, optionally click this to undo any in-tour navigation
-   (e.g. the Recap tour opens a session, so we step back to the picker). */
-const OT_TOUR_RETURN = { recap: ".rc-session__bar .rc-btn--ghost" };
-
-function GuidedTour({ open, onClose, onNavigate, tourId }) {
+/* onRecapState({ session, journal }) puts Recap Mode on the screen a step needs:
+   a step with `session: 2` opens Session 2, `session: null` the list, and
+   `journal: true` the journal. */
+function GuidedTour({ open, onClose, onNavigate, onRecapState, tourId }) {
   const steps = OT_TOURS[tourId] || OT_TOURS.overview;
   const [step, setStep] = useStateN(0);
   /* Tracks the view we last asked the app to navigate to during this tour, so we
@@ -275,6 +276,7 @@ function GuidedTour({ open, onClose, onNavigate, tourId }) {
       onNavigate(s.view, s.scrollId);
     }
     navViewRef.current = s.view;
+    if (onRecapState && ('session' in s || s.journal)) onRecapState({ session: s.session || null, journal: !!s.journal });
     if (s.scrollId) navScrollRef.current = s.scrollId;
     let el = null,peekEl = null,fabEl = null;
     const timers = [];
@@ -332,7 +334,7 @@ function GuidedTour({ open, onClose, onNavigate, tourId }) {
     };
   }, [open, step, tourId]);
 
-  if (!open) return null;
+  const dockRef = window.useDialog(open, finish, { lock: false });
   const s = steps[Math.min(step, steps.length - 1)];
 
   function finish() {
@@ -341,22 +343,22 @@ function GuidedTour({ open, onClose, onNavigate, tourId }) {
       onNavigate('home');
     } else {
       /* return to the top of the page where the Help button was clicked */
-      const rsel = OT_TOUR_RETURN[tourId];
-      let clicked = false;
-      if (rsel) {const rb = document.querySelector(rsel);if (rb) {rb.click();clicked = true;}}
+      const back = tourId === 'recap' && !!onRecapState;
+      if (back) onRecapState({ session: null, journal: false });
       setTimeout(() => {
         try {window.scrollTo({ top: 0, behavior: 'smooth' });} catch (_) {window.scrollTo(0, 0);}
-      }, clicked ? 440 : 60);
+      }, back ? 200 : 60);
     }
     setStep(0);
     onClose();
   }
 
+  if (!open) return null;
   return (/*#__PURE__*/
     React.createElement(React.Fragment, null, /*#__PURE__*/
     React.createElement("div", { className: "tour-scrim", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("div", { className: "tourdock", role: "dialog", "aria-label": "Guided tour" }, /*#__PURE__*/
-    React.createElement("div", { className: "tourdock__card" }, /*#__PURE__*/
+    React.createElement("div", { className: "tourdock", ref: dockRef, role: "dialog", "aria-modal": "true", "aria-label": "Guided tour" }, /*#__PURE__*/
+    React.createElement("div", { className: "tourdock__card", "aria-live": "polite" }, /*#__PURE__*/
     React.createElement("div", { className: "tourdock__head" }, /*#__PURE__*/
     React.createElement("span", { className: "tourdock__glyph" }, s.glyph), /*#__PURE__*/
     React.createElement("span", { className: "tourdock__step" }, "STEP ", step + 1, " / ", steps.length), /*#__PURE__*/
