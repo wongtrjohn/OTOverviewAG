@@ -45,6 +45,15 @@ The README tab inside the workbook documents every column.
 ### Columns that are read but not shown yet
 The converter still reads these columns, but no screen shows them today, so filling them in changes nothing for members: **Reflection Focus**, **Review Questions** and **Prayer Prompts** (Sessions tab), **Meditate Prompt** (Division Questions tab), and the flashcard hints.
 
+### The few words that are not in the workbook
+These short lines are not about one session, so they live in **`assets/js/words.js`**: the welcome (its three choices), the **six chapter names** on Home, the **three thread lines** on the Introduction, who Study and Meditate are for, and the one-sentence **tips**.
+
+1. Open the file in any text editor.
+2. Change only the words between the quote marks. Keep the quote marks and the commas.
+3. Commit and push. There is no need to run the converter.
+
+Each tip is shown to a member once. Changing its words does not show it again; the round **?** button does.
+
 ### Adding or replacing a picture
 Session pictures live in `assets/img/`. The session list and page headers use smaller copies so the site opens quickly on a phone. After you add or replace a picture, make the copies again:
 

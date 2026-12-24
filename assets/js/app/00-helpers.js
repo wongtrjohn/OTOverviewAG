@@ -76,7 +76,8 @@ function getSessionParts(session, data, mode) {
   data = data || {};
   const txt = (...keys) => keys.some((k) => !!(data[k] && String(data[k]).trim()));
   const seen = data.seen || {};
-  const prayed = txt('acts_a', 'acts_c', 'acts_t', 'acts_s', 'pray', 'commitPrayer');
+  /* Writing is optional: tapping Amen counts as well. */
+  const prayed = !!data.amen || txt('acts_a', 'acts_c', 'acts_t', 'acts_s', 'pray', 'commitPrayer');
   const done = {};
   if (session.id === RECAP_REVIEW_ID) {
     done.threads = txt('otrev1', 'otrev2', 'otrev3');
@@ -118,16 +119,48 @@ function getRecapMode() {
   try {const m = localStorage.getItem('OT_RECAP_MODE');return m === 'study' ? 'study' : 'meditate';}
   catch (e) {return 'study';}
 }
+/* Straight after the Introduction: the mode they chose, or Study for someone
+   new, because they have not been through any session yet. */
+function getFirstMode() {
+  try {return localStorage.getItem('OT_RECAP_MODE') ? getRecapMode() : 'study';} catch (e) {return 'study';}
+}
 function setRecapMode(m) {
   try {localStorage.setItem('OT_RECAP_MODE', m === 'meditate' ? 'meditate' : 'study');} catch (e) {}
 }
 
+/* How far the member has come, across both modes: one entry per session 2-22. */
+function getStoryProgress(sessions) {
+  const rank = { none: 0, started: 1, done: 2 };
+  return (sessions || []).filter((s) => s.id !== 1).map((s) => {
+    const a = getSessionStatus(s, 'study').key, b = getSessionStatus(s, 'meditate').key;
+    return { id: s.id, key: rank[a] >= rank[b] ? a : b };
+  });
+}
+
+/* What Home offers first: the session left unfinished, or the next one.
+   kind: start (nothing opened yet) · resume · next · finished */
+function getNextStep(sessions) {
+  const list = sessions || [], byId = (id) => list.find((s) => s.id === id) || null;
+  let last = null;
+  try {last = JSON.parse(localStorage.getItem('OT_LAST_v1'));} catch (e) {}
+  const at = last && byId(last.sessionId);
+  if (!at) return { kind: 'start', session: byId(1), mode: null };
+  const mode = last.mode === 'study' || last.mode === 'meditate' ? last.mode : at.id === 1 ? getFirstMode() : getRecapMode();
+  if (at.id !== 1 && getSessionStatus(at, mode).key !== 'done') return { kind: 'resume', session: at, mode: mode };
+  const left = getStoryProgress(list).filter((p) => p.key !== 'done');
+  const next = left.find((p) => p.id > at.id) || left[0];
+  return next ? { kind: 'next', session: byId(next.id), mode: mode } : { kind: 'finished', session: null, mode: mode };
+}
+
+window.getStoryProgress = getStoryProgress;
+window.getNextStep = getNextStep;
 window.useLocalStorage = useLocalStorage;
 window.getSessionParts = getSessionParts;
 window.getSessionStatus = getSessionStatus;
 window.RECAP_REVIEW_ID = RECAP_REVIEW_ID;
 window.recapStorageKey = recapStorageKey;
 window.getRecapMode = getRecapMode;
+window.getFirstMode = getFirstMode;
 window.setRecapMode = setRecapMode;
 
 /* ── Pictures: use a lighter copy where the picture is shown small ────────
@@ -439,31 +472,12 @@ function ScrubMap({ sessions, selectedSession, onSelectSession }) {
 
 }
 
-/* CountUp — small animated number for the hero legend. */
-function CountUp({ to, dur }) {
-  const target = to || 0;
-  const [n, setN] = useStateH(0);
-  useEffectH(() => {
-    if (typeof requestAnimationFrame === 'undefined') {setN(target);return;}
-    let raf;const D = dur || 750;const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / D);
-      setN(Math.round(p * target));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target]);
-  return /*#__PURE__*/React.createElement(React.Fragment, null, n);
-}
-
 window.parseDivisions = parseDivisions;
 window.parseFurtherStudy = parseFurtherStudy;
 window.PassageRef = PassageRef;
 window.splitBibleRef = splitBibleRef;
 window.SectionDivider = SectionDivider;
 window.ScrubMap = ScrubMap;
-window.CountUp = CountUp;
 
 /* ── v28: backup export / import of all saved answers ─────────────────── */
 function OT_exportAnswers() {
@@ -525,7 +539,12 @@ const OT_ICON_PATHS = {
   matrix: 'M3.5 3.5h13v13h-13zM3.5 8h13M3.5 12.5h13M8 3.5v13M12.5 3.5v13',
   help: 'M10 3.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M8 8.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12M10 14.2v.1',
   arrow: 'M4.5 10h11M11 5.5l4.5 4.5-4.5 4.5',
-  play: 'M7 4.8v10.4L15 10z'
+  play: 'M7 4.8v10.4L15 10z',
+  check: 'M4.8 10.3l3.3 3.3 7-7.4',
+  eye: 'M2.5 10S5.5 4.8 10 4.8 17.5 10 17.5 10 14.5 15.2 10 15.2 2.5 10 2.5 10zM10 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z',
+  kingdom: 'M3.5 14.5h13M4 14.5L3 6.5l4 3 3-5 3 5 4-3-1 8',
+  salvation: 'M10 3v14M5.5 7.5h9',
+  promises: 'M3 15a7 7 0 0 1 14 0M6.5 15a3.5 3.5 0 0 1 7 0'
 };
 function OTIcon(name, size) {
   const d = OT_ICON_PATHS[name];
@@ -535,3 +554,61 @@ function OTIcon(name, size) {
     React.createElement("path", { d: d, stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" }));
 }
 window.OTIcon = OTIcon;
+
+/* ── The story line: three threads woven together, ending at the cross ──────
+   With `progress` it carries one dot per session (filled = done, a dot inside
+   = started, the large one = where you are). Without it, it is decoration. */
+function OTStoryLine({ progress, current, label, names, width, height }) {
+  const box = useRefH(null);
+  const [measured, setMeasured] = useStateH(0);
+  useEffectH(() => {
+    const el = box.current;
+    if (width || !el) return;
+    const read = () => setMeasured(Math.round(el.clientWidth));
+    read();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width]);
+  const w = width || measured || 350, big = w > 640;
+  const amp = big ? 24 : 13, h = height || (big ? 84 : 74), mid = h / 2;
+  const cross = w - (big ? 26 : 16), end = cross - (big ? 14 : 4);
+  const turns = Math.max(3, Math.round(end / (big ? 125 : 92))), step = (end - 4) / turns;
+  function strand(up) {
+    let d = '', x = 2, y = mid + (up ? -amp : amp);
+    d = 'M' + x + ' ' + y;
+    for (let i = 1; i <= turns; i++) {
+      const y2 = i === turns ? mid : 2 * mid - y;
+      d += 'C' + (x + step * 0.4).toFixed(1) + ' ' + y + ' ' + (x + step * 0.6).toFixed(1) + ' ' + y2 + ' ' + (x + step).toFixed(1) + ' ' + y2;
+      x += step;y = y2;
+    }
+    return d;
+  }
+  const line = (d, colour) => React.createElement("path", { d: d, stroke: colour, strokeWidth: big ? 4 : 3, fill: "none", strokeLinecap: "round" });
+  const dots = progress || [];
+  const x0 = big ? 24 : 11, gap = dots.length > 1 ? (end - (big ? 34 : 22) - x0) / (dots.length - 1) : 0;
+  const r = Math.min(big ? 7.5 : 5, gap * 0.31), at = (i) => x0 + gap * i;
+  return (
+    React.createElement("div", { className: "ot-line", ref: box },
+    React.createElement("svg", { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, focusable: "false",
+      role: label ? "img" : undefined, "aria-label": label || undefined, "aria-hidden": label ? undefined : "true" },
+    line(strand(true), '#b7873b'), line(strand(false), 'var(--c-promises)'), line('M2 ' + mid + 'H' + end, 'var(--c-salvation)'),
+    dots.map((p, i) => p.id === current ?
+    React.createElement("g", { key: p.id },
+    React.createElement("circle", { cx: at(i), cy: mid, r: r * 1.95, fill: 'var(--ink)' }),
+    React.createElement("circle", { cx: at(i), cy: mid, r: r * 0.75, fill: '#f2c879' })) :
+    React.createElement("g", { key: p.id },
+    React.createElement("circle", { cx: at(i), cy: mid, r: r, fill: p.key === 'done' ? 'var(--ink)' : '#fffdf8', stroke: 'var(--ink)', strokeWidth: 1.6 }),
+    p.key === 'started' ? React.createElement("circle", { cx: at(i), cy: mid, r: r * 0.4, fill: 'var(--ink)' }) : null)),
+    React.createElement("path", { d: 'M' + cross + ' ' + (mid - (big ? 28 : 17)) + 'v' + (big ? 60 : 36) + 'M' + (cross - (big ? 17 : 10)) + ' ' + (mid - (big ? 11 : 6)) + 'h' + (big ? 34 : 20), stroke: 'var(--ink)', strokeWidth: big ? 5 : 3, strokeLinecap: "round" })
+    ),
+    big && names && dots.length ?
+    React.createElement("div", { className: "ot-line__names", "aria-hidden": "true" },
+    names.map((c) => {
+      const from = dots.findIndex((p) => p.id === c.from), to = dots.findIndex((p) => p.id === c.to);
+      return React.createElement("span", { key: c.name, className: current >= c.from && current <= c.to ? "is-on" : "", style: { left: (at(from) + at(to)) / 2 + 'px' } }, c.name);
+    })) : null
+    ));
+}
+window.OTStoryLine = OTStoryLine;

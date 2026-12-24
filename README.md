@@ -13,7 +13,7 @@ The picker copy in Meditate mode now opens with a bold emphasised **"Finished st
 Inputs stay separated per mode (`OT_RECAP_v1_<id>` vs `OT_RECAP_MED_v1_<id>`); the choice persists (`OT_RECAP_MODE`) and is shareable via `#view=recap&s=5&m=meditate`.
 
 ## Intro page
-Threads line reads: "Sessions 02–11 trace these threads from Genesis to Deuteronomy. Remember to ask of every passage — what does this tell me about Jesus?"
+One calm page: why (John 5), the three threads, how to use this, then "Start with Creation". What each thread means, its passages and the holy God / sinful people table are in the Thread View.
 
 ## Session picker
 Session 1 is a dedicated "Introduction" row that redirects to the Introduction page (and `s=1` deep links redirect too). Sessions 02–11 under "Read & Reflect"; Session 12 under "Review & Reflect".
@@ -22,7 +22,7 @@ Session 1 is a dedicated "Introduction" row that redirects to the Introduction p
 A distinct, big-picture-style flow: a brief hero summary, then the whole Pentateuch laid out as the three arcs (Promises, Salvation, Kingdom) with each session's one-line main point — the same shape as the Big Picture view. It now also includes **placeholder prompt sections** ready to populate:
 
 - **"Questions to sit with"** — a few reflective question blocks with answer boxes.
-- **"Prompts to pray through"** — a short list of prayer prompts, plus the ACTS prayer and a set-aside prayer timer.
+- **"Prompts to pray through"** — a short list of prayer prompts, plus one prayer screen (Adore, Confess, Thank, Ask).
 
 These ship with gentle generic placeholders and are overridable from the Data Entry tab (see below), so you have "space to prompt" that you can fill in later without touching code.
 

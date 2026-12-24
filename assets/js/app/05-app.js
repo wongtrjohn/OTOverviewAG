@@ -1,19 +1,5 @@
 const { useState: useStateA, useMemo: useMemoA, useEffect: useEffectA, useLayoutEffect: useLayoutEffectA, useRef: useRefA } = React;
 
-/* ── Small inline illustrations for each view (used on the Home cards and at the
-   bottom of the Introduction). Neutral strokes use currentColor so they read on
-   both the dark intro boxes and the light home cards; thread accents are fixed. */
-const VIEW_ILLUS = {
-  intro: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="180" cy="56" r="22" fill="#4a7c3f" fill-opacity="0.10"/><path d="M28 40 C 88 40, 124 56, 160 56" stroke="#b7873b" stroke-width="4" stroke-linecap="round"/><path d="M28 56 L 160 56" stroke="#c2451e" stroke-width="4" stroke-linecap="round"/><path d="M28 72 C 88 72, 124 56, 160 56" stroke="#3e6b4f" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="40" r="4.5" fill="#b7873b"/><circle cx="28" cy="56" r="4.5" fill="#c2451e"/><circle cx="28" cy="72" r="4.5" fill="#3e6b4f"/><g stroke="#4a7c3f" stroke-width="5" stroke-linecap="round"><line x1="180" y1="40" x2="180" y2="78"/><line x1="167" y1="52" x2="193" y2="52"/></g></svg>`,
-  recap: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="12" width="140" height="88" rx="9" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.30"/><rect x="40" y="12" width="140" height="20" rx="9" fill="#b7873b"/><rect x="40" y="25" width="140" height="7" fill="#b7873b"/><rect x="50" y="18" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.92"/><rect x="52" y="45" width="84" height="7" rx="3.5" fill="currentColor" fill-opacity="0.55"/><rect x="52" y="60" width="112" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><rect x="52" y="71" width="104" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><rect x="52" y="82" width="60" height="5" rx="2.5" fill="currentColor" fill-opacity="0.26"/><circle cx="160" cy="80" r="12" stroke="currentColor" stroke-opacity="0.16" stroke-width="4"/><circle cx="160" cy="80" r="12" stroke="#4a7c3f" stroke-width="4" stroke-linecap="round" stroke-dasharray="54 30" transform="rotate(-90 160 80)"/></svg>`,
-  bigpicture: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" stroke-opacity="0.12"><line x1="46" y1="20" x2="46" y2="96"/><line x1="92" y1="20" x2="92" y2="96"/><line x1="138" y1="20" x2="138" y2="96"/><line x1="184" y1="20" x2="184" y2="96"/></g><polyline points="46,36 92,36 138,36 184,36" stroke="#b7873b" stroke-width="4" stroke-linecap="round"/><polyline points="46,58 92,58 138,58 184,58" stroke="#c2451e" stroke-width="4" stroke-linecap="round"/><polyline points="46,80 92,80 138,80 184,80" stroke="#3e6b4f" stroke-width="4" stroke-linecap="round"/><g>${[36,58,80].map(function(y){return [46,92,138,184].map(function(x){var c=y===36?'#b7873b':y===58?'#c2451e':'#3e6b4f';return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'"/>';}).join('');}).join('')}</g></svg>`,
-  thread: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><line x1="26" y1="22" x2="26" y2="96" stroke="#c2451e" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="34" r="5" fill="#c2451e"/><circle cx="26" cy="59" r="5" fill="#c2451e"/><circle cx="26" cy="84" r="5" fill="#c2451e"/><text x="42" y="42" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c2451e">The thread of Salvation</text><text x="42" y="66" font-family="Georgia,serif" font-size="10" letter-spacing="1" fill="currentColor" fill-opacity="0.55">SUB-THREAD</text><text x="42" y="82" font-family="Georgia,serif" font-size="12.5" font-weight="600" fill="currentColor" fill-opacity="0.85">Saved through one Man</text></svg>`,
-  matrix: `<svg viewBox="0 0 220 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="18" width="152" height="19.5" fill="#b7873b" fill-opacity="0.92"/><g fill="#ffffff" fill-opacity="0.85"><rect x="42" y="25" width="18" height="5" rx="2.5"/><rect x="80" y="25" width="18" height="5" rx="2.5"/><rect x="118" y="25" width="18" height="5" rx="2.5"/><rect x="156" y="25" width="18" height="5" rx="2.5"/></g><g fill="none" stroke="currentColor" stroke-opacity="0.28"><rect x="34" y="18" width="152" height="78"/><line x1="72" y1="18" x2="72" y2="96"/><line x1="110" y1="18" x2="110" y2="96"/><line x1="148" y1="18" x2="148" y2="96"/><line x1="34" y1="37.5" x2="186" y2="37.5"/><line x1="34" y1="57" x2="186" y2="57"/><line x1="34" y1="76.5" x2="186" y2="76.5"/></g><g fill="currentColor" fill-opacity="0.42"><rect x="42" y="44" width="22" height="5" rx="2.5"/><rect x="80" y="44" width="22" height="5" rx="2.5"/><rect x="118" y="63" width="22" height="5" rx="2.5"/><rect x="42" y="83" width="22" height="5" rx="2.5"/><rect x="118" y="83" width="18" height="5" rx="2.5"/></g><text x="156" y="51" font-size="13" fill="#c2451e">★</text><text x="156" y="70" font-size="13" fill="#4a7c3f">★</text></svg>`
-};
-function ViewIllus({ name }) {
-  return /*#__PURE__*/React.createElement("div", { className: "view-illus", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: VIEW_ILLUS[name] || "" } });
-}
-
 /* Page hero band — a faint session image behind the title under a heavy
    parchment overlay, so each landing screen gets the warmth of the home banner
    while staying fully legible. */
@@ -80,235 +66,170 @@ function TensionRevealToggle({ open, onToggle }) {
 
 }
 
-/* ─── First-visit welcome — intent picker ────────────────────────────── */
-/* Drives the welcome card the member sees on arrival (and can re-open any
-   time from the home "Welcome" button). */
-const HOME_INTENTS = [
-{ id: 'tour', glyph: "?",
-  label: "Show me around first",
-  desc: "A one-minute guided tour of everything on the site." },
-{ id: 'intro', glyph: "✝",
-  label: "I'm new — where do I start?",
-  desc: "Read the Introduction — the three threads and the one big idea." },
-{ id: 'reflect', glyph: "↻",
-  label: "I want to reflect session-by-session",
-  desc: "Reflect, Meditate or study a session in detail in Recap Mode." },
-{ id: 'bigpicture', glyph: "⊞",
-  label: "Show me how it all fits together",
-  desc: "See the Big Picture, Thread and Matrix views across every session." }];
-
-
+/* ─── First visit: three ways in, in members' own words ───────────────── */
+/* The words and pictures are in words.js. Home offers the same three below its
+   main button, so nothing here is lost when the welcome is closed. */
 function HomeWelcome({ onChoose, onDismiss }) {
   const ref = window.useDialog(true, onDismiss);
+  const W = window.OT_WORDS.welcome;
   return (/*#__PURE__*/
-    React.createElement(React.Fragment, null, /*#__PURE__*/
-    React.createElement("div", { className: "welcome-scrim", onClick: onDismiss, "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("div", { className: "welcome-card", ref: ref, role: "dialog", "aria-modal": "true", "aria-label": "Welcome to the OT Overview" }, /*#__PURE__*/
-    React.createElement("span", { className: "welcome-card__glyph", "aria-hidden": "true" }, "✝"), /*#__PURE__*/
-    React.createElement("p", { className: "welcome-card__eyebrow" }, "WELCOME"), /*#__PURE__*/
-    React.createElement("h2", { className: "welcome-card__title" }, "Welcome to the OT Overview"), /*#__PURE__*/
-    React.createElement("p", { className: "welcome-card__sub" }, "What brings you here today?"), /*#__PURE__*/
-    React.createElement("div", { className: "welcome-card__opts" },
-    HOME_INTENTS.map((it) => /*#__PURE__*/
-    React.createElement("button", { key: it.id, className: "welcome-opt", onClick: () => onChoose(it.id) }, /*#__PURE__*/
-    React.createElement("span", { className: "welcome-opt__glyph", "aria-hidden": "true" }, it.glyph), /*#__PURE__*/
-    React.createElement("span", { className: "welcome-opt__text" }, /*#__PURE__*/
-    React.createElement("span", { className: "welcome-opt__label" }, it.label), /*#__PURE__*/
-    React.createElement("span", { className: "welcome-opt__desc" }, it.desc)
+    React.createElement("div", { className: "wl", ref: ref, role: "dialog", "aria-modal": "true", "aria-labelledby": "wl-title" }, /*#__PURE__*/
+    React.createElement("div", { className: "wl__sheet" }, /*#__PURE__*/
+    React.createElement("img", { className: "wl__paint", src: window.OTImg('assets/img/ot-overview.webp', 'medium'), alt: "" }), /*#__PURE__*/
+    React.createElement("div", { className: "wl__top" }, /*#__PURE__*/
+    React.createElement("span", null, "OT Overview"), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "wl__skip", onClick: onDismiss }, "Look around first")
     ), /*#__PURE__*/
-    React.createElement("span", { className: "welcome-opt__arrow", "aria-hidden": "true" }, "→")
+    React.createElement(window.OTStoryLine, { height: 90 }), /*#__PURE__*/
+    React.createElement("h2", { id: "wl-title", className: "wl__title" }, W.title[0], /*#__PURE__*/React.createElement("em", null, W.title[1])), /*#__PURE__*/
+    React.createElement("p", { className: "wl__ask" }, W.question), /*#__PURE__*/
+    React.createElement("div", { className: "wl__ways" },
+    ['missed', 'again', 'isNew'].map((id, i) => /*#__PURE__*/
+    React.createElement("button", { key: id, type: "button", className: "wl__way" + (i === 0 ? " is-first" : ""), onClick: () => onChoose(id) }, /*#__PURE__*/
+    React.createElement("span", { className: "wl__pic", "aria-hidden": "true", style: { backgroundImage: 'url("' + window.OTImg(W[id].image, 'small') + '")' } }), /*#__PURE__*/
+    React.createElement("span", { className: "wl__words" }, /*#__PURE__*/
+    React.createElement("b", null, W[id].label), /*#__PURE__*/
+    React.createElement("span", null, W[id].sub)
+    ),
+    window.OTIcon('arrow', 20)
     ))
     ), /*#__PURE__*/
-    React.createElement("button", { className: "welcome-skip", onClick: onDismiss }, "Just let me look around →")
+    React.createElement("p", { className: "wl__promise" }, W.promise)
     )
     ));
 
 }
 
-/* ─── Home: Big Picture / Thread / Matrix cards (Page B mockup) ───────── */
-function HomeViewCard({ icon, title, sub, cta, label, onClick, children }) {
+const firstLine = (v) => String(v || '').split('\n')[0];
+const passageOf = (s) => [s.book, s.chapter].filter(Boolean).join(' ').replace(/\s*;\s*/g, '; ');
+
+/* ─── Home: "Do you remember this one?" ───────────────────────────────────
+   One picture from a session the member has opened. Nothing is marked and
+   nothing they wrote is shown: phones get shared. A new picture each day. */
+function HomeRemember({ sessions, pool, onOpen }) {
+  const [at, setAt] = useStateA(() => Math.floor(Date.now() / 86400000));
+  const [shown, setShown] = useStateA(false);
+  const s = sessions.find((x) => x.id === pool[at % pool.length]);
+  if (!s) return null;
   return (/*#__PURE__*/
-    React.createElement("button", { className: "home-views__card", onClick: onClick, "aria-label": label }, /*#__PURE__*/
-    React.createElement("span", { className: "home-views__head" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-views__icon", "aria-hidden": "true" }, window.OTIcon(icon, 15)), /*#__PURE__*/
-    React.createElement("span", { className: "home-views__titles" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-views__title" }, title), /*#__PURE__*/
-    React.createElement("span", { className: "home-views__sub" }, sub))
-    ), /*#__PURE__*/
-    React.createElement("span", { className: "home-views__preview", "aria-hidden": "true" }, children), /*#__PURE__*/
-    React.createElement("span", { className: "home-views__cta", "aria-hidden": "true" }, cta, " \u2192")
+    React.createElement("section", { className: "hm-recall", "aria-labelledby": "hm-recall" }, /*#__PURE__*/
+    React.createElement("h2", { id: "hm-recall", className: "hm-h2" }, "Do you remember this one?"), /*#__PURE__*/
+    React.createElement("img", { className: "hm-recall__pic", key: s.id, src: window.OTImg(s.image, 'medium'), alt: "Painting for " + passageOf(s), loading: "lazy" }), /*#__PURE__*/
+    React.createElement("div", { className: "hm-recall__body", "aria-live": "polite" },
+    !shown ? /*#__PURE__*/
+    React.createElement(React.Fragment, null, /*#__PURE__*/
+    React.createElement("p", { className: "hm-recall__ask" }, "What happened here, and what did it show about God? Say it to yourself first."), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "ot-big ot-big--line", onClick: () => setShown(true) }, window.OTIcon('eye', 20), "Show me")
+    ) : /*#__PURE__*/
+    React.createElement(React.Fragment, null, /*#__PURE__*/
+    React.createElement("p", { className: "hm-recall__name" }, /*#__PURE__*/React.createElement("b", null, firstLine(s.topic)), " ", passageOf(s)), /*#__PURE__*/
+    React.createElement("div", { className: "hm-recall__point" }, window.renderMultiline(s.mainPoint)), /*#__PURE__*/
+    React.createElement("div", { className: "hm-recall__next" }, /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "ot-link", onClick: () => onOpen(s.id) }, "Open this session"),
+    pool.length > 1 ? /*#__PURE__*/React.createElement("button", { type: "button", className: "ot-link", onClick: () => {setShown(false);setAt(at + 1);} }, "Try another") : null
+    )
+    )
+    )
     ));
+
 }
 
-/* Real dots from the session data: filled = main thread, ring = thread present. */
-function HomeDotPreview({ sessions, themes }) {
-  const hasContent = window.hasContent, isPrimary = window.isPrimary;
-  const T = ['kingdom', 'salvation', 'promises'].map((id) => (themes || []).find((t) => t.id === id)).filter(Boolean);
-  const list = (sessions || []).filter((s) => s.id >= 2 && !isReviewSession(s));
-  if (!T.length || !list.length || !hasContent || !isPrimary) return null;
-  return (/*#__PURE__*/
-    React.createElement("span", { className: "home-dots", style: { gridTemplateColumns: 'repeat(' + list.length + ', 1fr)' } },
-    T.map((t) => list.map((s) => {
-      const on = hasContent(s, t), prim = on && isPrimary(s, t);
-      return React.createElement("span", { key: t.id + s.id, className: "home-dots__d" + (prim ? " is-main" : on ? " is-on" : ""), style: { '--dc': 'var(--c-' + t.id + ')' } });
-    }))
-    ));
-}
-
-function HomeMatrixPreview() {
-  const tint = ['', '', 'k', '', 's', '', 's', '', '', 'p', '', '', '', 'p', '', '', 'k', ''];
-  return (/*#__PURE__*/
-    React.createElement("span", { className: "home-mx" },
-    tint.map((c, i) => React.createElement("span", { key: i, className: "home-mx__c" + (c ? " home-mx__c--" + c : "") }))
-    ));
-}
-
-/* ─── HomeScreen v2 ──────────────────────────────────────────────────── */
-function HomeScreen({ sessions, themes, onNavigate, onContinue, onOpenJournal, onOpenWelcome, coachmark }) {
-  let __last = null;
-  try {const r = localStorage.getItem('OT_LAST_v1');if (r) __last = JSON.parse(r);} catch (e) {}
-  const lastSession = __last && __last.sessionId ? (sessions || []).find((s) => s.id === __last.sessionId) : null;
-  const PassageRef = window.PassageRef;
+/* ─── HomeScreen ─────────────────────────────────────────────────────────
+   One main button (what comes next), where the member is in the story, one
+   picture to remember, then every other way in as quiet rows. */
+function HomeScreen({ sessions, onNavigate, onOpenList, onOpenAt, onOpenJournal }) {
+  const W = window.OT_WORDS;
+  const step = window.getNextStep(sessions), next = step.session;
+  const progress = window.getStoryProgress(sessions);
+  const doneN = progress.filter((p) => p.key === 'done').length, startedN = progress.filter((p) => p.key === 'started').length;
+  const pool = progress.filter((p) => p.key !== 'none' && p.id !== window.RECAP_REVIEW_ID && (!next || p.id !== next.id)).map((p) => p.id);
   let journalCount = 0;
   try {
     (window.collectJournal ? window.collectJournal(sessions) : []).forEach((r) => r.groups.forEach((g) => {journalCount += g[1].length;}));
   } catch (e) {journalCount = 0;}
+
+  const isIntro = !!next && next.id === 1;
+  const card = !next ?
+  { eyebrow: "You have been through every session", title: "See the whole story together", sub: "Every session and thread on one map", cta: "Open the Big Picture", go: () => onNavigate('bigpicture'), image: 'assets/img/ot-overview.webp' } :
+  { eyebrow: (step.kind === 'start' ? "Start here" : step.kind === 'resume' ? "Where you left off" : "Next for you") + " · Session " + next.id,
+    title: isIntro ? "Why read the Old Testament?" : firstLine(next.topic), sub: isIntro ? "The introduction" : passageOf(next),
+    cta: step.kind === 'resume' ? "Carry on" : "Begin", go: () => onOpenAt(next.id, step.mode), image: next.image || 'assets/img/ot-overview.webp' };
+
+  const current = next && !isIntro ? next.id : null;
+  const chapterAt = current ? W.chapters.findIndex((c) => current >= c.from && current <= c.to) : -1;
+  const many = (n) => n + (n === 1 ? " session" : " sessions");
+  const soFar = doneN && startedN ? " You have finished " + many(doneN) + " and started " + startedN + " more." :
+  doneN ? " You have finished " + many(doneN) + "." : startedN ? " You have started " + many(startedN) + "." : "";
+  const where = chapterAt >= 0 ? "Chapter " + (chapterAt + 1) + " of " + W.chapters.length + ": " + W.chapters[chapterAt].name + "." + soFar :
+  next ? "Six chapters, from Creation to the return from exile, all leading to Jesus." + soFar : soFar.trim();
+
+  const row = (label, sub, onClick) => /*#__PURE__*/
+  React.createElement("li", { key: label }, /*#__PURE__*/
+  React.createElement("button", { type: "button", className: "hm-row", onClick: onClick }, /*#__PURE__*/
+  React.createElement("span", { className: "hm-row__words" }, /*#__PURE__*/
+  React.createElement("b", null, label), /*#__PURE__*/
+  React.createElement("span", null, sub)
+  ),
+  window.OTIcon('arrow', 20)
+  ));
+
   return (/*#__PURE__*/
-    React.createElement("main", { className: "home-screen", id: "ot-main" }, /*#__PURE__*/
-    React.createElement("header", { className: "home-screen__header hb-header" }, /*#__PURE__*/
-    React.createElement("div", { className: "home-screen__masthead hb-hero" }, /*#__PURE__*/
-    React.createElement("p", { className: "hb-hero__eyebrow" }, "OT Overview \u00B7 Recap edition"), /*#__PURE__*/
-    React.createElement("h1", { className: "hb-hero__title" }, "God\u2019s Kingdom, Salvation and Promises ", /*#__PURE__*/React.createElement("em", null, "fulfilled in Jesus")), /*#__PURE__*/
-    React.createElement("p", { className: "hb-hero__sub" }, "Three threads woven from Genesis to the return from exile."), /*#__PURE__*/
-    React.createElement("ul", { className: "hb-chips", "aria-label": "The three threads" },
-    [['kingdom', 'Kingdom', 'M3.5 14.5h13M4 14.5L3 6.5l4 3 3-5 3 5 4-3-1 8'], ['salvation', 'Salvation', 'M10 3v14M5.5 7.5h9'], ['promises', 'Promises', 'M3 15a7 7 0 0 1 14 0M6.5 15a3.5 3.5 0 0 1 7 0']].map(([id, label, d]) => /*#__PURE__*/
-    React.createElement("li", { key: id, className: "hb-chip" }, /*#__PURE__*/
-    React.createElement("svg", { width: 15, height: 15, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/
-    React.createElement("path", { d: d, stroke: 'var(--c-' + id + ')', strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" })), label))
+    React.createElement("main", { className: "hm", id: "ot-main" }, /*#__PURE__*/
+    React.createElement("div", { className: "hm-top" }, /*#__PURE__*/
+    React.createElement("header", { className: "hm-head" }, /*#__PURE__*/
+    React.createElement("p", { className: "hm-app" }, "OT Overview"), /*#__PURE__*/
+    React.createElement("h1", { className: "hm-title" }, W.welcome.title[0], /*#__PURE__*/React.createElement("em", null, W.welcome.title[1]))
     ), /*#__PURE__*/
-    React.createElement("p", { className: "hb-hero__new" }, /*#__PURE__*/
-    React.createElement("span", { className: "hb-hero__new-dot", "aria-hidden": "true" }), "New \u00B7 Sessions 13\u201322, Judges \u2192 the Return")
-    ), /*#__PURE__*/
-    React.createElement("button", { className: "home-welcome-btn", onClick: () => onOpenWelcome && onOpenWelcome() }, "Welcome \u2014 start here", /*#__PURE__*/
-    React.createElement("span", { className: "home-welcome-btn__icon", "aria-hidden": "true" }, window.OTIcon('arrow'))
-    ), /*#__PURE__*/
-    React.createElement("figure", { className: "hb-verse" }, /*#__PURE__*/
-    React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true", focusable: "false" }, /*#__PURE__*/
-    React.createElement("path", { d: "M10 3v14M5.5 7.5h9", stroke: "var(--c-promises)", strokeWidth: 1.5, strokeLinecap: "round" })), /*#__PURE__*/
-    React.createElement("blockquote", { className: "hb-verse__text" }, "Why study the OT? ", /*#__PURE__*/React.createElement("span", null, "To know Jesus.")), /*#__PURE__*/
-    React.createElement("figcaption", { className: "hb-verse__cite" }, PassageRef ? /*#__PURE__*/React.createElement(PassageRef, { refs: "John 5:39" }) : "John 5:39"), /*#__PURE__*/
-    React.createElement("span", { className: "hb-verse__lines", "aria-hidden": "true" }, /*#__PURE__*/
-    React.createElement("span", null), /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("span", null))
+    React.createElement("section", { className: "hm-next", "aria-labelledby": "hm-next" }, /*#__PURE__*/
+    React.createElement("img", { className: "hm-next__pic", src: window.OTImg(card.image, 'medium'), alt: "" }), /*#__PURE__*/
+    React.createElement("div", { className: "hm-next__body" }, /*#__PURE__*/
+    React.createElement("p", { className: "hm-next__eyebrow" }, card.eyebrow), /*#__PURE__*/
+    React.createElement("h2", { id: "hm-next", className: "hm-next__title" }, card.title), /*#__PURE__*/
+    React.createElement("p", { className: "hm-next__sub" }, card.sub), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "ot-big", onClick: card.go }, card.cta, window.OTIcon('arrow', 20))
     )
-    ),
-
-    lastSession && onContinue ? /*#__PURE__*/
-    React.createElement("button", { className: "home-continue", onClick: () => onContinue(lastSession.id) }, /*#__PURE__*/
-    React.createElement("span", { className: "home-continue__icon", "aria-hidden": "true" }, window.OTIcon('play', 16)), /*#__PURE__*/
-    React.createElement("span", { className: "home-continue__body" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-continue__label" }, "Continue where you left off"), /*#__PURE__*/
-    React.createElement("span", { className: "home-continue__sub" },
-    'S' + String(lastSession.id).padStart(2, '0') + ' · ' + (lastSession.book || '') + ' ' + (lastSession.chapter || '') + (lastSession.topic ? ' — ' + lastSession.topic : '')
-    )
-    ), /*#__PURE__*/
-    React.createElement("span", { className: "home-continue__cta" }, "resume \u2192")
-    ) :
-    null, /*#__PURE__*/
-
-    React.createElement("div", { className: "home-screen__layout" }, /*#__PURE__*/
-
-    React.createElement("nav", { className: "hb-path", "aria-label": "A simple way through" },
-    [['1', 'Foundations', 'M10 3v14M5.5 7.5h9', () => onNavigate('intro')], ['2', 'Session by session', null, () => onNavigate('recap')], ['3', 'The big picture', null, () => onNavigate('bigpicture')]].map(([n, label, d, go]) => /*#__PURE__*/
-    React.createElement("button", { key: n, className: "hb-path__step", onClick: go, "aria-label": "Step " + n + ": " + label }, /*#__PURE__*/
-    React.createElement("span", { className: "hb-path__ic", "aria-hidden": "true" },
-    n === '1' ? /*#__PURE__*/React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 20 20", fill: "none", focusable: "false" }, /*#__PURE__*/React.createElement("path", { d: d, stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" })) :
-    window.OTIcon(n === '2' ? 'recap' : 'grid', 18), /*#__PURE__*/
-    React.createElement("span", { className: "hb-path__n" }, n)), /*#__PURE__*/
-    React.createElement("span", { className: "hb-path__label", "aria-hidden": "true" }, label)))
-    ), /*#__PURE__*/
-
-    React.createElement("button", { className: "home-card home-card--intro-hero hb-card" + (coachmark ? " is-coachmark" : ""), onClick: () => onNavigate('intro') }, /*#__PURE__*/
-    React.createElement("span", { className: "hb-card__top" }, /*#__PURE__*/
-    React.createElement("span", { className: "home-card__start-tag" + (coachmark ? " is-coachmark" : "") }, "New? Start here"), /*#__PURE__*/
-    React.createElement("span", { className: "hb-card__num", "aria-hidden": "true" }, "01")), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "intro" }), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__title" }, "Introduction \u2014 Why read the OT?"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "The three big threads, and the one big idea."), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "Read the foundations \u2192")
-    ), /*#__PURE__*/
-
-    React.createElement("button", { className: "home-card home-card--featured hb-card", onClick: () => onNavigate('recap') }, /*#__PURE__*/
-    React.createElement("span", { className: "hb-card__top" }, /*#__PURE__*/
-    React.createElement("span", { className: "hb-card__ic", "aria-hidden": "true" }, window.OTIcon('recap', 18)), /*#__PURE__*/
-    React.createElement("span", { className: "hb-modes", "aria-hidden": "true" }, /*#__PURE__*/
-    React.createElement("span", { className: "hb-mode" }, window.OTIcon('leaf', 13), "Meditate"), /*#__PURE__*/
-    React.createElement("span", { className: "hb-mode" }, window.OTIcon('book', 13), "Study"))), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__title" }, "Recap Mode"), /*#__PURE__*/
-    React.createElement("p", { className: "home-card__desc" }, "Reflect, meditate and study \u2014 session by session."), /*#__PURE__*/
-    React.createElement("span", { className: "hb-thumbs", "aria-hidden": "true" },
-    ['gen1', 'gen3', 'gen6', 'gen12'].map((k) => /*#__PURE__*/React.createElement("span", { key: k, className: "hb-thumb", style: { backgroundImage: 'url("' + window.OTImg('assets/img/' + k + '.webp', 'small') + '")' } }))), /*#__PURE__*/
-    React.createElement("span", { className: "home-card__cta" }, "Start recapping \u2192")
-    ), /*#__PURE__*/
-
-
-    React.createElement("div", { className: "home-screen__section-head", id: "home-explore" }, /*#__PURE__*/
-    React.createElement("h2", { className: "home-screen__section-title" }, "The Big Picture"), /*#__PURE__*/
-    React.createElement("p", { className: "home-screen__section-sub home-screen__section-sub--italic" }, "After each session \u2014 see where it fits.")
-    ), /*#__PURE__*/
-
-    React.createElement("div", { className: "home-screen__pair home-screen__pair--trio home-views" },
-    React.createElement(HomeViewCard, { icon: 'grid', title: "Big Picture view", sub: "Every session and thread, at a glance", cta: "Explore the map",
-      label: "Big Picture view \u2014 see the big threads and NT fulfilment across every session",
-      onClick: () => onNavigate('bigpicture') },
-      React.createElement(HomeDotPreview, { sessions: sessions, themes: themes })), /*#__PURE__*/
-    React.createElement(HomeViewCard, { icon: 'threads', title: "Thread view", sub: "Follow one thread across the sessions", cta: "Explore threads",
-      label: "Thread view \u2014 pick a thread and follow it across the sessions",
-      onClick: () => onNavigate('threadview', 'thread-view-section') },
-      React.createElement("span", { className: "home-views__thread" }, /*#__PURE__*/
-      React.createElement("span", { className: "home-views__thread-name" }, "The thread of Salvation"), /*#__PURE__*/
-      React.createElement("span", { className: "home-views__thread-sub" }, "Saved through one Man"))), /*#__PURE__*/
-    React.createElement(HomeViewCard, { icon: 'matrix', title: "Matrix view", sub: "Every theme against every session", cta: "Scan the grid",
-      label: "Matrix view \u2014 every theme against every session in one grid",
-      onClick: () => onNavigate('matrix') },
-      React.createElement(HomeMatrixPreview, null))
     )
     ), /*#__PURE__*/
 
-    React.createElement("div", { className: "home-journal" }, /*#__PURE__*/
-    React.createElement("button", { className: "home-journal__pill", onClick: () => onOpenJournal && onOpenJournal(), "aria-label": "My journal \u2014 see and manage what you have written" + (journalCount ? " (" + journalCount + " entries)" : "") }, /*#__PURE__*/
-    React.createElement("span", { className: "home-journal__icon", "aria-hidden": "true" }, window.OTIcon('pen')), /*#__PURE__*/
-    React.createElement("span", { className: "home-journal__label" }, "My journal"),
-    journalCount ? /*#__PURE__*/React.createElement("span", { className: "home-journal__count", "aria-hidden": "true" }, "\u00B7 " + journalCount + (journalCount === 1 ? " entry" : " entries")) : null
+    React.createElement("section", { className: "hm-where", "aria-labelledby": "hm-where" }, /*#__PURE__*/
+    React.createElement("div", { className: "hm-where__head" }, /*#__PURE__*/
+    React.createElement("h2", { id: "hm-where", className: "hm-h2" }, "Where you are"), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "ot-link", onClick: () => onOpenList() }, "See it all")
+    ), /*#__PURE__*/
+    React.createElement(window.OTStoryLine, { progress: progress, current: current, names: W.chapters,
+      label: "Sessions 2 to 22 on one line, ending at Jesus." + (current ? " You are at session " + current + ", " + firstLine(next.topic) + "." : "") }), /*#__PURE__*/
+    React.createElement("p", { className: "hm-where__text" }, where)
+    ), /*#__PURE__*/
+
+    React.createElement("div", { className: "hm-lower" + (pool.length ? "" : " is-alone") },
+    pool.length ? /*#__PURE__*/React.createElement(HomeRemember, { sessions: sessions, pool: pool, onOpen: (id) => onOpenAt(id, null) }) : null, /*#__PURE__*/
+    React.createElement("nav", { className: "hm-ways", "aria-label": "Other ways in" }, /*#__PURE__*/
+    React.createElement("ul", { className: "hm-rows" },
+    row(W.welcome.missed.label, "Find it by picture or passage", () => onOpenList('study')),
+    row(W.welcome.again.label, W.welcome.again.sub, () => onOpenList('meditate')),
+    row("My journal", journalCount ? "What you have written: " + journalCount + (journalCount === 1 ? " entry" : " entries") : "What you write is kept here", onOpenJournal)
+    ), /*#__PURE__*/
+    React.createElement("h2", { className: "hm-h2 hm-h2--small" }, "See how it fits together"), /*#__PURE__*/
+    React.createElement("ul", { className: "hm-rows" },
+    row("Why read the Old Testament?", "The introduction, and the three threads", () => onNavigate('intro')),
+    row("Big Picture", "Every session and thread on one map", () => onNavigate('bigpicture')),
+    row("Thread View", "Follow one thread from Creation to Jesus", () => onNavigate('threadview', 'thread-view-section')),
+    row("Matrix View", "Every theme against every session", () => onNavigate('matrix'))
+    )
     )
     ), /*#__PURE__*/
 
-    React.createElement("footer", { className: "home-screen__foot" }, "The purpose of the OT is to know Jesus (see John 5:39\u201340, 46).", /*#__PURE__*/
-
-    React.createElement("span", { className: "home-screen__esv" }, "Scripture quotations are from the ESV\xAE Bible (The Holy Bible, English Standard Version\xAE), \xA9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.")
+    React.createElement("footer", { className: "hm-foot" }, /*#__PURE__*/
+    React.createElement("p", null, "The purpose of the OT is to know Jesus (see John 5:39\u201340, 46)."), /*#__PURE__*/
+    React.createElement("p", null, "Scripture quotations are from the ESV\xAE Bible (The Holy Bible, English Standard Version\xAE), \xA9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.")
     )
     ));
 
 }
 
-/* ─── SubthemeReveal — click-to-reveal sub-thread box ────────────────── */
-function SubthemeReveal({ title, hint, children }) {
-  const [open, setOpen] = useStateA(false);
-  return (/*#__PURE__*/
-    React.createElement("div", { className: "overview-subtheme-reveal" + (open ? " is-open" : "") }, /*#__PURE__*/
-    React.createElement("button", { className: "overview-subtheme-reveal__head", onClick: () => setOpen((v) => !v), "aria-expanded": open }, /*#__PURE__*/
-    React.createElement("span", { className: "overview-subtheme-reveal__arrow" }, open ? "▾" : "▸"), /*#__PURE__*/
-    React.createElement("span", { className: "overview-subtheme-reveal__title" }, title),
-    !open ? /*#__PURE__*/React.createElement("span", { className: "overview-subtheme-reveal__cta" }, hint || "click to reveal") : null
-    ),
-    open ? /*#__PURE__*/React.createElement("div", { className: "overview-subtheme-reveal__body" }, children) : null
-    ));
-
-}
-
-/* ─── IntroductionPage ───────────────────────────────────────────────── */
-
-/* ─── IntroTensionPanel ─────────────────────────────────────────────── */
-function IntroTensionPanel({ themes }) {
+/* ─── IntroTensionPanel ───────────────────────────────────────────────
+   Opens the "Tension & NT Fulfilment" thread in the Thread View. */
+function IntroTensionPanel() {
   const PassageRef = window.PassageRef;
 
   const examples = [
@@ -340,9 +261,7 @@ function IntroTensionPanel({ themes }) {
     " ⇌ ", /*#__PURE__*/
     React.createElement("span", { style: { color: "var(--c-reality)" } }, "Mankind’s Sinfulness & Limitations")
     ), /*#__PURE__*/
-    React.createElement("p", { className: "intro-tension__desc" }, "Again and again, who God is and what He intends meets what we actually are. A few examples \u2014 then the questions they raise, and how Christ answers them.",
-    " ", /*#__PURE__*/
-    React.createElement("em", null, "(Open ", /*#__PURE__*/React.createElement("strong", null, "The Big Picture \u2192 Tension view"), " to see this for every session.)")
+    React.createElement("p", { className: "intro-tension__desc" }, "Again and again, who God is and what He intends meets what we actually are. A few examples \u2014 then the questions they raise, and how Christ answers them. Every session is listed below."
     )
     ), /*#__PURE__*/
 
@@ -388,180 +307,55 @@ function IntroTensionPanel({ themes }) {
 
 }
 
-function IntroductionPage({ sessions, themes, onNavigate }) {
+/* ─── IntroductionPage ───────────────────────────────────────────────────
+   Why, the three threads, how to use this, then begin. The longer material
+   (what each thread means, its passages, and the holy God / sinful people
+   table) is in the Thread View, one tap away. */
+function IntroductionPage({ sessions, themes, onNavigate, onStart }) {
   const PassageRef = window.PassageRef;
-  const CountUp = window.CountUp;
-  const overviewSession = sessions.find((s) => s.id === 1);
-  const studySessions = sessions.filter((s) => s.id !== 1);
-  const themeCounts = useMemoA(() => {
-    const map = {};
-    for (const t of themes) map[t.id] = studySessions.filter((s) => (s[t.key] || '').trim().length > 0).length;
-    return map;
-  }, [studySessions, themes]);
-
-  /* Linkify Bible references in the Introduction */
-  useEffectA(() => {
-    const t = setTimeout(() => tagRefsNow('.intro-bg'), 220);
-    return () => clearTimeout(t);
-  }, []);
-
+  const W = window.OT_WORDS;
+  const one = sessions.find((s) => s.id === 1) || {};
+  const first = sessions.find((s) => s.id === 2) || {};
   return (/*#__PURE__*/
-    React.createElement("div", { className: "intro-bg" },
-    window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "intro" }) : null, /*#__PURE__*/
-
-    React.createElement("header", { className: "hero" }, /*#__PURE__*/
-    React.createElement("div", null, /*#__PURE__*/
-    React.createElement("p", { className: "hero__eyebrow" }, /*#__PURE__*/
-    React.createElement("span", { className: "dot" }), "OT OVERVIEW ", /*#__PURE__*/
-    React.createElement("span", { className: "dot", style: { opacity: 0.2 } }), " SIMPLIFIED FOR RECAP ", /*#__PURE__*/React.createElement("span", { className: "dot", style: { opacity: 0.2 } }), " 22 SESSIONS THROUGH THE OLD TESTAMENT"
+    React.createElement("article", { className: "in" }, /*#__PURE__*/
+    React.createElement("img", { className: "in__paint", src: window.OTImg('assets/img/ot-overview.webp', 'medium'), alt: "" }), /*#__PURE__*/
+    React.createElement("section", { className: "in__part" }, /*#__PURE__*/
+    React.createElement("h1", { className: "in__title" }, "Why read the Old Testament?"), /*#__PURE__*/
+    React.createElement("p", { className: "in__lede" }, "To know Jesus. He said so Himself:"), /*#__PURE__*/
+    React.createElement("blockquote", { className: "in__quote" }, "\u201CYou search the Scriptures because you think that in them you have eternal life; and it is they that bear witness about me.\u201D"), /*#__PURE__*/
+    React.createElement("p", { className: "ot-read" }, window.OTIcon('book', 20), /*#__PURE__*/React.createElement("span", null, "Read ", /*#__PURE__*/React.createElement(PassageRef, { refs: "John 5:39-46" }), " here")), /*#__PURE__*/
+    React.createElement("p", { className: "in__lede" }, "So ask of every passage: ", /*#__PURE__*/React.createElement("b", null, "what does this tell me about Jesus?"))
     ), /*#__PURE__*/
-    React.createElement("h1", null, "OT Overview \u2014 God's Kingdom, Salvation and Promises ", /*#__PURE__*/React.createElement("em", null, "fulfilled in Jesus")), /*#__PURE__*/
-    React.createElement("p", { className: "hero__sub" }, "Across the Old Testament, from Genesis to the return from exile, three great threads \u2014 ", /*#__PURE__*/
-    React.createElement("b", null, "God's Kingdom"), ", ", /*#__PURE__*/React.createElement("b", null, "God's Salvation"), ", and ", /*#__PURE__*/React.createElement("b", null, "God's Promises"), " \u2014 weave a single story that finds its fulfilment in ", /*#__PURE__*/React.createElement("b", null, "Jesus"), "."
-    )
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "hero__legend" }, /*#__PURE__*/
-    React.createElement("h4", null, "The Threads"),
-    (() => {
-      const renderChip = (t) => /*#__PURE__*/
-      React.createElement("span", { key: t.id, className: "theme-chip", style: { '--swatch': `var(--c-${t.id})` } }, /*#__PURE__*/
-      React.createElement("span", { className: "theme-chip__sw" }), /*#__PURE__*/
-      React.createElement("span", { className: "theme-chip__name" }, t.label), /*#__PURE__*/
-      React.createElement("span", { className: "theme-chip__count" }, /*#__PURE__*/React.createElement(CountUp, { to: themeCounts[t.id] || 0 }), "/", studySessions.length)
-      );
 
-      const pick = (ids) => themes.filter((t) => ids.includes(t.id));
+    React.createElement("section", { className: "in__part", "aria-labelledby": "in-threads" }, /*#__PURE__*/
+    React.createElement("h2", { id: "in-threads", className: "in__h2" }, "Three threads run through it"), /*#__PURE__*/
+    React.createElement("ul", { className: "in__threads" },
+    ['kingdom', 'salvation', 'promises'].map((id) => {
+      const t = themes.find((x) => x.id === id);
       return (/*#__PURE__*/
-        React.createElement(React.Fragment, null, /*#__PURE__*/
-        React.createElement("div", { className: "legend-group" }, /*#__PURE__*/
-        React.createElement("span", { className: "legend-group__label" }, "Three great threads"), /*#__PURE__*/
-        React.createElement("div", { className: "theme-chips" }, pick(['kingdom', 'salvation', 'promises']).map(renderChip))
-        ), /*#__PURE__*/
-        React.createElement("div", { className: "legend-group" }, /*#__PURE__*/
-        React.createElement("span", { className: "legend-group__label" }, "The tension"), /*#__PURE__*/
-        React.createElement("div", { className: "theme-chips" }, pick(['intention', 'reality']).map(renderChip))
-        ), /*#__PURE__*/
-        React.createElement("div", { className: "legend-group" }, /*#__PURE__*/
-        React.createElement("span", { className: "legend-group__label" }, "Answered in Christ"), /*#__PURE__*/
-        React.createElement("div", { className: "theme-chips" }, pick(['nt']).map(renderChip))
-        )
-        ));
-
-    })()
-    )
-    ), /*#__PURE__*/
-
-
-    React.createElement("section", { className: "christ-anchor", "aria-label": "Reading the Old Testament through Christ" }, /*#__PURE__*/
-    React.createElement("div", { className: "christ-anchor__rail", "aria-hidden": "true" }), /*#__PURE__*/
-    React.createElement("div", { className: "christ-anchor__inner" }, /*#__PURE__*/
-    React.createElement("div", { className: "christ-anchor__eyebrow" }, /*#__PURE__*/
-    React.createElement("span", { className: "christ-anchor__glyph" }, "\u271D"), "THE LENS \xB7 ASK OF EVERY PASSAGE"
-    ), /*#__PURE__*/
-    React.createElement("h2", { className: "christ-anchor__q" }, "What does this tell me ", /*#__PURE__*/React.createElement("em", null, "about Jesus?")), /*#__PURE__*/
-    React.createElement("blockquote", { className: "christ-anchor__quote" }, /*#__PURE__*/
-    React.createElement("span", { className: "christ-anchor__quote-mark", "aria-hidden": "true" }, "\u201C"), "You search the Scriptures because you think that in them you have eternal life; and it is they that bear witness about me.", /*#__PURE__*/
-
-    React.createElement("cite", null, "\u2014 John 5:39")
-    ), /*#__PURE__*/
-    React.createElement("p", { className: "christ-anchor__note" }, "Every session below is read with this question in view. Watch for the",
-    ' ', /*#__PURE__*/
-    React.createElement("span", { className: "christ-anchor__nt-pill" }, /*#__PURE__*/React.createElement("span", { className: "christ-anchor__nt-glyph" }, "\u271D"), " NT Fulfilment"), ' ', "panels \u2014 they trace how each passage bears witness about Him."
-
-    )
-    )
-    ),
-
-
-    overviewSession ? /*#__PURE__*/
-    React.createElement("section", { className: "overview-intro", "aria-label": "Session 01 \xB7 OT Overview" }, /*#__PURE__*/
-    React.createElement("header", { className: "overview-intro__head" }, /*#__PURE__*/
-    React.createElement("div", { className: "overview-intro__meta" }, /*#__PURE__*/
-    React.createElement("span", { className: "overview-intro__badge" }, "SESSION 01 \xB7 OVERVIEW"), /*#__PURE__*/
-    React.createElement("span", { className: "overview-intro__topic" }, "\u201CWhy OT?\u201D")
-    )
-    ), /*#__PURE__*/
-    React.createElement("blockquote", { className: "overview-intro__thesis" }, /*#__PURE__*/
-    React.createElement("span", { className: "overview-intro__qmark", "aria-hidden": "true" }, "\u201C"),
-    overviewSession.mainPoint, /*#__PURE__*/
-    React.createElement("span", { className: "overview-intro__qmark overview-intro__qmark--end", "aria-hidden": "true" }, "\u201D")
-    ), /*#__PURE__*/
-    React.createElement("p", { className: "overview-intro__lede" }, "Three threads woven through the Old Testament \u2014 what these studies are about."
-
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "overview-intro__threads" },
-    ['kingdom', 'salvation', 'promises'].map((tid) => {
-      const t = themes.find((th) => th.id === tid);
-      const ov = (window.OT_OVERVIEW || {})[tid] || {};
-      const ovDesc = ov.desc || '';
-      const ovSub = ov.subthread || '';
-      const subTitle = tid === 'salvation' ?
-      "Sub-thread: God’s pattern of saving His people through one Man" :
-      tid === 'promises' ?
-      "Sub-thread: God’s Promises revealed through His covenants" :
-      null;
-      return (/*#__PURE__*/
-        React.createElement("article", { key: t.id, className: "overview-thread",
-          style: { '--theme-color': `var(--c-${t.id})`, '--theme-soft': `var(--c-${t.id}-soft)` } }, /*#__PURE__*/
-        React.createElement("span", { className: "overview-thread__watermark", "aria-hidden": "true" }, t.glyph), /*#__PURE__*/
-        React.createElement("div", { className: "overview-thread__head" }, /*#__PURE__*/
-        React.createElement("span", { className: "overview-thread__glyph" }, t.glyph), /*#__PURE__*/
-        React.createElement("span", { className: "overview-thread__label" }, t.label)
-        ),
-        ovDesc ? /*#__PURE__*/React.createElement("p", { className: "overview-thread__desc" }, ovDesc) : null,
-        ovSub && subTitle ? /*#__PURE__*/
-        React.createElement(SubthemeReveal, { title: subTitle }, /*#__PURE__*/React.createElement("p", null, ovSub)) :
-        ovSub ? /*#__PURE__*/
-        React.createElement("p", { className: "overview-thread__subdesc" }, ovSub) :
-        null, /*#__PURE__*/
-        React.createElement("div", { className: "overview-thread__refs-wrap" }, /*#__PURE__*/
-        React.createElement(SubthemeReveal, { title: "PASSAGES", hint: "click to reveal" },
-        PassageRef ? /*#__PURE__*/React.createElement(PassageRef, { refs: overviewSession[t.key], className: "overview-thread__reflinks" }) : null
-        )
+        React.createElement("li", { key: id, style: { '--dc': 'var(--c-' + id + ')' } }, /*#__PURE__*/
+        React.createElement("span", { className: "in__mark" }, window.OTIcon(id, 24)), /*#__PURE__*/
+        React.createElement("div", null, /*#__PURE__*/
+        React.createElement("h3", null, t.short), /*#__PURE__*/
+        React.createElement("p", null, W.threads[id])
         )
         ));
 
     })
     ), /*#__PURE__*/
-    React.createElement("footer", { className: "overview-intro__foot" }, /*#__PURE__*/
-    React.createElement("span", { className: "overview-intro__arrow", "aria-hidden": "true" }, "\u2193"), /*#__PURE__*/
-    React.createElement("span", null, "These studies trace these threads from ", /*#__PURE__*/React.createElement("b", null, "Genesis"), " to the ", /*#__PURE__*/React.createElement("b", null, "return from exile"), ". Remember to ask of every passage \u2014 ", /*#__PURE__*/React.createElement("em", null, "what does this tell me about Jesus?"))
-    )
-    ) :
-    null, /*#__PURE__*/
-
-    window.ThreadDivider ? /*#__PURE__*/React.createElement(window.ThreadDivider, null) : null, /*#__PURE__*/
-
-    React.createElement(IntroTensionPanel, { themes: themes }), /*#__PURE__*/
-
-    window.ThreadDivider ? /*#__PURE__*/React.createElement(window.ThreadDivider, null) : null, /*#__PURE__*/
-
-    React.createElement("div", { className: "intro-nav-section" }, /*#__PURE__*/
-    React.createElement("div", { className: "intro-nav-block" }, /*#__PURE__*/
-    React.createElement("h2", { className: "intro-nav-block__heading" }, "\u21BB Recap View"), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "recap" }), /*#__PURE__*/
-    React.createElement("p", { className: "intro-nav-block__desc" }, "Missed a session, or want it in detail? Each session explored step by step \u2014 guided questions and prayers."), /*#__PURE__*/
-    React.createElement("button", { className: "intro-nav-btn", onClick: () => onNavigate('recap') }, "Go to Recap Mode \u2192")
+    React.createElement("p", { className: "in__meet" }, /*#__PURE__*/React.createElement("b", null, "They meet in Jesus."),
+    one.mainPoint ? /*#__PURE__*/React.createElement(React.Fragment, null, " In one line: ", /*#__PURE__*/React.createElement("em", null, String(one.mainPoint).trim().replace(/\.$/, ''), ".")) : null), /*#__PURE__*/
+    React.createElement("button", { type: "button", className: "ot-link", onClick: () => {window.__OT_THREAD = 'kingdom';onNavigate('threadview', 'thread-view-section');} }, "Go deeper into each thread")
     ), /*#__PURE__*/
-    React.createElement("div", { className: "intro-nav-block" }, /*#__PURE__*/
-    React.createElement("h2", { className: "intro-nav-block__heading" }, "\u2586 Big Picture View"), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "bigpicture" }), /*#__PURE__*/
-    React.createElement("p", { className: "intro-nav-block__desc" }, "Best after you've been through the sessions \u2014 a subway map of how every session and theme connects."), /*#__PURE__*/
-    React.createElement("button", { className: "intro-nav-btn", onClick: () => onNavigate('bigpicture') }, "Go to Big Picture \u2192")
+
+    React.createElement("section", { className: "in__part", "aria-labelledby": "in-how" }, /*#__PURE__*/
+    React.createElement("h2", { id: "in-how", className: "in__h2" }, "How to use this"), /*#__PURE__*/
+    React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Study"), " a session you missed. Every question, with hints and answers."), /*#__PURE__*/
+    React.createElement("p", null, /*#__PURE__*/React.createElement("b", null, "Meditate"), " on a session you have been through. Few questions, more time to pray."), /*#__PURE__*/
+    React.createElement("p", { className: "in__quiet" }, "What you write stays on this device.")
     ), /*#__PURE__*/
-    React.createElement("div", { className: "intro-nav-block" }, /*#__PURE__*/
-    React.createElement("h2", { className: "intro-nav-block__heading" }, "\u2756 Thread View"), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "thread" }), /*#__PURE__*/
-    React.createElement("p", { className: "intro-nav-block__desc" }, "Follow one thread \u2014 like Salvation \u2014 across every session from Genesis to the return from exile."), /*#__PURE__*/
-    React.createElement("button", { className: "intro-nav-btn", onClick: () => { try { window.__OT_THREAD = 'salvation'; } catch (e) {} onNavigate('threadview', 'thread-view-section'); } }, "Go to Thread View \u2192")
-    ), /*#__PURE__*/
-    React.createElement("div", { className: "intro-nav-block" }, /*#__PURE__*/
-    React.createElement("h2", { className: "intro-nav-block__heading" }, "\u25A6 Matrix View"), /*#__PURE__*/
-    React.createElement(ViewIllus, { name: "matrix" }), /*#__PURE__*/
-    React.createElement("p", { className: "intro-nav-block__desc" }, "Every theme against every session in one grid \u2014 read the whole story point by point."), /*#__PURE__*/
-    React.createElement("button", { className: "intro-nav-btn", onClick: () => onNavigate('matrix') }, "Go to Matrix View \u2192")
-    )
-    )
+
+    React.createElement("button", { type: "button", className: "ot-big in__go", onClick: () => onStart(first.id) }, "Start with ", firstLine(first.topic), window.OTIcon('arrow', 20))
     ));
 
 }
@@ -663,6 +457,7 @@ window.BigPicturePhoneList = BigPicturePhoneList;
 
 function BigPictureView({ sessions, themes, embedded, onOpenSession }) {
   const isPhone = useIsPhone();
+  const tip = window.useTip('bigpicture', isPhone ? 'bigpicturePhone' : 'bigpicture');
   const studySessions = useMemoA(() => sessions.filter((s) => s.id !== 1 && !isReviewSession(s)), [sessions]);
   const [upToId, setUpToId] = useStateA(() => {const ss = sessions.filter((s) => s.id !== 1 && !isReviewSession(s));return ss.length ? ss[ss.length - 1].id : null;});
   const [search, setSearch] = useStateA('');
@@ -711,7 +506,7 @@ function BigPictureView({ sessions, themes, embedded, onOpenSession }) {
 
   return (/*#__PURE__*/
     React.createElement("div", { className: "bigpic-page" + (embedded ? " bigpic-page--embedded" : "") },
-    !embedded && window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "bigpicture" }) : null, /*#__PURE__*/
+    !embedded ? /*#__PURE__*/React.createElement("div", { className: "ot-tiprow" }, /*#__PURE__*/React.createElement(window.TipButton, { tip: tip })) : null, /*#__PURE__*/
     !embedded ? /*#__PURE__*/React.createElement(PageHero, { img: window.OTImg("assets/img/ot-overview.webp", "medium"), eyebrow: "OT OVERVIEW · BIG PICTURE", title: "The Big Picture", sub: isPhone ? "Every session and thread, woven together." : "Every session and theme, woven together across the Old Testament." }) : null,
     !embedded && isPhone ? /*#__PURE__*/
     React.createElement("nav", { className: "bp-tabs", "aria-label": "Big Picture or Thread view" }, /*#__PURE__*/
@@ -789,7 +584,8 @@ function BigPictureView({ sessions, themes, embedded, onOpenSession }) {
     ) :
     null,
     isPhone ? /*#__PURE__*/
-    React.createElement(React.Fragment, null, /*#__PURE__*/
+    React.createElement(React.Fragment, null,
+    !embedded ? /*#__PURE__*/React.createElement(window.TipBubble, { tip: tip, point: "down" }) : null, /*#__PURE__*/
     React.createElement(BigPicturePhoneList, { sessions: displaySessions, themes: shownThemes, onOpenSession: onOpenSession }), /*#__PURE__*/
     React.createElement(TensionRevealToggle, { open: showTension, onToggle: () => setShowTension((v) => !v) })
     ) : /*#__PURE__*/
@@ -823,6 +619,7 @@ function BigPictureView({ sessions, themes, embedded, onOpenSession }) {
     ),
     React.createElement("span", { className: "matrix-sizer__hint" }, "Main Point toggles the row at the foot of the map")
     ),
+    !embedded ? /*#__PURE__*/React.createElement(window.TipBubble, { tip: tip, point: "down" }) : null,
     SubwayMap ? /*#__PURE__*/
     React.createElement(SubwayMap, { sessions: displaySessions, themes: shownThemes,
       selectedSession: null, onSelectSession: () => {},
@@ -1276,9 +1073,23 @@ function BigStory({ onOpenSession, onOpenThread }) {
     ));
 }
 
+/* What one thread means (was on the Introduction). The words are in data.js;
+   the thread's passages are in its Session 01 row just below. */
+function ThreadAbout({ id }) {
+  const about = (window.OT_OVERVIEW || {})[id] || {};
+  if (!about.desc && !about.subthread) return null;
+  return (/*#__PURE__*/
+    React.createElement("section", { className: "th-about", style: { '--dc': 'var(--c-' + id + ')' }, "aria-label": "What this thread is" },
+    about.desc ? /*#__PURE__*/React.createElement("p", { className: "th-about__desc" }, about.desc) : null,
+    about.subthread ? /*#__PURE__*/React.createElement("p", null, about.subthread) : null
+    ));
+
+}
+
 function ThreadViewPage({ sessions, themes, onOpenSession }) {
   const [activeThread, setActiveThread] = useStateA(function () { try { var t = window.__OT_THREAD; if (t) { delete window.__OT_THREAD; return t; } } catch (e) {} return 'kingdom'; });
   window.__OT_THREAD_LAST = activeThread;
+  const tip = window.useTip('threadview');
   const ThreadStory = window.ThreadStory;
   const TensionTriad = window.TensionTriad;
   const openSession = onOpenSession || function () {};
@@ -1318,7 +1129,7 @@ function ThreadViewPage({ sessions, themes, onOpenSession }) {
 
   return (/*#__PURE__*/
     React.createElement("div", { className: "thread-view-page" },
-    window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "threadview", label: "Need help? Tour the Thread View" }) : null, /*#__PURE__*/
+    React.createElement("div", { className: "ot-tiprow" }, /*#__PURE__*/React.createElement(window.TipButton, { tip: tip })), /*#__PURE__*/
     React.createElement("div", { className: "thread-toggle-bar" },
     TABS.map((tab) => /*#__PURE__*/
     React.createElement("div", { key: tab.id, className: "thread-toggle-group", style: { display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'stretch' } }, /*#__PURE__*/
@@ -1338,7 +1149,10 @@ function ThreadViewPage({ sessions, themes, onOpenSession }) {
     )
     )
     ), /*#__PURE__*/
+    React.createElement(window.TipBubble, { tip: tip, point: "up" }), /*#__PURE__*/
     React.createElement("div", { className: "thread-view-page__content" },
+    ['kingdom', 'salvation', 'promises'].includes(activeThread) ? /*#__PURE__*/
+    React.createElement(ThreadAbout, { id: activeThread }) : null,
     activeThread === 'story' ? /*#__PURE__*/
     React.createElement(BigStory, { onOpenSession: openSession, onOpenThread: goThread }) :
     activeThread === 'covenants' ? /*#__PURE__*/
@@ -1348,7 +1162,8 @@ function ThreadViewPage({ sessions, themes, onOpenSession }) {
     activeThread === 'madenew' ? /*#__PURE__*/
     React.createElement(MadeNewInChrist, { onOpenSession: openSession, onOpenThread: goThread }) :
     activeThread === 'tension' ? /*#__PURE__*/
-    React.createElement("div", { className: "tension-view" },
+    React.createElement("div", { className: "tension-view" }, /*#__PURE__*/
+    React.createElement(IntroTensionPanel, null),
     subNote('Made New in Christ', /*#__PURE__*/React.createElement(MadeNewInChrist, { onOpenSession: openSession, onOpenThread: goThread })), /*#__PURE__*/
     React.createElement("p", { className: "tension-view__lede" }, /*#__PURE__*/
     React.createElement("b", null, "God's intention & character"), " vs ", /*#__PURE__*/React.createElement("b", null, "Mankind's sinfulness & limitations"), " \u2014 and how Christ resolves each tension. Click any session below to explore."
@@ -1453,6 +1268,7 @@ function Matrix({ sessions, themes, onSelectSession, onPinTheme, activeTheme, pi
 
 /* ─── MatrixViewPage ───────────────────────────── */
 function MatrixViewPage({ sessions, themes }) {
+  const tip = window.useTip('matrix');
   const studySessions = useMemoA(() => sessions.filter((s) => s.id !== 1 && !isReviewSession(s)), [sessions]);
   const [upToId, setUpToId] = useStateA(() => {const ss = sessions.filter((s) => s.id !== 1 && !isReviewSession(s));return ss.length ? ss[ss.length - 1].id : null;});
   const [activeTheme, setActiveTheme] = useStateA(null);
@@ -1493,7 +1309,7 @@ function MatrixViewPage({ sessions, themes }) {
 
   return (/*#__PURE__*/
     React.createElement("div", { className: "bigpic-page matrix-page" },
-    window.HelpTourButton ? /*#__PURE__*/React.createElement(window.HelpTourButton, { tour: "matrix" }) : null, /*#__PURE__*/
+    React.createElement("div", { className: "ot-tiprow" }, /*#__PURE__*/React.createElement(window.TipButton, { tip: tip })), /*#__PURE__*/
     React.createElement(PageHero, { img: window.OTImg("assets/img/gen1.webp", "medium"), eyebrow: "OT OVERVIEW · MATRIX", title: "The Matrix", sub: "Every theme against every session, point by point in one grid." }), /*#__PURE__*/
     React.createElement("div", { className: "bigpic-selector" }, /*#__PURE__*/
     React.createElement("label", { className: "bigpic-selector__label", htmlFor: "matrix-upto" }, "Show sessions up to:"
@@ -1563,6 +1379,7 @@ function MatrixViewPage({ sessions, themes }) {
     )
     )
     ), /*#__PURE__*/
+    React.createElement(window.TipBubble, { tip: tip, point: "down" }), /*#__PURE__*/
     React.createElement(Matrix, {
       sessions: displaySessions,
       themes: shownThemes,
@@ -1683,11 +1500,6 @@ function AppRecap() {
       mode: r.mode || (window.getRecapMode ? window.getRecapMode() : 'meditate'), kind: 'replace', y: null, n: 0 };
   });
   const currentView = route.view, recapSession = route.session, recapMode = route.mode;
-  const [tourOpen, setTourOpen] = useStateA(false);
-  const [tourId, setTourId] = useStateA('overview');
-  /* A tour moves through the site for the member; none of that is their history. */
-  const tourRef = useRefA(false);
-  tourRef.current = tourOpen;
   const place = useRefA(null);
   if (!place.current) place.current = loadPlaces();
 
@@ -1703,13 +1515,19 @@ function AppRecap() {
     /* Coming back to the list returns to the row you left from. */
     const backToList = isList(next) && !isList(r) && r.view === 'recap';
     setPlace(Object.assign(next, {
-      kind: tourRef.current ? 'replace' : opts.kind || 'push',
+      kind: opts.kind || 'push',
       y: 'y' in opts ? opts.y : backToList ? pl.list : 0,
       from: r.session, n: r.n + 1 }));
   }
   /* Session 1 is the Introduction, which has its own page. */
   function openSession(id) {go(id === 1 ? { view: 'intro', session: null, journal: false } : { view: 'recap', session: id, journal: false });}
-  const setTourState = (st) => go({ view: 'recap', session: st.session, journal: st.journal });
+  /* Open a session, or the list when id is null, in a given mode. */
+  function openIn(id, mode) {
+    if (id === 1) {openSession(1);return;}
+    const m = mode === 'study' || mode === 'meditate' ? mode : routeRef.current.mode;
+    if (window.setRecapMode && m !== routeRef.current.mode) window.setRecapMode(m);
+    go({ view: 'recap', session: id || null, journal: false, mode: m });
+  }
 
   /* Back, Forward, or an address typed or pasted while the app is open. */
   useEffectA(() => {
@@ -1724,7 +1542,6 @@ function AppRecap() {
       /* Back keeps the mode chosen last; a pasted link says which mode it wants. */
       if (!own && r.mode) patch.mode = r.mode;
       if (window.__OT_THREAD_LAST) window.__OT_THREAD = window.__OT_THREAD_LAST;
-      setTourOpen(false);
       setWelcomeOpen(false);
       const old = routeRef.current;
       setPlace(Object.assign({}, old, patch, { kind: 'replace', y: pl.at[pl.key] || 0, from: old.session, n: old.n + 1 }));
@@ -1754,7 +1571,7 @@ function AppRecap() {
     /* The button that was pressed is often gone now. Rather than lose the place
        for keyboard and screen-reader users, move focus to the new screen. */
     const at = document.activeElement;
-    if (route.n > 0 && !tourRef.current && (!at || at === document.body || at.id === 'ot-main')) {
+    if (route.n > 0 && (!at || at === document.body || at.id === 'ot-main')) {
       const row = route.from && !route.session ? document.querySelector('[data-session="' + route.from + '"]') : null;
       const el = row || document.getElementById('ot-main');
       if (el) {
@@ -1762,15 +1579,18 @@ function AppRecap() {
         el.focus({ preventScroll: true });
       }
     }
-    /* Remember the last session the member opened, for "Continue" on Home. */
-    if (route.view === 'recap' && route.session && !tourRef.current) {
-      try {localStorage.setItem('OT_LAST_v1', JSON.stringify({ sessionId: route.session, ts: Date.now() }));} catch (e) {}
+    /* Remember where the member is, for the main button on Home. Reading the
+       Introduction counts only until they have opened a session. */
+    const last = route.view === 'recap' ? route.session : route.view === 'intro' ? 1 : null;
+    if (last) {
+      try {
+        if (last !== 1 || !localStorage.getItem('OT_LAST_v1')) localStorage.setItem('OT_LAST_v1', JSON.stringify({ sessionId: last, mode: last === 1 ? undefined : route.mode, ts: Date.now() }));
+      } catch (e) {}
     }
   }, [route]);
 
-  /* First-visit welcome — replaces the old auto-fired tour. Suppressed once
-     answered/dismissed, and for anyone who already has saved recap answers or
-     has finished a tour before (returning members shouldn't be re-welcomed). */
+  /* First-visit welcome. Suppressed once answered or closed, and for anyone who
+     has been here before: saved answers, an opened session, or the old tour. */
   const [welcomeOpen, setWelcomeOpen] = useStateA(() => {
     try {
       if (localStorage.getItem('OT_WELCOME_SEEN_v1')) return false;
@@ -1784,53 +1604,15 @@ function AppRecap() {
     } catch (e) {return false;}
   });
 
-  /* Coachmark: a one-time gentle pulse on the Introduction card for a new
-     member who *declined* the welcome (dismissed it without choosing) — a soft
-     "start here" nudge. Shown until they leave the home page. */
-  const [coachmark, setCoachmark] = useStateA(() => {
-    try {return localStorage.getItem('OT_COACHMARK_v1') === 'show';} catch (e) {return false;}
-  });
-  function looksNew() {
-    try {
-      if (localStorage.getItem('OT_LAST_v1')) return false;
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i) || '';
-        if (k.indexOf('OT_RECAP_v1_') === 0 || k.indexOf('OT_RECAP_MED_v1_') === 0) return false;
-      }
-    } catch (e) {return false;}
-    return true;
-  }
-
-  function dismissWelcome() {
+  function closeWelcome() {
     try {localStorage.setItem('OT_WELCOME_SEEN_v1', '1');} catch (e) {}
     setWelcomeOpen(false);
   }
-  /* Declining the welcome (skip / Esc / backdrop) — arm the Intro-card coachmark
-     for a genuinely new member, once ever. */
-  function declineWelcome() {
-    dismissWelcome();
-    try {
-      if (looksNew() && !localStorage.getItem('OT_COACHMARK_v1')) {
-        localStorage.setItem('OT_COACHMARK_v1', 'show');
-        setCoachmark(true);
-      }
-    } catch (e) {}
+  function chooseWay(id) {
+    closeWelcome();
+    if (id === 'isNew') openSession(1);else
+    openIn(null, id === 'missed' ? 'study' : 'meditate');
   }
-  /* Route a welcome-card intent to the right place. */
-  function chooseIntent(intent) {
-    dismissWelcome();
-    if (intent === 'tour') {setTourId('overview');setTourOpen(true);return;}
-    if (intent === 'reflect') {
-      if (window.setRecapMode) window.setRecapMode('meditate');
-      go({ view: 'recap', session: null, journal: false, mode: 'meditate' });
-      return;
-    }
-    /* "how it all fits together" → the three explore views on the home page,
-       not straight into the subway map. */
-    if (intent === 'bigpicture') {navigateTo('home', 'home-explore');return;}
-    navigateTo('intro');
-  }
-
   function navigateTo(dest, scrollId) {
     if (dest === 'threadview' && !scrollId) scrollId = 'thread-view-section';
     go({ view: dest === 'threadview' ? 'bigpicture' : dest, session: null, journal: false });
@@ -1845,14 +1627,6 @@ function AppRecap() {
   }
   function goHome() {navigateTo('home');}
 
-  /* Once the coachmark has done its job (the member leaves home), retire it. */
-  useEffectA(() => {
-    if (coachmark && currentView !== 'home') {
-      setCoachmark(false);
-      try {localStorage.setItem('OT_COACHMARK_v1', 'done');} catch (e) {}
-    }
-  }, [currentView, coachmark]);
-
   /* RefTagger for non-recap views */
   useEffectA(() => {
     if (currentView === 'recap') return;
@@ -1860,46 +1634,14 @@ function AppRecap() {
     return () => clearTimeout(t);
   }, [currentView]);
 
-  useEffectA(() => {
-    window.startOTTour = (id) => {setTourId(id || 'overview');setTourOpen(true);};
-    return () => {try {delete window.startOTTour;} catch (_) {}};
-  }, []);
-
-  /* First time the member lands in Recap Mode, auto-open its tour. Skipped when
-     a tour is already running (e.g. the overview tour passing through recap),
-     and only ever once (OT_RECAP_TOUR_SEEN_v1). */
-  useEffectA(() => {
-    if (currentView !== 'recap' || tourOpen) return;
-    /* Someone who followed a link to a session came to read it, not to be toured. */
-    if (route.session || route.journal) return;
-    let seen = true;
-    try {seen = !!(window.localStorage && window.localStorage.getItem('OT_RECAP_TOUR_SEEN_v1'));} catch (_) {seen = true;}
-    if (seen) return;
-    try {if (window.localStorage) window.localStorage.setItem('OT_RECAP_TOUR_SEEN_v1', '1');} catch (_) {}
-    setTourId('recap');
-    setTourOpen(true);
-  }, [route, tourOpen]);
-
   const SideNav = window.SideNav;
-  const GuidedTour = window.GuidedTour;
   const RecapMode = window.RecapMode;
 
-  /* Stable key so React keeps this subtree (incl. GuidedTour, which holds the
-     current tour step in state) mounted as currentView changes — otherwise a
-     view change during a tour remounts GuidedTour and snaps it back to step 1. */
-  const chrome = /*#__PURE__*/
-  React.createElement(React.Fragment, { key: "chrome" },
-  SideNav ? /*#__PURE__*/React.createElement(SideNav, { currentView: currentView, onNavigate: navigateTo }) : null,
-  GuidedTour ? /*#__PURE__*/
-  React.createElement(GuidedTour, { open: tourOpen, tourId: tourId, onClose: () => setTourOpen(false),
-    onNavigate: navigateTo, onRecapState: setTourState }) :
-  null
-  );
-
+  const chrome = SideNav ? /*#__PURE__*/React.createElement(SideNav, { key: "chrome", currentView: currentView, onNavigate: navigateTo }) : null;
 
   if (currentView === 'home') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(HomeScreen, { sessions: allSessions, themes: themes, onNavigate: navigateTo, onContinue: openSession, onOpenJournal: () => go({ view: 'recap', session: null, journal: true }), onOpenWelcome: () => setWelcomeOpen(true), coachmark: coachmark }),
-    welcomeOpen ? /*#__PURE__*/React.createElement(HomeWelcome, { onChoose: chooseIntent, onDismiss: declineWelcome }) : null,
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(HomeScreen, { sessions: allSessions, onNavigate: navigateTo, onOpenList: (m) => openIn(null, m), onOpenAt: openIn, onOpenJournal: () => go({ view: 'recap', session: null, journal: true }) }),
+    welcomeOpen ? /*#__PURE__*/React.createElement(HomeWelcome, { onChoose: chooseWay, onDismiss: closeWelcome }) : null,
     chrome);
   }
   if (currentView === 'recap') {
@@ -1908,7 +1650,7 @@ function AppRecap() {
       onOpenSession: openSession,
       onOpenList: () => go({ view: 'recap', session: null, journal: false }),
       onOpenJournal: () => go({ view: 'recap', session: null, journal: true }),
-      onModeChange: (m) => go({ mode: m }, { kind: 'replace', y: recapSession ? 0 : null }) }) : /*#__PURE__*/React.createElement("p", null, "Loading\u2026"), chrome);
+      onModeChange: (m) => go({ mode: m }, { kind: 'replace', y: null }) }) : /*#__PURE__*/React.createElement("p", null, "Loading\u2026"), chrome);
   }
 
   const LABELS = { intro: 'Introduction', bigpicture: 'Big Picture & Thread View', matrix: 'Matrix View' };
@@ -1920,7 +1662,7 @@ function AppRecap() {
 
 
   if (currentView === 'intro') {
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("main", { className: "shell", id: "ot-main" }, backBar, /*#__PURE__*/React.createElement(IntroductionPage, { sessions: sessions, themes: themes, onNavigate: navigateTo })), chrome);
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("main", { className: "shell", id: "ot-main" }, backBar, /*#__PURE__*/React.createElement(IntroductionPage, { sessions: sessions, themes: themes, onNavigate: navigateTo, onStart: (id) => openIn(id, window.getFirstMode()) })), chrome);
   }
   if (currentView === 'bigpicture') {
     return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("main", { className: "shell", id: "ot-main" }, backBar, /*#__PURE__*/React.createElement(BigPictureAndThreadPage, { sessions: allSessions, themes: themes, onNavigate: navigateTo, onOpenSession: openSession })), chrome);

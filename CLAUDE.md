@@ -39,8 +39,9 @@ Claude Code may run the converter and the git commands directly. Always run the 
 ## Key files
 
 - `index.html` — entry point; loads the app JS in order, then `content-overrides.js` last.
-- `assets/js/app/00-helpers.js` — shared helpers, parsers, and the `useLocalStorage` hook.
-- `assets/js/app/01-nav.js` … `05-app.js` — navigation, subway map, views, recap mode, app shell.
+- `assets/js/words.js` — the short wording that is **not** in the workbook: welcome choices, the six chapter names, three thread lines, what each mode is for, and the tips. Hand-edited; keep such wording here, not in the components.
+- `assets/js/app/00-helpers.js` — shared helpers, parsers, the `useLocalStorage` hook, `getNextStep` (what Home offers first) and `OTStoryLine` (the three-thread line).
+- `assets/js/app/01-nav.js` … `05-app.js` — navigation and tips, subway map, views, recap mode, app shell.
 - `assets/js/app/04-recap.js` — Recap Mode (Study & Meditate): all member-facing answer inputs.
 - `assets/js/image-sizes.js`, `assets/img/small/`, `assets/img/medium/` — **generated** by `make_thumbnails.py` (needs `pip install pillow`). Run it after adding or replacing a picture in `assets/img/`. Get a picture through `OTImg(src, 'small' | 'medium')`.
 - `assets/js/data.js` — curated structural/visual data (arcs, covenants, maps). Generated-ish; do not hand-edit content into it.
@@ -64,11 +65,20 @@ Member answers are saved in `localStorage`, namespaced per session **and** per m
 
 The Journal lists answers through `recapJournalGroups` in `04-recap.js`. Every new answer box must be added there too, or members won't find it in the Journal or the Excel file. Ticks and "x of 6 done" come only from `getSessionParts` / `getSessionStatus` in `00-helpers.js`.
 
+Prayer is one component, `CR_Prayer` (both modes and Session 12). It keeps the older keys (`acts_a`, `acts_c`, `acts_t`, `acts_s`, `commitPrayer`), so prayers written before stay readable; `amen: true` marks the part done without writing.
+
 If you add new per-session inputs, route them through `useLocalStorage` with a session+mode-scoped key.
 
 ## Screens and the Back button
 
 `05-app.js` keeps one `route` (view, session, journal, mode) and writes it to the address, e.g. `#view=recap&s=6&m=study`. Change screens only with its `go()` / `openSession()`, never with a separate piece of state, or the phone's Back button will leave the site again. Pop-ups use `useDialog` (focus moves in, Escape closes, focus returns).
+
+## Home, the session cover and tips
+
+- **Home never shows what a member wrote** (prayers, confessions, reflections), only counts. Phones get shared.
+- The welcome shows once (`OT_WELCOME_SEEN_v1`) and offers the same three ways in that Home keeps as rows. `OT_LAST_v1` holds the last session **and its mode** for Home's main button.
+- `CR_SessionCover` opens every session except 12. Part names come from `CR_PARTS`, for the cover and the parts alike. In **Study** the cover hides the threads until the member reveals them in part 3, because finding them is the exercise.
+- **One tip a screen, once.** `useTip` / `TipBubble` / `TipButton` in `01-nav.js`, seen tips in `OT_TIPS_v1`. They replaced the guided tours (removed December 2026). Don't add a second tip to a screen, or a tour.
 
 ## Future: Supabase
 
